@@ -1349,32 +1349,7 @@ function loadData() {
       state.adminNotifications = [];
     }
   } else {
-    state.adminNotifications = [
-      {
-        id: 'NOTIF-2026-001',
-        timestamp: '21 Oktober 2026, 11:20 WIB',
-        eventType: 'Formulir Surat Permohonan Kredensial (Langkah 3)',
-        applicantName: 'Ns. Contoh Perawat, S.Kep',
-        applicantNip: '000000000000000001',
-        unit: 'Ruang Kakap (Bedah)',
-        subject: '[PERMOHONAN KREDENSIAL] Ns. Contoh Perawat, S.Kep (PK III - Ruang Kakap)',
-        bodyText: 'Telah diterbitkan Formulir Surat Permohonan Kredensial mandiri untuk Ns. Contoh Perawat, S.Kep (NIP: 000000000000000001) dari Ruang Kakap. Berkas surat siap ditandatangani mandiri dan diunggah pada Langkah 4.',
-        recipients: ['komitekeperawatanrsds2023@gmail.com'],
-        status: 'Terkoneksi'
-      },
-      {
-        id: 'NOTIF-2026-002',
-        timestamp: '20 Oktober 2026, 14:05 WIB',
-        eventType: 'Pendaftaran Asesmen Mandiri RKK (Langkah 5)',
-        applicantName: 'Bd. Siti Nurhaliza, S.Tr.Keb',
-        applicantNip: '000000000000001001',
-        unit: 'Ruang VK (Bersalin)',
-        subject: '[ASESMEN MANDIRI RKK] Bd. Siti Nurhaliza, S.Tr.Keb (PMB II - Ruang VK Bersalin)',
-        bodyText: 'Asesmen Mandiri Rincian Kewenangan Klinis (RKK) Bd. Siti Nurhaliza, S.Tr.Keb telah berhasil disubmit. Berkas dialokasikan untuk telaah Mitra Bestari.',
-        recipients: ['komitekeperawatanrsds2023@gmail.com'],
-        status: 'Terkoneksi'
-      }
-    ];
+    state.adminNotifications = [];
     saveAdminNotifications();
   }
 
@@ -2103,41 +2078,7 @@ function getSecurityAuditLogs() {
   }
 
   // Sample default initial audit log records demonstrating security compliance
-  const sampleLogs = [
-    {
-      id: 'AUD-SEC-001',
-      timeDisplay: '27/10/2026, 08:30:15',
-      actor: 'dr. H. Batara Hendarto, Sp.An',
-      role: 'Subkomite Kredensial',
-      action: 'Validasi Berkas Kredensial',
-      target: 'Ns. Contoh Perawat, S.Kep',
-      nip: '1992••••••••••004',
-      status: 'DISETUJUI'
-    },
-    {
-      id: 'AUD-SEC-002',
-      timeDisplay: '27/10/2026, 09:12:40',
-      actor: 'Anonim / Publik',
-      role: 'Tamu / Tanpa Login',
-      action: 'Cetak Dokumen SPK & RKK',
-      target: 'Ns. Siti Aminah, S.Kep',
-      nip: '1990••••••••••012',
-      status: 'DITOLAK'
-    },
-    {
-      id: 'AUD-SEC-003',
-      timeDisplay: '27/10/2026, 10:05:22',
-      actor: 'Ns. Contoh Perawat, S.Kep',
-      role: 'Pengusul Mandiri',
-      action: 'Unduh Berkas Mandiri RKK',
-      target: 'Ns. Contoh Perawat, S.Kep',
-      nip: '1992••••••••••004',
-      status: 'DISETUJUI'
-    }
-  ];
-
-  localStorage.setItem('komite_security_audit_logs', JSON.stringify(sampleLogs));
-  return sampleLogs;
+  return [];
 }
 
 function recordSecurityAudit({ action, targetNurse, targetNip, status }) {
@@ -2912,8 +2853,7 @@ function handleEthicsSubmit(e) {
   const adminSubject = `[RAHASIA - ETIK & DISIPLIN] Laporan Konsultasi Baru: ${newTicket.ticketCode}`;
   const adminBody = 
     `Kepada Yth.\n` +
-    `1. Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n` +
-    `2. Ns. Rusmulyadi, S.Kep., MARS - Sekretaris Komite (komitekeperawatanrsds2023@gmail.com)\n\n` +
+    `1. Sekretariat Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n\n` +
     `PEMBERITAHUAN PENERIMAAN LAPORAN / KONSULTASI ETIK & DISIPLIN PROFESI (KONFIDENSIAL):\n\n` +
     `• Nomor Tiket     : ${newTicket.ticketCode}\n` +
     `• Kategori        : ${category}\n` +
@@ -6440,8 +6380,7 @@ function handleCvSubmit(e) {
   const adminSubject = `[CV RESMI DITERBITKAN] ${nama} (${pkDiusulkan} - ${unit})`;
   const adminBody =
     `Kepada Yth.\n` +
-    `1. Ketua Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n` +
-    `2. Ns. Rusmulyadi, S.Kep., MARS - Sekretaris Komite (komitekeperawatanrsds2023@gmail.com)\n\n` +
+    `1. Sekretariat Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n\n` +
     `Pemberitahuan Penerbitan Curriculum Vitae (CV) Resmi Portofolio Klinis (Langkah 1):\n\n` +
     `• Nama Lengkap    : ${nama}\n` +
     `• NIP/NIPPPK/NIK  : ${nip}\n` +
@@ -8756,8 +8695,7 @@ function handleLogbookSubmit(e) {
   const adminSubject = `[LOGBOOK RESMI DITERBITKAN] ${nama} (${jenjang} - ${unit})`;
   const adminBody =
     `Kepada Yth.\n` +
-    `1. Ketua Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n` +
-    `2. Ns. Rusmulyadi, S.Kep., MARS - Sekretaris Komite (komitekeperawatanrsds2023@gmail.com)\n\n` +
+    `1. Sekretariat Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n\n` +
     `Pemberitahuan Penerbitan Buku Catatan Kinerja Klinis Harian (Logbook) Resmi (Langkah 2):\n\n` +
     `• Nama Lengkap    : ${nama}\n` +
     `• NIP/NIPPPK/NIK  : ${nip}\n` +
@@ -9231,8 +9169,7 @@ function handleSuratPermohonanSubmit(e) {
   const adminSubject = `[PERMOHONAN KREDENSIAL] ${nama} (${jenjang} - ${unit})`;
   const adminBody = 
     `Kepada Yth.\n` +
-    `1. Ketua Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n` +
-    `2. Ns. Rusmulyadi, S.Kep., MARS - Sekretaris Komite (komitekeperawatanrsds2023@gmail.com)\n\n` +
+    `1. Sekretariat Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n\n` +
     `Dengan hormat,\n` +
     `Telah diterbitkan Formulir Surat Permohonan Kredensialing Mandiri dengan data sbb:\n\n` +
     `• Nama Pemohon    : ${nama}\n` +
@@ -9242,8 +9179,7 @@ function handleSuratPermohonanSubmit(e) {
     `• Tanggal         : ${new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'})}\n` +
     `• Status Berkas   : Lembar Surat Permohonan 3 Halaman telah siap untuk diunduh dan ditandatangani mandiri.\n\n` +
     `Saluran Notifikasi Terhubung:\n` +
-    `1. Komite: komitekeperawatanrsds2023@gmail.com\n` +
-    `2. Sekretaris: komitekeperawatanrsds2023@gmail.com\n\n` +
+    `Tujuan Email Resmi: komitekeperawatanrsds2023@gmail.com\n\n` +
     `Portal Komite Keperawatan RSUD dr. Soedarso Pontianak\n` +
     `https://yadhie28.github.io/komite-keperawatan-soedarso/`;
 
@@ -10008,8 +9944,7 @@ function simpanUploadSurat(e) {
   const adminSubject = `[PERMOHONAN KREDENSIALING RESMI TERKIRIM] ${pemohon} (${jenjang} - ${unit}) - 6 Tahap Lengkap`;
   const adminBody = 
     `Kepada Yth.\n` +
-    `1. Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n` +
-    `2. Ns. Rusmulyadi, S.Kep., MARS - Sekretaris Komite (komitekeperawatanrsds2023@gmail.com)\n\n` +
+    `1. Sekretariat Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n\n` +
     `PEMBERITAHUAN PENGAJUAN KREDENSIALING LENGKAP (6 TAHAP SELESAI):\n\n` +
     `Dengan ini diberitahukan bahwa seluruh rangkaian permohonan Kredensialing & Rekredensialing Tenaga Keperawatan telah LENGKAP diajukan dan terunggah di sistem oleh pemohon:\n\n` +
     `A. DATA IDENTITAS & KUALIFIKASI PEMOHON:\n` +
@@ -10684,7 +10619,7 @@ function recordAdminNotification({ eventType, subject, applicantName, applicantN
     details: details || '',
     bodyText: bodyText || '',
     recipients: [...ADMIN_EMAIL_CONFIG.allEmails],
-    status: 'Terkoneksi'
+    status: 'Tercatat Lokal'
   };
 
   if (!state.adminNotifications) state.adminNotifications = [];
@@ -10823,8 +10758,7 @@ function testSendAdminEmailPing() {
   const testSubject = `[UJI KONEKSI SISTEM] Notifikasi Administrasi Komite Keperawatan RSUD dr. Soedarso`;
   const testBody = 
     `Kepada Yth.\n` +
-    `1. Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n` +
-    `2. Ns. Rusmulyadi, S.Kep., MARS - Sekretaris Komite (komitekeperawatanrsds2023@gmail.com)\n\n` +
+    `1. Sekretariat Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n\n` +
     `UJI KONEKSI SISTEM NOTIFIKASI ADMINISTRASI:\n\n` +
     `Koneksi saluran email administrasi Komite Keperawatan RSUD dr. Soedarso Pontianak dinyatakan BERFUNGSI DENGAN BAIK.\n\n` +
     `Seluruh berkas administrasi meliputi:\n` +
@@ -10874,8 +10808,7 @@ function openQuickAdminEmailDispatch(type) {
   const subject = `[PERMOHONAN KREDENSIAL] ${applicant.nama} (${applicant.jenjang} - ${applicant.unit})`;
   const bodyText = 
     `Kepada Yth.\n` +
-    `1. Ketua Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n` +
-    `2. Ns. Rusmulyadi, S.Kep., MARS - Sekretaris Komite (komitekeperawatanrsds2023@gmail.com)\n\n` +
+    `1. Sekretariat Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n\n` +
     `Dengan hormat,\n` +
     `Berikut adalah pemberitahuan resmi pengajuan permohonan kredensialing tenaga keperawatan:\n\n` +
     `• Nama Lengkap    : ${applicant.nama}\n` +
@@ -14457,3 +14390,64 @@ function syncDynamicPortalCounts() {
 document.addEventListener('DOMContentLoaded', () => {
   syncDynamicPortalCounts();
 });
+
+
+/**
+ * Migrasi skema localStorage sekali jalan (versi 2026-12-02-clean-v1):
+ * Membersihkan entri sisa uji coba/dummy yang di-seed oleh versi lama
+ * TANPA menghapus data milik pengguna asli.
+ */
+function runLocalStorageSchemaMigration() {
+  const SCHEMA_KEY = 'komite_storage_schema_ver';
+  const TARGET_VER = '2026-12-02-clean-v1';
+  try {
+    if (localStorage.getItem(SCHEMA_KEY) === TARGET_VER) return;
+
+    const isDummyRecord = (obj) => {
+      if (!obj) return false;
+      const s = JSON.stringify(obj).toLowerCase();
+      return s.includes('ns. contoh perawat') ||
+        s.includes('hendra.kurniawan') ||
+        s.includes('140152119-2849103') ||
+        s.includes('simulasi-tahap2-2026') ||
+        s.includes('bambang prasetyo');
+    };
+
+    const arrayKeys = [
+      'komite_admin_notifications',
+      'komite_security_audit_logs',
+      'komite_workflow_notifications',
+      'komite_credential_applications'
+    ];
+    arrayKeys.forEach((k) => {
+      const raw = localStorage.getItem(k);
+      if (!raw) return;
+      try {
+        const arr = JSON.parse(raw);
+        if (Array.isArray(arr)) {
+          const cleaned = arr.filter(item => !isDummyRecord(item));
+          localStorage.setItem(k, JSON.stringify(cleaned));
+        }
+      } catch (_) {}
+    });
+
+    ['komite_cv_data', 'komite_applicant_data'].forEach((k) => {
+      const raw = localStorage.getItem(k);
+      if (!raw) return;
+      try {
+        const obj = JSON.parse(raw);
+        if (isDummyRecord(obj)) localStorage.removeItem(k);
+      } catch (_) {}
+    });
+
+    // Bersihkan kunci simulasi E-Voting lokal bila pemilihan resmi belum aktif
+    if (!window.KOMKEP_CONFIG || !window.KOMKEP_CONFIG.PEMILIHAN_AKTIF) {
+      ['komkep_sim2_voters_v1', 'komkep_sim2_ballots_v1', 'komkep_sim2_booth_logs_v1', 'komkep_sim2_override_v1'].forEach((k) => {
+        localStorage.removeItem(k);
+      });
+    }
+
+    localStorage.setItem(SCHEMA_KEY, TARGET_VER);
+  } catch (_) {}
+}
+runLocalStorageSchemaMigration();

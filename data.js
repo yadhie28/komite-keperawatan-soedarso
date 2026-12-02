@@ -1825,17 +1825,7 @@ window.KOMITE_DATA = {
   ],
 
   // Sample RKK Dikembalikan / Perlu Perbaikan (Sesuai Komkep BARI)
-  returnedRkk: [
-    {
-      id: "RET-01",
-      nurseName: "Ns. Bambang Prasetyo, S.Kep",
-      nip: "198509202008011007",
-      unit: "ICU Sentral",
-      pkLevel: "PK IV",
-      tglPengembalian: "16 Oktober 2026",
-      alasan: "Logbook asuhan intensif belum ditandatangani Kepala Ruangan ICU & Surat STR perpanjangan terbaru belum terunggah."
-    }
-  ],
+  returnedRkk: [],
 
   // Susunan Lengkap Struktur Komite Keperawatan Berdasarkan SK Direktur No. SK/ 280801 /RSUD/2026
   structureSK: [
@@ -2144,17 +2134,17 @@ window.KOMITE_DATA = {
   sampleCv: {
     perawat: {
       nama: "",
-      nip: "199204152019031004",
-      ttl: "Pontianak, 15 April 1992",
+      nip: "",
+      ttl: "",
       jabatan: "Perawat Pelaksana / Ketua Tim",
       unit: "Ruang Rawat Inap",
       pkSaatIni: "PK II",
       pkDiusulkan: "PK III",
       areaKlinis: "kmb_bedah_pk3",
-      str: "140152119-2849103",
-      strBerlaku: "15 April 2028 (Wajib Aktif)",
-      sipp: "503/0842/SIPP/DPMPTSP-C/2022",
-      sippBerlaku: "15 April 2027",
+      str: "",
+      strBerlaku: "",
+      sipp: "",
+      sippBerlaku: "",
       pendidikan: [
         { jenjang: "D3 Keperawatan", institusi: "Poltekkes Kemenkes Pontianak", tahun: "2013", noIjazah: "14201/POLTEK-PTK/D3/2013" },
         { jenjang: "S1 Keperawatan", institusi: "STIKes Yarsi Pontianak", tahun: "2017", noIjazah: "08412/YARSI/S1-KEP/2017" },
@@ -2185,7 +2175,7 @@ window.KOMITE_DATA = {
       pkDiusulkan: "BK III",
       areaKlinis: "pmb_kebidanan",
       str: "140252220-3918204",
-      strBerlaku: "22 Agustus 2028 (Wajib Aktif)",
+      strBerlaku: "",
       sipp: "503/1209/SIPB/DPMPTSP-C/2021",
       sippBerlaku: "22 Agustus 2026",
       pendidikan: [
@@ -2214,7 +2204,7 @@ window.KOMITE_DATA = {
   sampleLogbook: {
     perawat: {
       nama: "",
-      nip: "199204152019031004",
+      nip: "",
       jenjang: "Perawat Klinis III (PK III)",
       unit: "Ruang Rawat Inap",
       periode: "Januari 2025 s.d Desember 2025 (1 Tahun Terakhir)",
@@ -2247,7 +2237,7 @@ window.KOMITE_DATA = {
         { tgl: "08/01/2025", rm: "RM: 510201", tindakan: "Melakukan pengkajian awal kebidanan pada ibu inpartu kala I", mandiri: true, supervisi: false, paraf: "", catatan: "" },
         { tgl: "14/02/2025", rm: "RM: 510255", tindakan: "Memantau kemajuan persalinan dengan lembar partograf WHO", mandiri: true, supervisi: false, paraf: "", catatan: "" },
         { tgl: "20/03/2025", rm: "RM: 510312", tindakan: "Pertolongan persalinan fisiologis normal (APN) 60 langkah", mandiri: true, supervisi: false, paraf: "", catatan: "" },
-        { tgl: "05/04/2025", rm: "RM: 510340", tindakan: "Melakukan manajemen aktif kala III persalinan (MAK III)", mandiri: true, supervisi: false, paraf: "", catatan: "" },
+        { tgl: "05/04/2025", rm: "", tindakan: "Melakukan manajemen aktif kala III persalinan (MAK III)", mandiri: true, supervisi: false, paraf: "", catatan: "" },
         { tgl: "19/05/2025", rm: "RM: 510410", tindakan: "Penjahitan luka robekan jalan lahir / perineum derajat I & II", mandiri: true, supervisi: false, paraf: "", catatan: "" },
         { tgl: "12/06/2025", rm: "RM: 510488", tindakan: "Asuhan bayi baru lahir normal & inisiasi menyusu dini (IMD)", mandiri: true, supervisi: false, paraf: "", catatan: "" },
         { tgl: "28/07/2025", rm: "RM: 510530", tindakan: "Tata laksana awal kegawatdaruratan perdarahan pasca salin (HPP)", mandiri: false, supervisi: true, paraf: "", catatan: "" },
@@ -2267,7 +2257,7 @@ window.KOMITE_DATA = {
   // Preset Format Baku Formulir Verifikasi Sumber Asli (Primary Source Verification - PSV) Dokumen Klinis (2 Halaman RSUD dr. Soedarso)
   samplePsv: {
     nama: "",
-    nip: "199204152019031004",
+    nip: "",
     pendidikan: "S1 Keperawatan & Profesi Ners (Universitas Tanjungpura)",
     unit: "Ruang Rawat Inap",
     ijazahInstitusi: "Universitas Tanjungpura Pontianak",
@@ -2279,12 +2269,12 @@ window.KOMITE_DATA = {
     strMetode: "qr_scan",
     strHasil: "",
     strNomor: "140152123-2893812",
-    strBerlaku: "17 Agustus 2028",
+    strBerlaku: "",
     sippInstitusi: "Dinas Kesehatan / DPMPTSP Asal",
     sippMetode: "sicantik",
     sippHasil: "",
     sippNomor: "503/412/Dinkes-PP/SIPP/2023",
-    sippBerlaku: "17 Agustus 2028",
+    sippBerlaku: "",
     pelatihanInstitusi: "Pusdiklat Kemenkes / Organisasi Profesi (PPNI)",
     pelatihanMetode: "barcode",
     pelatihanHasil: "",
@@ -2309,7 +2299,7 @@ window.KOMITE_DATA = {
       nomorRegistrasi: "KRED/RSUD-DS/2026/0104",
       tanggalPengajuan: "21 Oktober 2026, 09:15 WIB",
       nama: "",
-      nip: "199204152019031004",
+      nip: "",
       unit: "Ruang Rawat Inap",
       jenjang: "PK III",
       jenisPermohonan: "Re-Kredensial Berkala",
