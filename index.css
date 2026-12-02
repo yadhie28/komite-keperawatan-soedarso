@@ -3410,7 +3410,7 @@ body.portal-gateway-active {
   z-index: 99990;
   overflow-y: auto;
   min-height: 100vh;
-  background-image: url('hero_banner.jpg');
+  background-image: url('login_bg.jpg?v=20261202');
   background-position: center;
   background-repeat: no-repeat;
   background-size: cover;
@@ -3426,10 +3426,10 @@ body.portal-gateway-active {
   position: fixed;
   inset: 0;
   background: linear-gradient(135deg,
-    rgba(6, 78, 59, 0.78),
-    rgba(13, 148, 136, 0.68),
-    rgba(14, 56, 96, 0.72));
-  backdrop-filter: blur(3px);
+    rgba(6, 78, 59, 0.66),
+    rgba(13, 148, 136, 0.54),
+    rgba(14, 56, 96, 0.62));
+  backdrop-filter: blur(2px);
   z-index: 1;
 }
 
