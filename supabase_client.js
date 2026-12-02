@@ -19,10 +19,10 @@
   const SIMULATION_ELECTION_ID = 'e1ec7100-2026-1124-0000-000000000002';
 
   const SCHEDULE = {
-    START_ISO: (window.KOMKEP_CONFIG && window.KOMKEP_CONFIG.WAKTU_BUKA_DEFAULT) || '2026-11-24T09:00:00+07:00',
-    END_ISO: (window.KOMKEP_CONFIG && window.KOMKEP_CONFIG.WAKTU_TUTUP_DEFAULT) || '2026-11-26T23:59:59+07:00',
-    STAGE_LABEL: 'SIMULASI PEMILIHAN TAHAP 2',
-    DISCLAIMER: 'SIMULASI PEMILIHAN TAHAP 2 (24 Nov 2026 09.00 WIB s.d. 26 Nov 2026 23.59 WIB) — HASIL TIDAK MENGIKAT'
+    START_ISO: (window.KOMKEP_CONFIG && window.KOMKEP_CONFIG.WAKTU_BUKA_DEFAULT) || '',
+    END_ISO: (window.KOMKEP_CONFIG && window.KOMKEP_CONFIG.WAKTU_TUTUP_DEFAULT) || '',
+    STAGE_LABEL: (window.KOMKEP_CONFIG && window.KOMKEP_CONFIG.LABEL_PEMILIHAN) || 'PEMILIHAN KETUA KOMITE KEPERAWATAN (2027–2030)',
+    DISCLAIMER: (window.KOMKEP_CONFIG && window.KOMKEP_CONFIG.JADWAL_LABEL) || 'Belum ada jadwal pemilihan resmi yang aktif'
   };
 
   function escapeHtml(str) {
@@ -442,7 +442,7 @@
   }
 
   /* ==========================================================================
-     3. E-VOTING: SIMULASI PEMILIHAN TAHAP 2 (24–25 NOV 2026, 09.00–09.00 WIB)
+     3. E-VOTING: PEMILIHAN KETUA KOMITE KEPERAWATAN (KONFIGURASI TUNGGAL KOMKEP_CONFIG)
      ========================================================================== */
   const KEY_VOTERS = 'komkep_sim2_voters';
   const KEY_BALLOTS = 'komkep_sim2_ballots';
@@ -482,6 +482,22 @@
   }
 
   function checkElectionSchedule() {
+    const cfg = window.KOMKEP_CONFIG || {};
+    if (!cfg.PEMILIHAN_AKTIF || !SCHEDULE.START_ISO || !SCHEDULE.END_ISO) {
+      return {
+        isOpen: false,
+        isCancelled: false,
+        isPaused: false,
+        isBefore: true,
+        isAfter: false,
+        isUnscheduled: true,
+        countdownStr: 'Belum Dijadwalkan',
+        statusText: cfg.JADWAL_LABEL || 'Belum ada jadwal pemilihan resmi yang aktif',
+        remainingMs: 0,
+        disclaimer: SCHEDULE.DISCLAIMER
+      };
+    }
+
     const now = new Date();
     const start = new Date(SCHEDULE.START_ISO);
     const end = new Date(SCHEDULE.END_ISO);
@@ -492,21 +508,21 @@
     const isOpen = !isBefore && !isAfter;
 
     let countdownStr = '00:00:00';
-    let statusText = 'Simulasi Tahap 2 Sedang Berlangsung';
+    let statusText = 'Pemungutan Suara Sedang Berlangsung';
     let remainingMs = 0;
 
     if (isBefore) {
       remainingMs = Math.max(0, start.getTime() - now.getTime());
       countdownStr = formatCountdown(remainingMs);
-      statusText = 'Segera Dibuka (Selasa, 24 Nov 2026 pukul 09.00 WIB)';
+      statusText = 'Segera Dibuka sesuai jadwal resmi';
     } else if (isOpen) {
       remainingMs = Math.max(0, end.getTime() - now.getTime());
       countdownStr = formatCountdown(remainingMs);
-      statusText = 'Bilik Suara Simulasi Tahap 2 AKTIF';
+      statusText = 'Bilik Suara Pemilihan AKTIF';
     } else {
       remainingMs = 0;
       countdownStr = 'Selesai';
-      statusText = 'Simulasi Tahap 2 Ditutup (Kamis, 26 Nov 2026 pukul 23.59 WIB)';
+      statusText = 'Pemungutan Suara Telah Ditutup';
     }
 
     return {
@@ -565,8 +581,8 @@
       return {
         success: false,
         message: sched.isBefore
-          ? 'Bilik suara Simulasi Tahap 2 baru dibuka pada Selasa, 24 November 2026 pukul 09.00 WIB.'
-          : 'Waktu pemungutan suara Simulasi Tahap 2 telah ditutup pada Kamis, 26 November 2026 pukul 23.59 WIB.'
+          ? 'Bilik suara belum dibuka sesuai jadwal resmi.'
+          : 'Waktu pemungutan suara telah ditutup.'
       };
     }
     const clean = normalizeId(idLogin);
@@ -588,8 +604,8 @@
         success: false,
         code: 'SCHEDULE_CLOSED',
         message: sched.isBefore
-          ? 'Simulasi Tahap 2 belum dimulai. Bilik suara dibuka pukul 09.00 WIB.'
-          : 'Simulasi Tahap 2 sudah ditutup pada 26 November 2026 pukul 23.59 WIB.'
+          ? 'Pemungutan suara belum dimulai.'
+          : 'Pemungutan suara telah ditutup.'
       };
     }
     const clean = normalizeId(idLogin);
@@ -643,7 +659,7 @@
       return {
         success: false,
         code: 'ALREADY_VOTED',
-        message: 'Akun ini sudah menggunakan hak suara pada Simulasi Tahap 2.',
+        message: 'Akun ini sudah menggunakan hak suara pada pemilihan ini.',
         receipt: voters[clean]
       };
     }
@@ -671,7 +687,7 @@
 
     return {
       success: true,
-      message: 'Suara rahasia Anda berhasil direkam pada Simulasi Tahap 2.',
+      message: 'Suara rahasia Anda berhasil direkam.',
       receipt
     };
   }
@@ -691,7 +707,7 @@
             isCentral: true,
             isCancelled: false,
             resultsAvailable: sched.isAfter,
-            closedMessage: 'Hasil perolehan suara per calon dibuka resmi setelah penutupan pada Kamis, 26 November 2026 pukul 23.59 WIB.',
+            closedMessage: 'Hasil perolehan suara per calon dibuka otomatis setelah pemungutan suara resmi ditutup.',
             election: {
               id: electionId,
               status: sched.isOpen ? 'BERLANGSUNG' : (sched.isBefore ? 'BELUM_DIMULAI' : 'SELESAI'),
@@ -730,7 +746,7 @@
       success: true,
       isCancelled: false,
       resultsAvailable: sched.isAfter,
-      closedMessage: 'Hasil perolehan suara per calon dibuka resmi setelah penutupan pada Kamis, 26 November 2026 pukul 23.59 WIB.',
+      closedMessage: 'Hasil perolehan suara per calon dibuka otomatis setelah pemungutan suara resmi ditutup.',
       election: {
         id: electionId,
         status: sched.isOpen ? 'BERLANGSUNG' : (sched.isBefore ? 'BELUM_DIMULAI' : 'SELESAI'),
@@ -766,7 +782,7 @@
     localStorage.removeItem(KEY_OVERRIDE);
     return {
       success: true,
-      message: 'Data Simulasi Pemilihan Tahap 2 berhasil direset.'
+      message: 'Data suara lokal berhasil direset.'
     };
   }
 

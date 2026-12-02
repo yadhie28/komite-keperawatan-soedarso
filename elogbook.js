@@ -4480,7 +4480,7 @@
   const state = {
     activeSubtab: 'analitik',
     isFormOpen: true,
-    selectedSdkiCode: 'D.0077',
+    selectedSdkiCode: '',
     selectedEtiology: '',
     catalogCategory: 'Semua',
     catalogSearch: '',
@@ -4667,7 +4667,7 @@
     }
 
     populateSdkiDropdown();
-    applySdkiSelection(state.selectedSdkiCode || 'D.0077');
+    if (state.selectedSdkiCode) applySdkiSelection(state.selectedSdkiCode);
   }
 
   function populateSdkiDropdown() {

@@ -15,7 +15,7 @@
 // Konfigurasi Email Resmi Administrasi Komite Keperawatan RSUD dr. Soedarso
 const EMAIL_KOMITE = "komitekeperawatanrsds2023@gmail.com";
 const EMAIL_SEKRETARIS = "komitekeperawatanrsds2023@gmail.com";
-const ADMIN_EMAILS = "komitekeperawatanrsds2023@gmail.com, komitekeperawatanrsds2023@gmail.com";
+const ADMIN_EMAILS = "komitekeperawatanrsds2023@gmail.com";
 
 function onFormSubmit(e) {
   try {
@@ -34,11 +34,11 @@ function onFormSubmit(e) {
     const jenisNip = getResp('Jenis Nomor Pegawai', 'NIP');
     const rawNip = getResp('Nomor Induk Pegawai (NIP/NIPPPK/NIK)', '000000000000000001');
     const nipFull = rawNip ? `${jenisNip !== 'NIP' ? jenisNip + '. ' : ''}${rawNip}` : 'Ketik di sini';
-    const ttl = getResp('Tempat / Tanggal Lahir', 'Pontianak, 15 April 1992');
+    const ttl = getResp('Tempat / Tanggal Lahir', '-');
     const kelamin = getResp('Jenis Kelamin', 'Laki-laki');
     const alamat = getResp('Alamat Rumah Tinggal', 'Jl. Danau Sentarum No. 42, Kota Pontianak');
-    const hp = getResp('Nomor Telepon / HP WA Aktif', '0812-5678-9012');
-    const email = getResp('Alamat Email', 'hendra.kurniawan@soedarso.kalbarprov.go.id');
+    const hp = getResp('Nomor Telepon / HP WA Aktif', '-');
+    const email = getResp('Alamat Email', '-');
     const unit = getResp('Unit Kerja / Ruang Rawat Saat Ini', 'Ruang Enggang Gading 2 (Penyakit Dalam)');
     const jabatan = getResp('Jabatan Fungsional Saat Ini', 'Perawat Ahli Pertama');
     const pkSaatIni = getResp('Level Perawat Klinis (PK) saat ini', 'PK II');
@@ -48,9 +48,9 @@ function onFormSubmit(e) {
     const institusi = getResp('Institusi Asal Lulusan', 'Universitas Tanjungpura');
     const tahunLulus = getResp('Tahun Kelulusan', '2018');
     const str = getResp('Nomor Surat Tanda Registrasi (STR)', '140152123-2893812');
-    const strExp = getResp('Masa Berlaku STR', '17 Agustus 2028');
+    const strExp = getResp('Masa Berlaku STR', '-');
     const sipp = getResp('Nomor SIPP / SIPB', '503/412/Dinkes-PP/SIPP/2023');
-    const sippExp = getResp('Masa Berlaku SIPP / SIPB', '17 Agustus 2028');
+    const sippExp = getResp('Masa Berlaku SIPP / SIPB', '-');
 
     // Checklist berkas
     const chk1 = getResp('Salinan Ijazah Terlegalisir', 'Ada').toLowerCase().includes('ada');

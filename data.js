@@ -1825,17 +1825,7 @@ window.KOMITE_DATA = {
   ],
 
   // Sample RKK Dikembalikan / Perlu Perbaikan (Sesuai Komkep BARI)
-  returnedRkk: [
-    {
-      id: "RET-01",
-      nurseName: "Ns. Bambang Prasetyo, S.Kep",
-      nip: "198509202008011007",
-      unit: "ICU Sentral",
-      pkLevel: "PK IV",
-      tglPengembalian: "16 Oktober 2026",
-      alasan: "Logbook asuhan intensif belum ditandatangani Kepala Ruangan ICU & Surat STR perpanjangan terbaru belum terunggah."
-    }
-  ],
+  returnedRkk: [],
 
   // Susunan Lengkap Struktur Komite Keperawatan Berdasarkan SK Direktur No. SK/ 280801 /RSUD/2026
   structureSK: [
@@ -2144,17 +2134,17 @@ window.KOMITE_DATA = {
   sampleCv: {
     perawat: {
       nama: "",
-      nip: "199204152019031004",
-      ttl: "Pontianak, 15 April 1992",
+      nip: "",
+      ttl: "",
       jabatan: "Perawat Pelaksana / Ketua Tim",
       unit: "Ruang Rawat Inap",
       pkSaatIni: "PK II",
       pkDiusulkan: "PK III",
       areaKlinis: "kmb_bedah_pk3",
-      str: "140152119-2849103",
-      strBerlaku: "15 April 2028 (Wajib Aktif)",
-      sipp: "503/0842/SIPP/DPMPTSP-C/2022",
-      sippBerlaku: "15 April 2027",
+      str: "",
+      strBerlaku: "",
+      sipp: "",
+      sippBerlaku: "",
       pendidikan: [
         { jenjang: "D3 Keperawatan", institusi: "Poltekkes Kemenkes Pontianak", tahun: "2013", noIjazah: "14201/POLTEK-PTK/D3/2013" },
         { jenjang: "S1 Keperawatan", institusi: "STIKes Yarsi Pontianak", tahun: "2017", noIjazah: "08412/YARSI/S1-KEP/2017" },
@@ -2185,7 +2175,7 @@ window.KOMITE_DATA = {
       pkDiusulkan: "BK III",
       areaKlinis: "pmb_kebidanan",
       str: "140252220-3918204",
-      strBerlaku: "22 Agustus 2028 (Wajib Aktif)",
+      strBerlaku: "",
       sipp: "503/1209/SIPB/DPMPTSP-C/2021",
       sippBerlaku: "22 Agustus 2026",
       pendidikan: [
@@ -2214,7 +2204,7 @@ window.KOMITE_DATA = {
   sampleLogbook: {
     perawat: {
       nama: "",
-      nip: "199204152019031004",
+      nip: "",
       jenjang: "Perawat Klinis III (PK III)",
       unit: "Ruang Rawat Inap",
       periode: "Januari 2025 s.d Desember 2025 (1 Tahun Terakhir)",
@@ -2247,7 +2237,7 @@ window.KOMITE_DATA = {
         { tgl: "08/01/2025", rm: "RM: 510201", tindakan: "Melakukan pengkajian awal kebidanan pada ibu inpartu kala I", mandiri: true, supervisi: false, paraf: "", catatan: "" },
         { tgl: "14/02/2025", rm: "RM: 510255", tindakan: "Memantau kemajuan persalinan dengan lembar partograf WHO", mandiri: true, supervisi: false, paraf: "", catatan: "" },
         { tgl: "20/03/2025", rm: "RM: 510312", tindakan: "Pertolongan persalinan fisiologis normal (APN) 60 langkah", mandiri: true, supervisi: false, paraf: "", catatan: "" },
-        { tgl: "05/04/2025", rm: "RM: 510340", tindakan: "Melakukan manajemen aktif kala III persalinan (MAK III)", mandiri: true, supervisi: false, paraf: "", catatan: "" },
+        { tgl: "05/04/2025", rm: "", tindakan: "Melakukan manajemen aktif kala III persalinan (MAK III)", mandiri: true, supervisi: false, paraf: "", catatan: "" },
         { tgl: "19/05/2025", rm: "RM: 510410", tindakan: "Penjahitan luka robekan jalan lahir / perineum derajat I & II", mandiri: true, supervisi: false, paraf: "", catatan: "" },
         { tgl: "12/06/2025", rm: "RM: 510488", tindakan: "Asuhan bayi baru lahir normal & inisiasi menyusu dini (IMD)", mandiri: true, supervisi: false, paraf: "", catatan: "" },
         { tgl: "28/07/2025", rm: "RM: 510530", tindakan: "Tata laksana awal kegawatdaruratan perdarahan pasca salin (HPP)", mandiri: false, supervisi: true, paraf: "", catatan: "" },
@@ -2267,7 +2257,7 @@ window.KOMITE_DATA = {
   // Preset Format Baku Formulir Verifikasi Sumber Asli (Primary Source Verification - PSV) Dokumen Klinis (2 Halaman RSUD dr. Soedarso)
   samplePsv: {
     nama: "",
-    nip: "199204152019031004",
+    nip: "",
     pendidikan: "S1 Keperawatan & Profesi Ners (Universitas Tanjungpura)",
     unit: "Ruang Rawat Inap",
     ijazahInstitusi: "Universitas Tanjungpura Pontianak",
@@ -2279,12 +2269,12 @@ window.KOMITE_DATA = {
     strMetode: "qr_scan",
     strHasil: "",
     strNomor: "140152123-2893812",
-    strBerlaku: "17 Agustus 2028",
+    strBerlaku: "",
     sippInstitusi: "Dinas Kesehatan / DPMPTSP Asal",
     sippMetode: "sicantik",
     sippHasil: "",
     sippNomor: "503/412/Dinkes-PP/SIPP/2023",
-    sippBerlaku: "17 Agustus 2028",
+    sippBerlaku: "",
     pelatihanInstitusi: "Pusdiklat Kemenkes / Organisasi Profesi (PPNI)",
     pelatihanMetode: "barcode",
     pelatihanHasil: "",
@@ -2303,147 +2293,13 @@ window.KOMITE_DATA = {
   },
 
   // Data Master Usulan Permohonan Kredensialing (Riwayat Usulan & Pengawasan Pimpinan)
-  credentialApplications: [
-    {
-      id: "KRED-2026-001",
-      nomorRegistrasi: "KRED/RSUD-DS/2026/0104",
-      tanggalPengajuan: "21 Oktober 2026, 09:15 WIB",
-      nama: "",
-      nip: "199204152019031004",
-      unit: "Ruang Rawat Inap",
-      jenjang: "PK III",
-      jenisPermohonan: "Re-Kredensial Berkala",
-      areaKlinis: "kmb_bedah_pk3",
-      areaName: "Keperawatan Bedah Dewasa Lanjut (PK III)",
-      strNumber: "140152123-2893812",
-      strExpiry: "2028-08-17",
-      sippNumber: "503/412/Dinkes-PP/SIPP/2023",
-      pendidikan: "S1 Keperawatan & Profesi Ners (Universitas Tanjungpura)",
-      status: "Menunggu Verifikasi Subkomite",
-      totalTindakan: 40,
-      dokumen: { cv: true, logbook: true, surat: true, rkk: true, psv: true, berkas8: true },
-      psvChecklist: { pddikti: false, strBsre: false, sipp: false, pelatihan: false },
-      verifikator: {
-        nama: "",
-        nip: "",
-        tanggal: "",
-        catatan: "",
-        status: "Belum Diverifikasi"
-      },
-      mitraBestari: {
-        nama: "Tim Mitra Bestari Subkomite Kredensial",
-        tanggal: "",
-        rekomendasi: "Belum Ditelaah",
-        catatan: ""
-      },
-      pengawasanPimpinan: {
-        statusReview: "Dalam Pemantauan",
-        catatanKetua: "",
-        catatanSekretaris: "Berkas lengkap terunggah di Langkah 6. Disposisikan ke Tim Subkomite Kredensial untuk verifikasi sumber primer (PSV).",
-        waktuMonitoring: "21 Oktober 2026, 09:30 WIB"
-      },
-      timeline: [
-        { waktu: "21 Oktober 2026, 09:15 WIB", user: " (Pengusul)", aksi: "Mengajukan Permohonan Kredensialing & Mengunggah 8 Berkas Persyaratan Lengkap (Tahap 6 Selesai)" },
-        { waktu: "21 Oktober 2026, 09:30 WIB", user: "Ns. Rusmulyadi, S.Kep., MARS (Sekretaris Komite)", aksi: "Monitoring Pengawasan Pimpinan: Berkas masuk tercatat di sistem (Notifikasi terkirim ke email komite & sekretaris)" }
-      ]
-    },
-    {
-      id: "KRED-2026-002",
-      nomorRegistrasi: "KRED/RSUD-DS/2026/0098",
-      tanggalPengajuan: "20 Oktober 2026, 14:00 WIB",
-      nama: "Bdn. Siti Rahmawati, S.Tr.Keb",
-      nip: "199103112014022003",
-      unit: "Ruang Bersalin (VK) & Maternal",
-      jenjang: "PMB",
-      jenisPermohonan: "Rekredensialing / Kenaikan Jenjang",
-      areaKlinis: "pmb_kebidanan",
-      areaName: "Pelayanan Kebidanan Komprehensif (Bidan Klinis)",
-      strNumber: "140262114-4902183",
-      strExpiry: "2029-03-11",
-      sippNumber: "503/218/Dinkes-PP/SIPB/2024",
-      pendidikan: "D-IV Kebidanan & Profesi Bidan (Poltekkes Pontianak)",
-      status: "Proses Telaah Mitra Bestari",
-      totalTindakan: 25,
-      dokumen: { cv: true, logbook: true, surat: true, rkk: true, psv: true, berkas8: true },
-      psvChecklist: { pddikti: true, strBsre: true, sipp: true, pelatihan: true },
-      verifikator: {
-        nama: "Ns. Yohanes Rindo Ari Wijoyo, S.Kep",
-        nip: "198506122010011012",
-        tanggal: "20 Oktober 2026",
-        catatan: "Seluruh berkas persyaratan dan dokumen sumber primer (PSV) telah terverifikasi sah. STR aktif BSrE sahih, SIPP SiCantik berlaku, logbook 10 tindakan telah disahkan Ka.Ru. Berkas siap ditelaah Mitra Bestari Kebidanan.",
-        status: "Terverifikasi Memenuhi Syarat"
-      },
-      mitraBestari: {
-        nama: "Bdn. Hj. Maryati, S.ST, M.Kes",
-        tanggal: "20 Oktober 2026",
-        rekomendasi: "Disetujui Penuh",
-        catatan: "Seluruh kewenangan klinis PMB yang diajukan sesuai dengan Buku Putih Kebidanan 2026 dan portofolio kompetensi asuhan maternal."
-      },
-      pengawasanPimpinan: {
-        statusReview: "Proses Asesmen Klinis",
-        catatanKetua: "Telaah berjalan sesuai prosedur akreditasi KARS STARKES.",
-        catatanSekretaris: "Mitra Bestari telah menerima disposisi dan sedang menyelesaikan penilaian rincian kewenangan klinis.",
-        waktuMonitoring: "20 Oktober 2026, 16:15 WIB"
-      },
-      timeline: [
-        { waktu: "20 Oktober 2026, 14:00 WIB", user: "Bdn. Siti Rahmawati (Pengusul)", aksi: "Mengajukan Permohonan Kenaikan Jenjang Klinis" },
-        { waktu: "20 Oktober 2026, 15:30 WIB", user: "Ns. Yohanes Rindo Ari Wijoyo (Ketua Subkomite Kredensial)", aksi: "Melakukan Verifikasi Berkas & Pemeriksaan Sumber Asli (PSV) - Status Sahih" },
-        { waktu: "20 Oktober 2026, 16:15 WIB", user: "Ns. Rusmulyadi (Sekretaris Komite)", aksi: "Monitoring Pengawasan: Menyetujui Disposisi Penelaahan ke Mitra Bestari" }
-      ]
-    },
-    {
-      id: "KRED-2026-003",
-      nomorRegistrasi: "KRED/RSUD-DS/2026/0087",
-      tanggalPengajuan: "19 Oktober 2026, 10:30 WIB",
-      nama: "Ns. Bambang Prasetyo, S.Kep",
-      nip: "198509202008011007",
-      unit: "ICU Sentral (Intensive Care Unit)",
-      jenjang: "PK IV",
-      jenisPermohonan: "Re-Kredensial Berkala",
-      areaKlinis: "kmb_intensif_pk4",
-      areaName: "Keperawatan Intensif Care / ICU Lanjut (PK IV)",
-      strNumber: "140151108-1928374",
-      strExpiry: "2027-09-20",
-      sippNumber: "503/890/Dinkes-PP/SIPP/2023",
-      pendidikan: "S1 Keperawatan & Ners Spesialis (Universitas Indonesia)",
-      status: "Menunggu Pengesahan Pimpinan",
-      totalTindakan: 40,
-      dokumen: { cv: true, logbook: true, surat: true, rkk: true, psv: true, berkas8: true },
-      psvChecklist: { pddikti: true, strBsre: true, sipp: true, pelatihan: true },
-      verifikator: {
-        nama: "Tri Herda Permana Sari, A.Md.Kep",
-        nip: "198801122011012004",
-        tanggal: "19 Oktober 2026",
-        catatan: "Dokumen administrasi dan sertifikat ICU KARS lengkap dan terakreditasi.",
-        status: "Terverifikasi Memenuhi Syarat"
-      },
-      mitraBestari: {
-        nama: "Ns. Muhammad Ridwan, M.Kep",
-        tanggal: "19 Oktober 2026",
-        rekomendasi: "Disetujui Penuh",
-        catatan: "Rekomendasi Kewenangan Klinis PK IV Intensive Care: 38 Mandiri, 2 Supervisi tindakan advance."
-      },
-      pengawasanPimpinan: {
-        statusReview: "Menunggu Tanda Tangan Rekomendasi Ketua Komite",
-        catatanKetua: "Telah ditelaah. Rekomendasi penerbitan SPK/RKK memenuhi standar PMK 49/2013.",
-        catatanSekretaris: "Draf berkas rekomendasi penugasan klinis telah disiapkan untuk diteruskan ke Direktur Rumah Sakit.",
-        waktuMonitoring: "19 Oktober 2026, 17:00 WIB"
-      },
-      timeline: [
-        { waktu: "19 Oktober 2026, 10:30 WIB", user: "Ns. Bambang Prasetyo (Pengusul)", aksi: "Mengajukan Permohonan Re-Kredensialing ICU PK IV" },
-        { waktu: "19 Oktober 2026, 13:45 WIB", user: "Tri Herda Permana Sari (Anggota Subkomite Kredensial)", aksi: "Verifikasi Berkas & Checklist PSV - Lengkap Sahih" },
-        { waktu: "19 Oktober 2026, 15:30 WIB", user: "Ns. Yohanes Rindo Ari Wijoyo (Ketua Subkomite Kredensial)", aksi: "Menerbitkan Hasil Rekomendasi Subkomite ke Pimpinan Komite" },
-        { waktu: "19 Oktober 2026, 17:00 WIB", user: "M. Separia Russanto (Ketua Komite Keperawatan)", aksi: "Pemantauan & Review Akhir Berkas: Siap Diteruskan ke Direktur" }
-      ]
-    }
-  ],
+  credentialApplications: [],
 
   // Konfigurasi Notifikasi Administrasi Resmi (Email Komite & Sekretaris)
   administrativeNotification: {
     enabled: true,
     recipients: [
-      { name: "Komite Keperawatan RSUD dr. Soedarso", email: "komitekeperawatanrsds2023@gmail.com", role: "Pimpinan & Sekretariat" },
-      { name: "Ns. Rusmulyadi, S.Kep., MARS", email: "komitekeperawatanrsds2023@gmail.com", role: "Sekretaris Komite Keperawatan" }
+      { name: "Sekretariat Komite Keperawatan RSUD dr. Soedarso", email: "komitekeperawatanrsds2023@gmail.com", role: "Pimpinan & Sekretariat" }
     ],
     primaryEmails: ["komitekeperawatanrsds2023@gmail.com"],
     events: [
