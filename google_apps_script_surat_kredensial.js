@@ -15,7 +15,7 @@
 // Konfigurasi Email Resmi Administrasi Komite Keperawatan RSUD dr. Soedarso
 const EMAIL_KOMITE = "komitekeperawatanrsds2023@gmail.com";
 const EMAIL_SEKRETARIS = "komitekeperawatanrsds2023@gmail.com";
-const ADMIN_EMAILS = "komitekeperawatanrsds2023@gmail.com, komitekeperawatanrsds2023@gmail.com";
+const ADMIN_EMAILS = "komitekeperawatanrsds2023@gmail.com";
 
 function onFormSubmit(e) {
   try {

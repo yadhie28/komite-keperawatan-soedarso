@@ -197,7 +197,7 @@
           <div class="top-info-item" title="Email Sekretaris Komite Keperawatan">
             <i class="fa-solid fa-user-pen" style="color: #fde68a;"></i>
             <a href="mailto:komitekeperawatanrsds2023@gmail.com" style="color: inherit; text-decoration: none; font-weight: 600;">
-              Sekretariat: komitekeperawatanrsds2023@gmail.com
+              Sekretariat Komite Keperawatan
             </a>
           </div>
         </div>
@@ -474,7 +474,7 @@
             <div class="org-chart-badges">
               <span class="org-badge-pill gold"><i class="fa-solid fa-scroll"></i> PMK RI No. 49 / 2013</span>
               <span class="org-badge-pill teal"><i class="fa-solid fa-calendar-check"></i> Periode 2024 - 2027</span>
-              <span class="org-badge-pill slate"><i class="fa-solid fa-users"></i> 24 Pengurus Resmi</span>
+              <span class="org-badge-pill slate"><i class="fa-solid fa-users"></i> <span data-dynamic-count="totalPengurus">-</span> Pengurus Resmi</span>
             </div>
             <div class="org-chart-legend">
               <div class="org-legend-item">
@@ -831,7 +831,7 @@
                       <div style="font-weight: 800; font-size: 0.98rem; color: var(--primary-800);">
                         Tenaga Keperawatan & Kebidanan RSUD Dokter Soedarso
                       </div>
-                      <span class="org-badge-pill teal">&gt; 700 Tenaga Klinis Aktif</span>
+                      <span class="org-badge-pill teal"><span data-dynamic-count="totalTenaga">-</span> Tenaga Klinis Aktif</span>
                     </div>
                     <div style="font-size: 0.76rem; color: var(--text-muted); margin-top: 3px;">
                       Seluruh staf perawat dan bidan pelaksana asuhan pada seluruh instalasi pelayanan klinis terakreditasi:
@@ -1457,7 +1457,7 @@
               <span class="chart-title"><i class="fa-solid fa-id-badge" style="color: var(--primary-600); margin-right: 0.45rem;"></i>Status Kepegawaian &amp; Estimasi Golongan</span>
               <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem;">Komposisi PNS, PPPK, BLUD, gender &amp; estimasi golongan (TMT &amp; BUP)</p>
             </div>
-            <span class="badge-official">717 AKTIF</span>
+            <span class="badge-official"><span data-dynamic-count="totalTenaga">-</span> AKTIF</span>
           </div>
           <div id="chartStatusPangkatDist" style="width: 100%; height: auto;">
             <!-- Rendered via JS -->
@@ -1472,7 +1472,7 @@
             <span class="chart-title"><i class="fa-solid fa-venus-mars" style="color: var(--primary-600); margin-right: 0.45rem;"></i>Distribusi Jenis Kelamin Tenaga Perawat</span>
             <p style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.15rem;">Proporsi Perempuan &amp; Laki-laki tenaga perawat berdasarkan status kepegawaian dan klaster layanan (tidak termasuk bidan)</p>
           </div>
-          <span id="genderTotalBadge" class="badge-official" style="font-size: 0.78rem;">646 Perawat</span>
+          <span id="genderTotalBadge" class="badge-official" style="font-size: 0.78rem;"><span data-dynamic-count="totalPerawat">-</span> Perawat</span>
         </div>
         <div id="chartGenderDist" style="width: 100%; height: auto;">
           <!-- Rendered via JS -->
@@ -2074,15 +2074,16 @@
                   <optgroup label="── A. INSTALASI RAWAT INAP A (SK/031103/RSUD/2025: 574 TT) ──">
                     <option value="Ruang Singkut Buluh">Ruang Singkut Buluh (13 TT)</option>
                     <option value="Ruang PPT">Ruang PPT (43 TT)</option>
-                    <option value="Ruang A - Anak">Ruang A - Anak (95 TT)</option>
+                    <option value="A (Anak)">A (Anak) (99 TT)</option>
                     <option value="Ruang B - Perinatologi">Ruang B - Perinatologi (25 TT)</option>
                     <option value="Ruang ULS - Syaraf">Ruang ULS - Syaraf (33 TT)</option>
                     <option value="Ruang Camar - Kemoterapi">Ruang Camar - Kemoterapi (34 TT)</option>
                     <option value="Ruang Kerapu - Penyakit Dalam">Ruang Kerapu - Penyakit Dalam Pria &amp; Wanita (37 TT)</option>
                     <option value="Ruang Meranti">Ruang Meranti (40 TT)</option>
                     <option value="Ruang Mahoni">Ruang Mahoni (41 TT)</option>
-                    <option value="Ruang Ramin">Ruang Ramin (25 TT)</option>
-                    <option value="Ruang Arwana">Ruang Arwana (10 TT)</option>
+                    <option value="Ramin Dewasa">Ramin Dewasa (28 TT)</option>
+                  <option value="Ramin Bayi">Ramin Bayi (5 TT)</option>
+                    <option value="Arwana">Arwana (20 TT)</option>
                     <option value="Ruang Kakap">Ruang Kakap (Penyakit Dalam, 41 TT)</option>
                     <option value="Ruang Rawat Inap Isolasi Paru">Ruang Rawat Inap Isolasi Paru (38 TT)</option>
                   </optgroup>
@@ -3062,7 +3063,7 @@
               <h4>PEMERINTAH PROVINSI KALIMANTAN BARAT</h4>
               <h2>RUMAH SAKIT UMUM DAERAH DOKTER SOEDARSO</h2>
               <p>Jalan DR. Soedarso No. 1 Pontianak Tenggara, Kota Pontianak, Kalimantan Barat 78124</p>
-              <p>Telepon: (0561) 737701, Fax: (0561) 737702 | Laman: rsudsoedarso.kalbarprov.go.id</p>
+              <p>Telepon: (0561) 737701, (0561) 746152, Fax: (0561) 736528 | Laman: rsuddrsoedarso.kalbarprov.go.id</p>
             </div>
           </div>
 
@@ -4672,7 +4673,7 @@
               </div>
               <div style="display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap;">
                 <button type="button" class="btn-secondary" style="font-size: 0.74rem; padding: 0.35rem 0.75rem; background: #e0f2fe; color: #0369a1; border-color: #7dd3fc; font-weight: 700;" onclick="openWhiteBookCatalogModal()" title="Buka dialog pencarian dan katalog lengkap seluruh opsi tindakan Buku Putih 2026">
-                  <i class="fa-solid fa-book-medical"></i> Katalog Opsi White Book (582 Tindakan)
+                  <i class="fa-solid fa-book-medical"></i> Katalog Opsi White Book (<span data-dynamic-count="totalWhiteBook">383</span> Tindakan)
                 </button>
                 <button type="button" class="btn-secondary" style="font-size: 0.74rem; padding: 0.35rem 0.75rem; background: #f3e8ff; color: #6b21a8; border-color: #d8b4fe; font-weight: 700;" onclick="showQuick10ActionsSelector()" title="Muat 10 tindakan asuhan terverifikasi standar White Book sesuai jenjang perawat">
                   <i class="fa-solid fa-wand-magic-sparkles"></i> Isi Otomatis 10 Tindakan
@@ -4884,7 +4885,7 @@
 
   <!-- ========================================================================
        MODAL: KATALOG LENGKAP OPSI TINDAKAN BUKU PUTIH (WHITE BOOK 2026)
-       582+ STANDAR KEWENANGAN KLINIS KEPERAWATAN & KEBIDANAN RSUD DR. SOEDARSO
+       STANDAR KEWENANGAN KLINIS KEPERAWATAN & KEBIDANAN RSUD DR. SOEDARSO
        ======================================================================== -->
   <div class="modal-overlay" id="modalWhiteBookCatalog">
     <div class="modal-container modal-container-lg" style="max-width: 980px; max-height: 90vh; display: flex; flex-direction: column;">
@@ -4896,7 +4897,7 @@
               Katalog Opsi Tindakan Klinis (Buku Putih / White Book 2026)
             </div>
             <div style="font-size: 0.76rem; color: #bae6fd; font-weight: 500;">
-              Standar Baku Rincian Kewenangan Klinis (RKK) RSUD Dr. Soedarso Pontianak (582+ Prosedur Tindakan)
+              Standar Baku Rincian Kewenangan Klinis (RKK) RSUD Dr. Soedarso Pontianak (<span data-dynamic-count="totalWhiteBook">383</span> Prosedur Tindakan)
             </div>
           </div>
         </div>
@@ -4930,7 +4931,7 @@
         </div>
 
         <div style="font-size: 0.78rem; color: #475569; margin-bottom: 0.65rem; display: flex; justify-content: space-between; align-items: center;">
-          <span id="catalogCountInfo">Menampilkan 582 tindakan White Book</span>
+          <span id="catalogCountInfo">Menampilkan <span data-dynamic-count="totalWhiteBook">383</span> tindakan White Book</span>
           <span style="font-style: italic; color: #64748b;"><i class="fa-solid fa-circle-info"></i> Klik <strong>"Gunakan Tindakan Ini"</strong> untuk memasukkan ke baris logbook yang aktif</span>
         </div>
 
@@ -5771,7 +5772,7 @@
               <option value="Kakap">Kakap</option>
                   </optgroup>
 
-                  <optgroup label="B. INSTALASI JANTUNG TERPADU (55 TT)">
+                  <optgroup label="B. RAWAT INAP JANTUNG TERPADU (50 TT)">
                     <option value="Instalasi Jantung Terpadu - ICVCU">Instalasi Jantung Terpadu - ICVCU</option>
                     <option value="Instalasi Jantung Terpadu - HCU">Instalasi Jantung Terpadu - HCU</option>
                     <option value="Instalasi Jantung Terpadu - VIP">Instalasi Jantung Terpadu - VIP</option>
@@ -5779,7 +5780,7 @@
                     <option value="Instalasi Jantung Terpadu - Non Kelas">Instalasi Jantung Terpadu - Non Kelas</option>
                   </optgroup>
 
-                  <optgroup label="C. RUANG TINDAKAN (53 TT)">
+                  <optgroup label="C. RUANG TINDAKAN (51 TT)">
                     <option value="Cendana">Cendana</option>
                     <option value="Instalasi Gawat Darurat (IGD)">Instalasi Gawat Darurat (IGD)</option>
                     <option value="IGD Kebidanan">IGD Kebidanan</option>
@@ -5787,7 +5788,7 @@
                     <option value="OK IGD">OK IGD</option>
                   </optgroup>
 
-                  <optgroup label="D. RUANG RAWAT KHUSUS (51 TT)">
+                  <optgroup label="D. RUANG RAWAT KHUSUS (74 TT)">
                     <option value="Thalassemia">Thalassemia</option>
                     <option value="HD Rawat Jalan">HD Rawat Jalan</option>
                     <option value="HD Rawat Inap">HD Rawat Inap</option>
@@ -7010,7 +7011,7 @@
             <div style="font-size: 1.1rem; font-weight: 800; display: flex; align-items: center; gap: 0.5rem;">
               Database Standar Diagnosis Keperawatan Indonesia (SDKI - PPNI)
               <span style="background: rgba(20,184,166,0.3); color: #ccfbf1; font-size: 0.68rem; font-family: monospace; font-weight: 800; padding: 2px 8px; border-radius: 999px;">
-                30 Entri Resmi
+                <span data-dynamic-count="totalSdki">147</span> Entri Resmi
               </span>
             </div>
             <p style="font-size: 0.75rem; color: rgba(255,255,255,0.85); margin: 2px 0 0 0;">

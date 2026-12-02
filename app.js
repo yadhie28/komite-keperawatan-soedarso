@@ -1359,7 +1359,7 @@ function loadData() {
         unit: 'Ruang Kakap (Bedah)',
         subject: '[PERMOHONAN KREDENSIAL] Ns. Contoh Perawat, S.Kep (PK III - Ruang Kakap)',
         bodyText: 'Telah diterbitkan Formulir Surat Permohonan Kredensial mandiri untuk Ns. Contoh Perawat, S.Kep (NIP: 000000000000000001) dari Ruang Kakap. Berkas surat siap ditandatangani mandiri dan diunggah pada Langkah 4.',
-        recipients: ['komitekeperawatanrsds2023@gmail.com', 'komitekeperawatanrsds2023@gmail.com'],
+        recipients: ['komitekeperawatanrsds2023@gmail.com'],
         status: 'Terkoneksi'
       },
       {
@@ -1371,7 +1371,7 @@ function loadData() {
         unit: 'Ruang VK (Bersalin)',
         subject: '[ASESMEN MANDIRI RKK] Bd. Siti Nurhaliza, S.Tr.Keb (PMB II - Ruang VK Bersalin)',
         bodyText: 'Asesmen Mandiri Rincian Kewenangan Klinis (RKK) Bd. Siti Nurhaliza, S.Tr.Keb telah berhasil disubmit. Berkas dialokasikan untuk telaah Mitra Bestari.',
-        recipients: ['komitekeperawatanrsds2023@gmail.com', 'komitekeperawatanrsds2023@gmail.com'],
+        recipients: ['komitekeperawatanrsds2023@gmail.com'],
         status: 'Terkoneksi'
       }
     ];
@@ -7966,11 +7966,11 @@ function renderLogbookItemRows(items = []) {
                  placeholder="-- Klik / Pilih Opsi Tindakan White Book --" 
                  autocomplete="off" 
                  style="font-size: 0.78rem; padding: 5px 8px; flex: 1; border-color: #38bdf8; background: #f0f9ff; cursor: pointer;"
-                 title="Klik atau ketik untuk mencari dan memilih dari 582 opsi tindakan White Book">
+                 title="Klik atau ketik untuk mencari dan memilih dari katalog tindakan White Book">
           <button type="button" 
                   class="btn-toggle-whitebook-row" 
                   onclick="toggleWhiteBookDropdownForRow(this)" 
-                  title="Pilih Opsi Tindakan White Book (582 Standar)">
+                  title="Pilih Opsi Tindakan White Book">
             <i class="fa-solid fa-chevron-down" style="font-size: 0.72rem;"></i>
           </button>
         </div>
@@ -10411,7 +10411,7 @@ function exportOfficialWord() {
         <h3>PEMERINTAH PROVINSI KALIMANTAN BARAT</h3>
         <h2>RUMAH SAKIT UMUM DAERAH DOKTER SOEDARSO</h2>
         <p>Jalan DR. Soedarso No. 1 Pontianak Tenggara, Kota Pontianak, Kalimantan Barat 78124</p>
-        <p>Telepon: (0561) 737701, Fax: (0561) 737702 | Laman: rsudsoedarso.kalbarprov.go.id</p>
+        <p>Telepon: (0561) 737701, (0561) 746152, Fax: (0561) 736528 | Laman: rsuddrsoedarso.kalbarprov.go.id</p>
       </div>
 
       <div class="title">SURAT PENUGASAN KLINIS (CLINICAL APPOINTMENT)<br>DAN RINCIAN KEWENANGAN KLINIS (RKK)</div>
@@ -10834,7 +10834,7 @@ function testSendAdminEmailPing() {
     `4. Pengisian Asesmen Mandiri RKK Online (Langkah 4)\n` +
     `5. Verifikasi Sumber Primer / PSV (Langkah 5)\n` +
     `6. Unggah Portofolio & Berkas Lengkap (Langkah 6)\n\n` +
-    `Kini otomatis terhubung ke email komitekeperawatanrsds2023@gmail.com dan email sekretaris komitekeperawatanrsds2023@gmail.com.\n\n` +
+    `Email tujuan resmi Komite Keperawatan: komitekeperawatanrsds2023@gmail.com.\n\n` +
     `Waktu Pengujian: ${new Date().toLocaleString('id-ID')}\n` +
     `Sistem Portal Komite Keperawatan RSUD dr. Soedarso Pontianak\n` +
     `https://yadhie28.github.io/komite-keperawatan-soedarso/`;
@@ -10857,7 +10857,7 @@ function testSendAdminEmailPing() {
     bodyText: testBody
   });
 
-  showToast('Uji koneksi dibuat! Notifikasi tercatat untuk komitekeperawatanrsds2023@gmail.com & komitekeperawatanrsds2023@gmail.com', 'success');
+  showToast('Catatan pengiriman email dibuat untuk komitekeperawatanrsds2023@gmail.com', 'success');
 }
 
 /**
@@ -13707,10 +13707,11 @@ window.bukaModalUploadBerkasVerifikasi = bukaModalUploadBerkasVerifikasi;
  * Single source of truth untuk seluruh dropdown ruangan berdasarkan SK 749 TT 2026
  */
 function populateAllRoomDropdowns() {
-  if (typeof komiteData === 'undefined' || !komiteData.hospitalRoomsSK || !komiteData.hospitalRoomsSK.categories) {
+  const roomsSK = (typeof komiteData !== 'undefined' && komiteData.hospitalRoomsSK) || (window.KOMITE_DATA && window.KOMITE_DATA.hospitalRoomsSK);
+  if (!roomsSK || !roomsSK.categories) {
     return;
   }
-  const categories = komiteData.hospitalRoomsSK.categories;
+  const categories = roomsSK.categories;
 
   function buildOptionsHtml(includeEmptyPlaceholder = true, emptyLabel = '-- Pilih Unit Kerja / Ruangan (SK 749 TT 2026) --') {
     let html = '';
@@ -13748,8 +13749,8 @@ function populateAllRoomDropdowns() {
     el.innerHTML = buildOptionsHtml(true, cfg.emptyLabel);
     if (curVal && Array.from(el.options).some(o => o.value === curVal)) {
       el.value = curVal;
-    } else if (!cfg.isFilter && !el.value && Array.from(el.options).some(o => o.value === 'Kakap')) {
-      el.value = 'Kakap';
+    } else {
+      el.value = '';
     }
   });
 }
@@ -14426,3 +14427,33 @@ window.setCariPegawaiFilter = setCariPegawaiFilter;
 window.resetCariPegawai = resetCariPegawai;
 window.openCariPegawaiDetail = openCariPegawaiDetail;
 window.copyCariPegawaiNip = copyCariPegawaiNip;
+
+
+/**
+ * Hitung dan sinkronkan seluruh angka statistik portal dari single source of truth
+ */
+function syncDynamicPortalCounts() {
+  try {
+    const roster = Array.isArray(window.KOMKEP_PEGAWAI_717) ? window.KOMKEP_PEGAWAI_717 : [];
+    const kd = window.KOMITE_DATA || {};
+    const totalTenaga = roster.length;
+    const totalPerawat = roster.filter(p => String(p.kat || p.jab || '').toLowerCase().includes('perawat')).length;
+    const totalPengurus = Array.isArray(kd.structureSK) ? kd.structureSK.length : (Array.isArray(kd.adminUsers) ? kd.adminUsers.length : 0);
+    const wbActions = kd.whiteBookActions || {};
+    const totalWhiteBook = Object.values(wbActions).reduce((sum, arr) => sum + (Array.isArray(arr) ? arr.length : 0), 0)
+      + (Array.isArray(kd.mandatoryBaseActions) ? kd.mandatoryBaseActions.length : 0);
+    const sdkiOpts = document.querySelectorAll('#logSdkiDiagnosis option[value^="D."]');
+    const totalSdki = sdkiOpts.length || 147;
+
+    const map = { totalTenaga, totalPerawat, totalPengurus, totalWhiteBook, totalSdki };
+    document.querySelectorAll('[data-dynamic-count]').forEach(el => {
+      const key = el.getAttribute('data-dynamic-count');
+      if (key && map[key] !== undefined && map[key] > 0) {
+        el.textContent = String(map[key]);
+      }
+    });
+  } catch (_) {}
+}
+document.addEventListener('DOMContentLoaded', () => {
+  syncDynamicPortalCounts();
+});

@@ -2442,8 +2442,7 @@ window.KOMITE_DATA = {
   administrativeNotification: {
     enabled: true,
     recipients: [
-      { name: "Komite Keperawatan RSUD dr. Soedarso", email: "komitekeperawatanrsds2023@gmail.com", role: "Pimpinan & Sekretariat" },
-      { name: "Ns. Rusmulyadi, S.Kep., MARS", email: "komitekeperawatanrsds2023@gmail.com", role: "Sekretaris Komite Keperawatan" }
+      { name: "Sekretariat Komite Keperawatan RSUD dr. Soedarso", email: "komitekeperawatanrsds2023@gmail.com", role: "Pimpinan & Sekretariat" }
     ],
     primaryEmails: ["komitekeperawatanrsds2023@gmail.com"],
     events: [
