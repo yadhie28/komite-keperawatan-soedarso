@@ -6606,8 +6606,8 @@ function getActiveCvMasterData() {
 
   const str = getElVal('cvStr') || stored.str || '';
   const strBerlaku = getElVal('cvStrBerlaku') || stored.strBerlaku || '';
-  const sipp = getElVal('cvSipp') || stored.sipp || '503/0842/SIPP/DPMPTSP-C/2022';
-  const sippBerlaku = getElVal('cvSippBerlaku') || stored.sippBerlaku || '15 April 2027';
+  const sipp = getElVal('cvSipp') || stored.sipp || '';
+  const sippBerlaku = getElVal('cvSippBerlaku') || stored.sippBerlaku || '';
 
   // Education
   const eduList = stored.pendidikan || [];

@@ -1849,6 +1849,7 @@
                 <div>
                   <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #0f172a;">Pilih Diagnosis SDKI (Daftar Lengkap Berdasarkan Kategori)*</label>
                   <select id="logSdkiSelect" class="form-input" style="font-size: 0.8rem;" onchange="ELogbookKomkep.applySdkiSelection(this.value)" required>
+                    <option value="">-- Pilih Diagnosis SDKI --</option>
 <option value="">-- Pilih Diagnosis SDKI (Standar PPNI) --</option>
   <optgroup label="── FISIOLOGIS • RESPIRASI ──">
     <option value="D.0001">[D.0001] Bersihan Jalan Napas Tidak Efektif</option>
@@ -2870,6 +2871,7 @@
                     Pilih Rumpun / Area Kekhususan Tindakan Klinis:
                   </label>
                   <select class="form-select" id="formRkkAreaFilter" onchange="onStep3AreaFilterChange(this.value)" style="font-weight: 600; font-size: 0.83rem; padding: 0.45rem 0.75rem; border: 1.5px solid var(--primary-600); background-color: #f8fafc;">
+                    <option value="">-- Pilih Rumpun / Area Klinis --</option>
                     <option value="">-- Tampilkan Seluruh Rincian Tindakan Klinis (Buku Putih 2026) --</option>
 
                     <optgroup label="1. RUMPUN KEPERAWATAN GENERALIS (ASUHAN DASAR)">
@@ -4345,11 +4347,11 @@
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
                   <label class="form-label">Nomor SIPP (Perawat) / SIPB (Bidan) <span class="req">*</span></label>
-                  <input type="text" class="form-input" id="cvSipp" value="503/0842/SIPP/DPMPTSP-C/2022" placeholder="Nomor SIPP/SIPB (Contoh: 503/0842/SIPP/DPMPTSP-C/2022)" required>
+                  <input type="text" class="form-input" id="cvSipp" value="" placeholder="Masukkan Nomor SIPP / SIPB" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
                   <label class="form-label">Masa Berlaku SIPP / SIPB <span class="req">*</span></label>
-                  <input type="text" class="form-input" id="cvSippBerlaku" value="15 April 2027" placeholder="Berakhir Tanggal: DD / MM / YYYY" required>
+                  <input type="text" class="form-input" id="cvSippBerlaku" value="" placeholder="Berakhir Tanggal: DD / MM / YYYY" required>
                 </div>
               </div>
             </div>
@@ -4702,6 +4704,7 @@
               <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
                 <div style="flex: 1; min-width: 300px;">
                   <select id="selectRumpunWhiteBook" class="form-select" style="font-size: 0.82rem; padding: 7px 10px; border: 1.5px solid #0284c7; background: #ffffff; font-weight: 600; color: #0f172a; border-radius: 6px; cursor: pointer; width: 100%; box-shadow: 0 1px 2px rgba(0,0,0,0.05);" onchange="onSelectRumpunLogbook(this.value)">
+                    <option value="">-- Pilih Rumpun White Book --</option>
                     <option value="">-- PILIH 1 RUMPUN (OTOMATIS TERISI 10 TINDAKAN DARI NOMOR 1 s.d 10) --</option>
                     
                     <optgroup label="A. RUMPUN KEPERAWATAN MEDIKAL &amp; BEDAH">
