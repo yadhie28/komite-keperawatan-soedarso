@@ -1,10 +1,9 @@
 /**
  * ============================================================================
- * MODUL E-VOTING: SIMULASI PEMILIHAN TAHAP 2
+ * MODUL E-VOTING RESMI
  * PEMILIHAN KETUA KOMITE KEPERAWATAN (2027–2030) RSUD dr. SOEDARSO PONTIANAK
  * ============================================================================
- * Jadwal: Selasa, 24 November 2026 pukul 09.00 WIB s.d.
- *         Kamis, 26 November 2026 pukul 23.59 WIB
+ * Jadwal dibaca dari satu sumber kebenaran: window.KOMKEP_CONFIG (config.js)
  * Catatan:
  * 1. Tidak menggunakan modal "Portal Sistem Kredensialing" di halaman ini.
  * 2. Seluruh penulisan NIP/NIPPPK/NIK tanpa spasi.
@@ -17,73 +16,17 @@
 
   const SIMULATION_ELECTION_ID = 'e1ec7100-2026-1124-0000-000000000002';
 
-  const CANDIDATES_SIMULASI = [
-    {
-      id: 'cand-1',
-      number: 1,
-      name: 'Ns. Siti Rahmawati, S.Kep., M.Kep. (SIMULASI)',
-      nip: '000000000000001031',
-      unit: 'Instalasi Rawat Intensif (ICU)',
-      badgeColor: '#0e7490',
-      badgeBg: '#ecfeff',
-      photoGradient: 'linear-gradient(135deg, #0e7490 0%, #1e3a8a 100%)',
-      visi: 'Mewujudkan Komite Keperawatan RSUD dr. Soedarso sebagai organisasi profesional yang unggul dalam mendorong mutu pelayanan keperawatan berstandar internasional dan keselamatan pasien.',
-      misi: 'Meningkatkan kompetensi perawat melalui diklat terstruktur; mengembangkan standar praktik berbasis evidence-based nursing; membangun sistem kredensial transparan dan akuntabel.',
-      pengalaman: 'Calon Simulasi (Dummy) Nomor Urut 01 • Asesor Kredensial Klinis',
-      isAbstain: false
-    },
-    {
-      id: 'cand-2',
-      number: 2,
-      name: 'Ns. Muhammad Fadli Hidayat, S.Kep., Sp.KMB. (SIMULASI)',
-      nip: '000000000000001032',
-      unit: 'Instalasi Rawat Inap Bedah',
-      badgeColor: '#047857',
-      badgeBg: '#ecfdf5',
-      photoGradient: 'linear-gradient(135deg, #047857 0%, #065f46 100%)',
-      visi: 'Menjadikan Komite Keperawatan sebagai motor penggerak transformasi pelayanan keperawatan yang humanis, profesional, dan berorientasi pada kepuasan pasien di RSUD dr. Soedarso.',
-      misi: 'Membangun budaya kerja profesional dengan etika keperawatan; mengoptimalkan peran komite dalam pembinaan etik dan disiplin; meningkatkan perlindungan advokasi klinis.',
-      pengalaman: 'Calon Simulasi (Dummy) Nomor Urut 02 • Instruktur Klinis Keperawatan Medikal Bedah',
-      isAbstain: false
-    },
-    {
-      id: 'cand-3',
-      number: 3,
-      name: 'Ns. Rusmulyadi, S.Kep., MARS (SIMULASI)',
-      nip: '198212282003121005',
-      unit: 'Ruang Kakap',
-      badgeColor: '#7c3aed',
-      badgeBg: '#f5f3ff',
-      photoGradient: 'linear-gradient(135deg, #6d28d9 0%, #4c1d95 100%)',
-      visi: 'Optimalisasi sinergi tata kelola klinis keperawatan dan kebidanan secara modern, digital, kredibel, dan berkeadilan menuju standar akreditasi rumah sakit kelas A.',
-      misi: 'Digitalisasi sistem kredensialing dan logbook perawat; penguatan audit mutu klinis berkala; perlindungan hukum dan pembinaan etik independen.',
-      pengalaman: 'Calon Simulasi (Dummy) Nomor Urut 03 • Sekretaris Komite Keperawatan',
-      isAbstain: false
-    },
-    {
-      id: 'cand-abstain',
-      number: 4,
-      name: 'Kotak Kosong / Abstain (Tidak Memilih)',
-      nip: '-',
-      unit: 'Seluruh Unit Kerja',
-      badgeColor: '#64748b',
-      badgeBg: '#f8fafc',
-      photoGradient: 'linear-gradient(135deg, #475569 0%, #1e293b 100%)',
-      visi: 'Menyediakan hak suara sah bagi pemilih yang menyatakan sikap abstain secara resmi sesuai tata tertib pemilihan.',
-      misi: 'Mengakomodasi preferensi pemilih sesuai asas demokrasi dan transparansi pemungutan suara.',
-      pengalaman: 'Opsi Hak Suara Sah Abstain Resmi (Simulasi Tahap 2)',
-      isAbstain: true
-    }
-  ];
+  // Daftar calon resmi diisi dari konfigurasi/server panitia saat pemilihan dibuka.
+  const CANDIDATES_RESMI = [];
 
   const state = {
     election: {
       id: SIMULATION_ELECTION_ID,
-      title: 'Pemilihan Ketua Komite Keperawatan (Simulasi Tahap 2)',
+      title: 'Pemilihan Ketua Komite Keperawatan (2027–2030)',
       period: '2027–2030',
       nomorBeritaAcara: 'Belum diterbitkan'
     },
-    candidates: CANDIDATES_SIMULASI,
+    candidates: CANDIDATES_RESMI,
     activeSubTab: 'voting',
     pendingCandidateId: null,
     lastOpenState: null,
@@ -148,12 +91,13 @@
       return window.SupabaseKomkep.checkElectionSchedule();
     }
     return {
-      isOpen: true,
-      isBefore: false,
+      isOpen: false,
+      isBefore: true,
+      isUnscheduled: true,
       isAfter: false,
-      countdownStr: '24:00:00',
-      statusText: 'Simulasi Tahap 2 Aktif',
-      disclaimer: 'SIMULASI PEMILIHAN TAHAP 2 — HASIL TIDAK MENGIKAT'
+      countdownStr: 'Belum Dijadwalkan',
+      statusText: 'Belum ada jadwal pemilihan resmi yang aktif',
+      disclaimer: (window.KOMKEP_CONFIG && window.KOMKEP_CONFIG.LABEL_PEMILIHAN) || 'PEMILIHAN KETUA KOMITE KEPERAWATAN (2027–2030)'
     };
   }
 
@@ -235,13 +179,13 @@
         </div>
         <div>
           <div style="font-size: 0.82rem; font-weight: 900; color: ${titleColor}; text-transform: uppercase; letter-spacing: 0.4px;">
-            SIMULASI PEMILIHAN TAHAP 2 &bull; HASIL TIDAK MENGIKAT
+            ${escapeHtml((window.KOMKEP_CONFIG && window.KOMKEP_CONFIG.LABEL_PEMILIHAN) || 'PEMILIHAN KETUA KOMITE KEPERAWATAN (2027–2030)')}
           </div>
           <div id="pemilihanScheduleBadgeLive" style="font-size: 0.86rem; font-weight: 700; color: #0f172a; margin-top: 2px;">
             ${escapeHtml(sched.statusText)}
           </div>
           <div style="font-size: 0.78rem; color: #475569; margin-top: 2px;">
-            Jadwal: <strong>Selasa, 24 Nov 2026 pukul 09.00 WIB</strong> s.d. <strong>Kamis, 26 Nov 2026 pukul 23.59 WIB</strong>
+            Jadwal: <strong>${escapeHtml((window.KOMKEP_CONFIG && window.KOMKEP_CONFIG.JADWAL_LABEL) || 'Belum ada jadwal pemilihan resmi yang aktif')}</strong>
           </div>
         </div>
       </div>
@@ -362,9 +306,9 @@
         statusBox.innerHTML = `
           <div style="background: #fffbeb; border: 2px solid #f59e0b; border-radius: 14px; padding: 1.4rem; text-align: center;">
             <i class="fa-solid fa-clock" style="font-size: 2rem; color: #d97706; margin-bottom: 0.5rem;"></i>
-            <div style="font-size: 1.08rem; font-weight: 900; color: #92400e;">Bilik Suara Simulasi Tahap 2 Segera Dibuka</div>
+            <div style="font-size: 1.08rem; font-weight: 900; color: #92400e;">Bilik Suara Belum Dibuka</div>
             <div style="font-size: 0.85rem; color: #78350f; margin-top: 0.35rem;">
-              Pemungutan suara dibuka otomatis pada <strong>Selasa, 24 November 2026 pukul 09.00 WIB</strong> hingga <strong>Kamis, 26 November 2026 pukul 23.59 WIB</strong>.
+              ${escapeHtml((window.KOMKEP_CONFIG && window.KOMKEP_CONFIG.JADWAL_LABEL) || 'Belum ada jadwal pemilihan resmi yang aktif')}.
             </div>
           </div>
         `;
@@ -372,7 +316,7 @@
         statusBox.innerHTML = `
           <div style="background: #f1f5f9; border: 2px solid #94a3b8; border-radius: 14px; padding: 1.4rem; text-align: center;">
             <i class="fa-solid fa-flag-checkered" style="font-size: 2rem; color: #475569; margin-bottom: 0.5rem;"></i>
-            <div style="font-size: 1.08rem; font-weight: 900; color: #0f172a;">Pemungutan Suara Simulasi Tahap 2 Telah Ditutup</div>
+            <div style="font-size: 1.08rem; font-weight: 900; color: #0f172a;">Pemungutan Suara Telah Ditutup</div>
             <div style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
               Silakan buka tab <strong>Rekapitulasi &amp; Hasil</strong> untuk melihat perolehan suara dan Berita Acara.
             </div>
@@ -383,7 +327,7 @@
           <div style="background: #f0fdfa; border: 2px solid #14b8a6; border-radius: 14px; padding: 1.2rem; display: flex; align-items: center; gap: 0.9rem; flex-wrap: wrap;">
             <i class="fa-solid fa-shield-halved" style="font-size: 1.8rem; color: #0d9488;"></i>
             <div style="flex: 1; min-width: 240px;">
-              <div style="font-size: 0.98rem; font-weight: 900; color: #0f766e;">Bilik Suara Simulasi Tahap 2 AKTIF (LUBER &amp; JURDIL)</div>
+              <div style="font-size: 0.98rem; font-weight: 900; color: #0f766e;">Bilik Suara AKTIF (LUBER &amp; JURDIL)</div>
               <div style="font-size: 0.83rem; color: #115e59; margin-top: 2px;">
                 Pilih <strong>1 (satu)</strong> calon di bawah ini. Pilihan Anda bersifat rahasia dan tidak terhubung dengan identitas NIP Anda.
               </div>
@@ -391,6 +335,17 @@
           </div>
         `;
       }
+    }
+
+    if (!state.candidates || state.candidates.length === 0) {
+      container.innerHTML = `
+        <div style="grid-column: 1 / -1; background: var(--bg-surface); border: 1.5px dashed var(--border-subtle); border-radius: 14px; padding: 2.25rem 1.5rem; text-align: center; color: var(--text-muted);">
+          <i class="fa-solid fa-box-open" style="font-size: 2rem; color: var(--primary-500); margin-bottom: 0.65rem; display: block;"></i>
+          <div style="font-size: 1rem; font-weight: 800; color: var(--text-main);">Belum ada data calon resmi</div>
+          <div style="font-size: 0.84rem; margin-top: 0.35rem;">Daftar calon dan jadwal pemungutan suara akan ditampilkan setelah ditetapkan oleh Panitia Pemilihan Komite Keperawatan.</div>
+        </div>
+      `;
+      return;
     }
 
     container.innerHTML = state.candidates.map(c => {
@@ -404,7 +359,7 @@
       } else {
         const label = receipt
           ? 'HAK SUARA SUDAH DIGUNAKAN'
-          : (sched.isBefore ? 'DIBUKA PUKUL 09.00 WIB' : 'PEMILIHAN DITUTUP');
+          : (sched.isBefore ? 'BELUM DIBUKA' : 'PEMILIHAN DITUTUP');
         btnHtml = `
           <button type="button" class="btn-primary" disabled style="width: 100%; justify-content: center; padding: 0.7rem; font-size: 0.8rem; font-weight: 800; border-radius: 10px; background: #94a3b8; cursor: not-allowed; border: none;">
             <i class="fa-solid fa-lock"></i> ${label}
@@ -448,7 +403,7 @@
       return;
     }
     if (getUserReceipt(user)) {
-      notify('Anda sudah menggunakan hak suara pada Simulasi Tahap 2.', 'info');
+      notify('Anda sudah menggunakan hak suara pada pemilihan ini.', 'info');
       return;
     }
     const cand = state.candidates.find(c => c.id === candidateId);
@@ -582,7 +537,7 @@
           <i class="fa-solid fa-lock" style="font-size: 2rem; color: #0d9488; margin-bottom: 0.75rem;"></i>
           <div style="font-size: 1rem; font-weight: 800; color: #0f172a;">Perolehan Suara Per Calon Masih Disegel</div>
           <div style="font-size: 0.85rem; margin-top: 0.35rem;">
-            Hasil lengkap dibuka otomatis setelah Simulasi Tahap 2 ditutup pada <strong>Kamis, 26 November 2026 pukul 23.59 WIB</strong>.
+            Hasil rekapitulasi akan tampil otomatis setelah jadwal pemilihan resmi selesai.
           </div>
         </div>
       `;
@@ -817,9 +772,9 @@
       notify('Hanya 7 Anggota Panitia Ad Hoc sesuai SK Direktur yang dapat mereset simulasi.', 'warning');
       return;
     }
-    if (!confirm('Reset seluruh data suara Simulasi Tahap 2 pada browser ini?')) return;
+    if (!confirm('Reset data suara lokal pada browser ini (khusus Panitia)?')) return;
     await window.SupabaseKomkep.resetSimulation();
-    notify('Data Simulasi Pemilihan Tahap 2 berhasil direset.', 'success');
+    notify('Data suara lokal berhasil direset.', 'success');
     await renderAll();
   }
 
@@ -833,7 +788,7 @@
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = 'rekap_simulasi_tahap2_komkep_soedarso.csv';
+    a.download = 'rekap_pemilihan_komkep_soedarso.csv';
     a.click();
   }
 
@@ -869,7 +824,7 @@
         notify('Fungsi Kirim ke Email Komite hanya tersedia untuk Panitia Ad Hoc Pemilihan Ketua Komite Keperawatan.', 'warning');
         return;
       }
-      const subj = encodeURIComponent('Laporan Rekap Simulasi Pemilihan Tahap 2 Ketua Komite Keperawatan 2027-2030');
+      const subj = encodeURIComponent('Laporan Rekap Pemilihan Ketua Komite Keperawatan 2027-2030');
       window.open(`https://mail.google.com/mail/?view=cm&fs=1&to=komitekeperawatanrsds2023@gmail.com&su=${subj}`, '_blank', 'noopener');
     },
     exportLogVotesCsv: exportResultsCsv,
