@@ -1796,7 +1796,8 @@
               <div>
                 <label class="form-label" style="font-size: 0.78rem; font-weight: 700;">Shift Dinas*</label>
                                 <select id="logShift" class="form-input" required>
-                  <option value="Pagi" selected>Pagi (07.00 - 14.00 WIB)</option>
+                  <option value="">-- Pilih Shift --</option>
+                  <option value="Pagi">Pagi (07.00 - 14.00 WIB)</option>
                   <option value="Sore">Sore (14.00 - 21.00 WIB)</option>
                   <option value="Malam">Malam (21.00 - 07.00 WIB)</option>
                   <option value="Non-Shift">Non-Shift / Dinas Kantor (07.30 - 16.00 WIB)</option>
@@ -1940,7 +1941,7 @@
     <option value="D.0074">[D.0074] Gangguan Rasa Nyaman</option>
     <option value="D.0075">[D.0075] Ketidaknyamanan Pasca Partum</option>
     <option value="D.0076">[D.0076] Nausea</option>
-    <option value="D.0077" selected>[D.0077] Nyeri Akut</option>
+    <option value="D.0077">[D.0077] Nyeri Akut</option>
     <option value="D.0078">[D.0078] Nyeri Kronis</option>
   </optgroup>
   <optgroup label="── PSIKOLOGIS • INTEGRITAS EGO ──">
@@ -2030,7 +2031,8 @@
                   <label class="form-label" style="font-size: 0.75rem; font-weight: 700; color: #0f172a;">Etiologi / Faktor Penyebab (b.d)*</label>
                                     <select id="logEtiologySelect" class="form-input" style="font-size: 0.8rem;" onchange="ELogbookKomkep.onEtiologyChange(this.value)">
                     <optgroup label="PILIHAN ETIOLOGI / FAKTOR PENYEBAB (b.d)">
-                      <option value="Agen pencedera fisik (prosedur operasi/trauma/luka bakar)" selected>1. Agen pencedera fisik (prosedur operasi/trauma/luka bakar)</option>
+                      <option value="">-- Pilih Penyebab / Etiologi --</option>
+                  <option value="Agen pencedera fisik (prosedur operasi/trauma/luka bakar)">1. Agen pencedera fisik (prosedur operasi/trauma/luka bakar)</option>
                       <option value="Agen pencedera fisiologis (inflamasi/iskemia/infark)">2. Agen pencedera fisiologis (inflamasi/iskemia/infark)</option>
                       <option value="Agen pencedera kimiawi (bahan korosif/asam lambung)">3. Agen pencedera kimiawi (bahan korosif/asam lambung)</option>
                     </optgroup>
@@ -2045,10 +2047,10 @@
               <!-- Live Preview Diagnosis Card -->
               <div style="background: #ffffff; border: 1px solid #99f6e4; border-radius: 8px; padding: 0.6rem 0.85rem; display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;">
                 <div style="display: flex; align-items: center; gap: 6px; overflow: hidden;">
-                  <span id="previewSdkiCode" style="background: #0f766e; color: #fff; font-size: 0.72rem; font-weight: 800; font-family: monospace; padding: 2px 6px; border-radius: 4px; shrink: 0;">D.0077</span>
-                  <span id="previewSdkiText" style="font-size: 0.82rem; font-weight: 700; color: #042f2e;">D.0077 - Nyeri Akut b.d Agen pencedera fisik</span>
+                  <span id="previewSdkiCode" style="background: #0f766e; color: #fff; font-size: 0.72rem; font-weight: 800; font-family: monospace; padding: 2px 6px; border-radius: 4px; shrink: 0;">-</span>
+                  <span id="previewSdkiText" style="font-size: 0.82rem; font-weight: 700; color: #042f2e;">Belum ada diagnosis dipilih</span>
                 </div>
-                <span id="previewSdkiCategory" style="font-size: 0.7rem; color: #0f766e; background: #ccfbf1; padding: 2px 6px; border-radius: 4px; font-weight: 600;">Psikologis • Nyeri dan Kenyamanan</span>
+                <span id="previewSdkiCategory" style="font-size: 0.7rem; color: #0f766e; background: #ccfbf1; padding: 2px 6px; border-radius: 4px; font-weight: 600;">-</span>
               </div>
             </div>
 
@@ -2057,7 +2059,8 @@
               <div>
                 <label class="form-label" style="font-size: 0.78rem; font-weight: 700;">Kategori Tindakan*</label>
                                 <select id="logCategoryAction" class="form-input" required>
-                  <option value="Mandiri" selected>Mandiri (Kewenangan Klinis Mandiri)</option>
+                  <option value="">-- Pilih Tingkat Kemandirian --</option>
+                  <option value="Mandiri">Mandiri (Kewenangan Klinis Mandiri)</option>
                   <option value="Kolaboratif">Kolaboratif (Delegasi / Kolaborasi DPJP)</option>
                   <option value="Edukasi">Edukasi (Pendidikan Kesehatan Pasien &amp; Keluarga)</option>
                   <option value="Observasi">Observasi (Pemantauan Hemodinamik &amp; Respon Klinis)</option>
@@ -2080,7 +2083,7 @@
                     <option value="Ruang Mahoni">Ruang Mahoni (41 TT)</option>
                     <option value="Ruang Ramin">Ruang Ramin (25 TT)</option>
                     <option value="Ruang Arwana">Ruang Arwana (10 TT)</option>
-                    <option value="Ruang Kakap" selected>Ruang Kakap (Penyakit Dalam, 41 TT)</option>
+                    <option value="Ruang Kakap">Ruang Kakap (Penyakit Dalam, 41 TT)</option>
                     <option value="Ruang Rawat Inap Isolasi Paru">Ruang Rawat Inap Isolasi Paru (38 TT)</option>
                   </optgroup>
 
@@ -2133,8 +2136,8 @@
                 </span>
               </div>
                             <select id="logSikiSelect" class="form-input" style="font-size: 0.8rem;" onchange="ELogbookKomkep.onSikiChange()" required>
-                <optgroup label="⭐ REKOMENDASI SIKI (DIAGNOSIS D.0077 NYERI AKUT)">
-                  <option value="I.08238 - Manajemen Nyeri (Identifikasi lokasi, karakteristik, durasi, frekuensi, intensitas nyeri (PQRST), berikan teknik relaksasi napas dalam, kolaborasi analgetik)" selected>⭐ [Rekomendasi Utama] I.08238 - Manajemen Nyeri</option>
+                <optgroup label="REKOMENDASI SIKI (SESUAI DIAGNOSIS TERPILIH)">
+                  <option value="I.08238 - Manajemen Nyeri (Identifikasi lokasi, karakteristik, durasi, frekuensi, intensitas nyeri (PQRST), berikan teknik relaksasi napas dalam, kolaborasi analgetik)">[Rekomendasi Utama] I.08238 - Manajemen Nyeri</option>
                   <option value="I.08243 - Pemberian Analgesik (Identifikasi riwayat alergi obat, monitor tanda vital sebelum dan sesudah analgesik, dokumentasikan respon)">🔸 [Alternatif Terkait] I.08243 - Pemberian Analgesik</option>
                   <option value="I.08247 - Terapi Relaksasi (Ciptakan lingkungan tenang, demonstrasikan relaksasi otot progresif atau distraksi musik)">🔸 [Alternatif Terkait] I.08247 - Terapi Relaksasi</option>
                 </optgroup>
@@ -2191,8 +2194,8 @@
             <div style="margin-bottom: 1rem;">
               <label class="form-label" style="font-size: 0.78rem; font-weight: 700;">Luaran yang Diharapkan (SLKI - Target Klinis Terukur)*</label>
                             <select id="logSlkiSelect" class="form-input" style="font-size: 0.8rem;" onchange="ELogbookKomkep.onSlkiChange()" required>
-                <optgroup label="⭐ REKOMENDASI LUARAN (DIAGNOSIS D.0077 NYERI AKUT)">
-                  <option value="L.08066 - Tingkat Nyeri Menurun (Keluhan nyeri menurun (skor VAS ≤ 3), meringis menurun, sikap protektif menurun, gelisah menurun)" selected>⭐ [Target Luaran Utama] L.08066 - Tingkat Nyeri Menurun</option>
+                <optgroup label="REKOMENDASI LUARAN (SESUAI DIAGNOSIS TERPILIH)">
+                  <option value="L.08066 - Tingkat Nyeri Menurun (Keluhan nyeri menurun (skor VAS ≤ 3), meringis menurun, sikap protektif menurun, gelisah menurun)">[Target Luaran Utama] L.08066 - Tingkat Nyeri Menurun</option>
                   <option value="L.08064 - Status Kenyamanan Meningkat (Kesejahteraan fisik meningkat, pola eliminasi dan tidur rileks, keluhan tidak nyaman berkurang)">🔸 [Alternatif Terkait] L.08064 - Status Kenyamanan Meningkat</option>
                 </optgroup>
                 <optgroup label="SLKI: FISIOLOGIS • RESPIRASI">
@@ -2778,11 +2781,11 @@
               <div style="font-size: 0.76rem; color: var(--text-muted); display: flex; gap: 0.65rem; flex-wrap: wrap; margin-top: 2px;">
                 <span><i class="fa-solid fa-id-card"></i> NIP: <strong id="rkkHeaderNip">-</strong></span>
                 <span><i class="fa-solid fa-certificate"></i> STR: <strong id="rkkHeaderStr">-</strong></span>
-                <span><i class="fa-solid fa-hospital"></i> Unit: <strong id="rkkHeaderUnit">Kakap</strong></span>
-                <span><i class="fa-solid fa-layer-group"></i> Jenjang: <strong id="rkkHeaderJenjang">PK III</strong></span>
+                <span><i class="fa-solid fa-hospital"></i> Unit: <strong id="rkkHeaderUnit">-</strong></span>
+                <span><i class="fa-solid fa-layer-group"></i> Jenjang: <strong id="rkkHeaderJenjang">-</strong></span>
               </div>
               <div style="font-size: 0.72rem; color: #0284c7; font-weight: 700; margin-top: 2px;" id="rkkHeaderArea">
-                Rumpun White Book: Keperawatan Medikal Bedah Lanjut (PK III)
+                Rumpun White Book: Belum dipilih
               </div>
             </div>
           </div>
@@ -2800,27 +2803,30 @@
           <!-- Preserved Hidden Elements for 100% Backwards Compatibility -->
           <div style="display: none !important;">
             <input type="text" id="formNama" value="" placeholder="Nama dan Gelar Lengkap">
-            <input type="text" id="formNip" value="-">
-            <input type="text" id="formStr" value="-">
-            <input type="date" id="formStrExpiry" value="2028-08-17">
-            <input type="text" id="formKontak" value="081234567890">
-            <input type="email" id="formEmail" value="hendra.kurniawan@rsudsoedarso.kalbarprov.go.id">
+            <input type="text" id="formNip" value="">
+            <input type="text" id="formStr" value="">
+            <input type="date" id="formStrExpiry" value="">
+            <input type="text" id="formKontak" value="">
+            <input type="email" id="formEmail" value="">
             <select id="formJenjang">
               <option value="PK I">PK I</option>
               <option value="PK II">PK II</option>
-              <option value="PK III" selected>PK III</option>
+              <option value="">-- Pilih Jenjang --</option>
+              <option value="PK III">PK III</option>
               <option value="PK IV">PK IV</option>
               <option value="PK V">PK V</option>
               <option value="PMB">PMB</option>
             </select>
             <select id="formAreaKlinis">
-              <option value="kmb_bedah_pk3" selected>KMB - Bedah (Kasus Bedah Dewasa &amp; Transplantasi)</option>
+              <option value="">-- Pilih Area Klinis --</option>
+              <option value="kmb_bedah_pk3">KMB - Bedah (Kasus Bedah Dewasa &amp; Transplantasi)</option>
             </select>
             <select id="formUnit">
-              <option value="Kakap" selected>Kakap</option>
+              <option value="">-- Pilih Unit --</option>
+              <option value="Kakap">Kakap</option>
             </select>
             <input type="radio" name="jenisPermohonan" id="rkkJenisBaru" value="baru">
-            <input type="radio" name="jenisPermohonan" id="rkkJenisBerkala" value="berkala" checked>
+            <input type="radio" name="jenisPermohonan" id="rkkJenisBerkala" value="berkala">
             <input type="radio" name="jenisPermohonan" id="rkkJenisKenaikan" value="kenaikan">
             <div id="wizardSummaryText"></div>
           </div>
@@ -3069,7 +3075,7 @@
 
           <!-- Metadata Staf -->
           <p style="font-size: 0.9rem; margin-bottom: 0.75rem;">
-            Direktur Rumah Sakit Umum Daerah dr. Soedarso Pontianak, berdasarkan rekomendasi Ketua Komite Keperawatan tanggal <span id="docSpkDate">10 Februari 2024</span>, dengan ini memberikan penugasan klinis kepada:
+            Direktur Rumah Sakit Umum Daerah dr. Soedarso Pontianak, berdasarkan rekomendasi Ketua Komite Keperawatan tanggal <span id="docSpkDate">-</span>, dengan ini memberikan penugasan klinis kepada:
           </p>
 
           <table class="doc-meta-table">
@@ -3083,7 +3089,7 @@
             </tr>
             <tr>
               <td class="label">Nomor STR Kemenkes</td>
-              <td>: <span id="docStaffStr">-</span> (Berlaku s/d <span id="docStaffStrExpiry">15 April 2028</span>)</td>
+              <td>: <span id="docStaffStr">-</span> (Berlaku s/d <span id="docStaffStrExpiry">-</span>)</td>
             </tr>
             <tr>
               <td class="label">Jenjang Karir Klinis</td>
@@ -3095,7 +3101,7 @@
             </tr>
             <tr>
               <td class="label">Masa Berlaku SPK & RKK</td>
-              <td>: <span id="docStaffValidity">10 Februari 2024 s/d 10 Februari 2027</span> (3 Tahun)</td>
+              <td>: <span id="docStaffValidity">-</span></td>
             </tr>
           </table>
 
@@ -3457,7 +3463,7 @@
             <div style="font-size: 0.8rem; color: var(--text-muted); margin-top: 3px; display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
               <span><i class="fa-solid fa-id-card"></i> NIP: <strong id="settingsUserNip">-</strong></span>
               <span>&bull;</span>
-              <span><i class="fa-solid fa-hospital-user"></i> Unit: <strong id="settingsUserUnit">Ruang Kakap</strong></span>
+              <span><i class="fa-solid fa-hospital-user"></i> Unit: <strong id="settingsUserUnit">-</strong></span>
             </div>
           </div>
         </div>
@@ -3851,7 +3857,7 @@
             </div>
             <div class="verif-meta-item">
               <span class="verif-meta-label"><i class="fa-solid fa-hospital-user"></i> Unit Penempatan</span>
-              <span class="verif-meta-value" id="verifUnit">Ruang Kakap</span>
+              <span class="verif-meta-value" id="verifUnit">-</span>
             </div>
             <div class="verif-meta-item">
               <span class="verif-meta-label"><i class="fa-solid fa-award"></i> Jenjang Karir Klinis</span>
@@ -3863,7 +3869,7 @@
             </div>
             <div class="verif-meta-item">
               <span class="verif-meta-label"><i class="fa-solid fa-certificate"></i> STR Perawat (BSrE)</span>
-              <span class="verif-meta-value" id="verifStr">- (Berlaku s.d. 17-08-2028)</span>
+              <span class="verif-meta-value" id="verifStr">-</span>
             </div>
             <div class="verif-meta-item">
               <span class="verif-meta-label"><i class="fa-solid fa-file-shield"></i> SIPP SiCantik Cloud</span>
@@ -3875,7 +3881,7 @@
             </div>
             <div class="verif-meta-item">
               <span class="verif-meta-label"><i class="fa-solid fa-list-check"></i> Total Rincian RKK</span>
-              <span class="verif-meta-value" id="verifTotalTindakan">40 Rincian Tindakan Mandiri (PK III)</span>
+              <span class="verif-meta-value" id="verifTotalTindakan">-</span>
             </div>
           </div>
         </div>
@@ -3928,23 +3934,23 @@
           </div>
           <div class="verif-psv-list">
             <label class="verif-psv-checkbox">
-              <input type="checkbox" id="verifChkPddikti" checked>
+              <input type="checkbox" id="verifChkPddikti">
               <span><strong>Keabsahan Ijazah &amp; Profesi Ners:</strong> Terverifikasi terdaftar aktif di PDDikti Kemdikbud Dikti / Pangkalan Data Dikti (NIM/NIRM valid).</span>
             </label>
             <label class="verif-psv-checkbox">
-              <input type="checkbox" id="verifChkStr" checked>
+              <input type="checkbox" id="verifChkStr">
               <span><strong>Keabsahan STR Perawat:</strong> e-STR Tenaga Keperawatan aktif dan sahih berkeabsahan TTE Balai Sertifikasi Elektronik (BSrE BSSN / SatuSehat SDMK).</span>
             </label>
             <label class="verif-psv-checkbox">
-              <input type="checkbox" id="verifChkSipp" checked>
+              <input type="checkbox" id="verifChkSipp">
               <span><strong>Keabsahan SIPP / SIPB:</strong> Berlaku sah pada RSUD dr. Soedarso terbitan DPMPTSP / Dinas Kesehatan Kota Pontianak.</span>
             </label>
             <label class="verif-psv-checkbox">
-              <input type="checkbox" id="verifChkLogbook" checked>
-              <span><strong>Logbook Praktik Klinis:</strong> Logbook kinerja 3 tahun terakhir (40 tindakan PK III) telah diverifikasi dan ditandatangani sah oleh Kepala Ruangan Kakap.</span>
+              <input type="checkbox" id="verifChkLogbook">
+              <span><strong>Logbook Praktik Klinis:</strong> Logbook kinerja 3 tahun terakhir telah diverifikasi dan ditandatangani sah oleh Kepala Ruangan unit terkait.</span>
             </label>
             <label class="verif-psv-checkbox">
-              <input type="checkbox" id="verifChkBerkas8" checked>
+              <input type="checkbox" id="verifChkBerkas8">
               <span><strong>Kelengkapan 8 Berkas Wajib:</strong> SK Pengangkatan, Surat Keterangan Sehat Fisik/Jiwa, Bebas Narkoba, Sertifikat BTCLS/ICRN, dan Surat Rekomendasi Kepala Ruangan lengkap &amp; valid.</span>
             </label>
           </div>
@@ -3961,7 +3967,8 @@
               Status Keputusan Hasil Telaah Berkas:
             </label>
             <select id="verifDecisionStatus" class="form-input" style="font-weight: 700; color: var(--primary-800); background: #f0fdf4; border-color: #86efac;">
-              <option value="Proses Telaah Mitra Bestari" selected>Disetujui untuk Asesmen Mitra Bestari (Memenuhi Syarat Administratif &amp; PSV)</option>
+              <option value="">-- Pilih Keputusan Verifikasi --</option>
+              <option value="Proses Telaah Mitra Bestari">Disetujui untuk Asesmen Mitra Bestari (Memenuhi Syarat Administratif &amp; PSV)</option>
               <option value="Perlu Perbaikan Berkas">Perlu Perbaikan Berkas (Dikembalikan ke Pengusul untuk Dilengkapi)</option>
               <option value="Disetujui Penuh &amp; Rekomendasi SPK/RKK Terbit">Disetujui Penuh &amp; Rekomendasi SPK/RKK Terbit (Fast-Track Mutu)</option>
             </select>
@@ -3984,7 +3991,7 @@
               <label for="verifTanggalAksi" style="font-size: 0.8rem; font-weight: 700; color: var(--text-muted); display: block; margin-bottom: 0.25rem;">
                 Tanggal Verifikasi:
               </label>
-              <input type="text" id="verifTanggalAksi" class="form-input" value="28 Oktober 2026" readonly style="background: var(--bg-surface-secondary);">
+              <input type="text" id="verifTanggalAksi" class="form-input" value="" placeholder="Otomatis terisi tanggal verifikasi" readonly style="background: var(--bg-surface-secondary);">
             </div>
           </div>
 
@@ -3992,7 +3999,7 @@
             <label for="verifCatatanTelaah" style="font-size: 0.82rem; font-weight: 700; color: var(--text-main); display: block; margin-bottom: 0.35rem;">
               Catatan Telaah / Rekomendasi Verifikator Subkomite:
             </label>
-            <textarea id="verifCatatanTelaah" class="form-input" rows="3" style="font-size: 0.84rem; line-height: 1.45;" placeholder="Masukkan catatan telaah verifikasi...">Berkas permohonan kredensialing, dokumen RKK asesmen mandiri (40 tindakan), dan verifikasi sumber primer (PSV) dinyatakan . Berkas direkomendasikan untuk segera dijadwalkan asesmen kompetensi klinis oleh Tim Mitra Bestari Keperawatan Bedah.</textarea>
+            <textarea id="verifCatatanTelaah" class="form-input" rows="3" style="font-size: 0.84rem; line-height: 1.45;" placeholder="Masukkan catatan telaah verifikasi..."></textarea>
           </div>
         </div>
       </div>
@@ -4170,7 +4177,7 @@
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
                   <label class="form-label">Tempat / Tanggal Lahir <span class="req">*</span></label>
-                  <input type="text" class="form-input" id="cvTtl" value="Pontianak, 15 April 1992" placeholder="Pontianak, DD / MM / YYYY" required>
+                  <input type="text" class="form-input" id="cvTtl" value="" placeholder="Kota, DD / MM / YYYY" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
                   <label class="form-label">Jabatan / Fungsi Saat Ini <span class="req">*</span></label>
@@ -4200,7 +4207,7 @@
                       <option value="NICU">NICU (9 TT)</option>
                       <option value="Rawat Inap Isolasi Paru">Rawat Inap Isolasi Paru (42 TT)</option>
                       <option value="Rawat Inap Isolasi ICU">Rawat Inap Isolasi ICU (4 TT)</option>
-                      <option value="Kakap" selected>Kakap (41 TT)</option>
+                      <option value="Kakap">Kakap (41 TT)</option>
                       <option value="Arwana">Arwana (20 TT)</option>
                     </optgroup>
 
@@ -4238,7 +4245,8 @@
                     <optgroup label="A. PERAWAT KLINIS (PK) - BUKU PUTIH 2026">
                       <option value="Pra PK">Pra PK / Belum Memiliki Jenjang (Perawat Baru)</option>
                       <option value="PK I">Perawat Klinis I (PK I - Novice / Generalis)</option>
-                      <option value="PK II" selected>Perawat Klinis II (PK II - Advance Beginner)</option>
+                      <option value="">-- Pilih Jenjang PK Saat Ini --</option>
+                    <option value="PK II">Perawat Klinis II (PK II - Advance Beginner)</option>
                       <option value="PK III">Perawat Klinis III (PK III - Competent / Spesifik Area)</option>
                       <option value="PK IV">Perawat Klinis IV (PK IV - Proficient / Mahir Konsultan)</option>
                       <option value="PK V">Perawat Klinis V (PK V - Expert / Pakar)</option>
@@ -4261,7 +4269,8 @@
                     <optgroup label="A. PERAWAT KLINIS (PK) - BUKU PUTIH 2026">
                       <option value="PK I">Perawat Klinis I (PK I - Novice / Generalis)</option>
                       <option value="PK II">Perawat Klinis II (PK II - Advance Beginner)</option>
-                      <option value="PK III" selected>Perawat Klinis III (PK III - Competent / Spesifik Area)</option>
+                      <option value="">-- Pilih Jenjang PK --</option>
+                    <option value="PK III">Perawat Klinis III (PK III - Competent / Spesifik Area)</option>
                       <option value="PK IV">Perawat Klinis IV (PK IV - Proficient / Mahir Konsultan)</option>
                       <option value="PK V">Perawat Klinis V (PK V - Expert / Pakar)</option>
                     </optgroup>
@@ -4297,7 +4306,8 @@
 
                     <optgroup label="2. RUMPUN KEPERAWATAN MEDIKAL BEDAH (KMB)">
                       <option value="kmb_medikal_pk3">KMB - Medikal (Penyakit Dalam Dewasa)</option>
-                      <option value="kmb_bedah_pk3" selected>KMB - Bedah (Kasus Bedah Dewasa &amp; Transplantasi)</option>
+                      <option value="">-- Pilih Area Klinis --</option>
+              <option value="kmb_bedah_pk3">KMB - Bedah (Kasus Bedah Dewasa &amp; Transplantasi)</option>
                       <option value="kmb_dewasa_pk2">KMB Dewasa (Advance Beginner)</option>
                     </optgroup>
 
@@ -4363,11 +4373,11 @@
               <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 1rem;">
                 <div class="form-group" style="margin-bottom: 0;">
                   <label class="form-label">Nomor STR (Surat Tanda Registrasi) <span class="req">*</span></label>
-                  <input type="text" class="form-input" id="cvStr" value="140152119-2849103" placeholder="Nomor STR Aktif (Contoh: 140152119-2849103)" required>
+                  <input type="text" class="form-input" id="cvStr" value="" placeholder="Masukkan Nomor STR Aktif" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
                   <label class="form-label">Masa Berlaku STR <span class="req">*</span></label>
-                  <input type="text" class="form-input" id="cvStrBerlaku" value="15 April 2028 (Wajib Aktif)" placeholder="Berakhir Tanggal: DD / MM / YYYY (Wajib Aktif)" required>
+                  <input type="text" class="form-input" id="cvStrBerlaku" value="" placeholder="Berakhir Tanggal: DD / MM / YYYY (atau Seumur Hidup)" required>
                 </div>
                 <div class="form-group" style="margin-bottom: 0;">
                   <label class="form-label">Nomor SIPP (Perawat) / SIPB (Bidan) <span class="req">*</span></label>
@@ -4613,7 +4623,8 @@
                   <optgroup label="A. PERAWAT KLINIS (PK) - BUKU PUTIH 2026">
                     <option value="PK I">Perawat Klinis I (PK I - Novice / Generalis)</option>
                     <option value="PK II">Perawat Klinis II (PK II - Advance Beginner / Mandiri Dasar)</option>
-                    <option value="PK III" selected>Perawat Klinis III (PK III - Competent / Spesifik Area)</option>
+                    <option value="">-- Pilih Jenjang PK --</option>
+                    <option value="PK III">Perawat Klinis III (PK III - Competent / Spesifik Area)</option>
                     <option value="PK IV">Perawat Klinis IV (PK IV - Proficient / Mahir Konsultan)</option>
                     <option value="PK V">Perawat Klinis V (PK V - Expert / Pakar)</option>
                   </optgroup>
@@ -4838,7 +4849,7 @@
                     <option value="NICU">NICU (9 TT)</option>
                     <option value="Rawat Inap Isolasi Paru">Rawat Inap Isolasi Paru (42 TT)</option>
                     <option value="Rawat Inap Isolasi ICU">Rawat Inap Isolasi ICU (4 TT)</option>
-                    <option value="Kakap" selected>Kakap (41 TT)</option>
+                    <option value="Kakap">Kakap (41 TT)</option>
                     <option value="Arwana">Arwana (20 TT)</option>
                   </optgroup>
 
@@ -5011,7 +5022,7 @@
                 <span><strong>Kredensial</strong> (Perawat Baru / Bidan Baru)</span>
               </label>
               <label style="display: flex; align-items: center; gap: 0.65rem; background: var(--bg-app); border: 1.5px solid var(--primary-600); padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.84rem; background: rgba(20, 148, 142, 0.05);">
-                <input type="radio" name="jenisPermohonanRadio" id="optJenisBerkala" value="berkala" checked onchange="syncJenisPermohonanToRkk()">
+                <input type="radio" name="jenisPermohonanRadio" id="optJenisBerkala" value="berkala" onchange="syncJenisPermohonanToRkk()">
                 <span><strong>Re-Kredensial Berkala</strong> (Setiap 3 Tahun)</span>
               </label>
               <label style="display: flex; align-items: center; gap: 0.65rem; background: var(--bg-app); border: 1px solid var(--border-subtle); padding: 0.65rem 0.85rem; border-radius: var(--radius-sm); cursor: pointer; font-size: 0.84rem;">
@@ -5060,7 +5071,8 @@
                   </label>
                   <div style="display: flex; gap: 0.5rem;">
                     <select class="form-select input-locked" id="suratJenisNip" style="width: 130px;" tabindex="-1" required>
-                      <option value="NIP" selected>NIP (PNS)</option>
+                      <option value="">-- Pilih Jenis ID --</option>
+                    <option value="NIP">NIP (PNS)</option>
                       <option value="NIPPPK">NIPPPK</option>
                       <option value="NIK">NIK (Non-ASN)</option>
                     </select>
@@ -5076,12 +5088,13 @@
                     3. Tempat / Tanggal Lahir <span class="req">*</span>
                     <span class="locked-badge" title="Data ini diambil dari Langkah 1 (CV)"><i class="fa-solid fa-lock"></i> Langkah 1</span>
                   </label>
-                  <input type="text" class="form-input input-locked" id="suratTtl" placeholder="Pontianak, 15 April 1992" value="Pontianak, 15 April 1992" readonly required>
+                  <input type="text" class="form-input input-locked" id="suratTtl" placeholder="Kota, DD / MM / YYYY" value="" readonly required>
                 </div>
                 <div class="form-group">
                   <label class="form-label">4. Jenis Kelamin <span class="req">*</span></label>
                   <select class="form-select" id="suratKelamin" required>
-                    <option value="Laki-laki" selected>Laki-laki</option>
+                    <option value="">-- Pilih Jenis Kelamin --</option>
+                    <option value="Laki-laki">Laki-laki</option>
                     <option value="Perempuan">Perempuan</option>
                   </select>
                 </div>
@@ -5097,11 +5110,11 @@
               <div class="form-grid-2">
                 <div class="form-group">
                   <label class="form-label">6. Nomor Telepon / HP WA Aktif <span class="req">*</span></label>
-                  <input type="text" class="form-input" id="suratHp" placeholder="0812-5678-9012" value="0812-5678-9012" oninput="syncHpEmailToRkk()" required>
+                  <input type="text" class="form-input" id="suratHp" placeholder="Masukkan Nomor HP / WhatsApp Aktif" value="" oninput="syncHpEmailToRkk()" required>
                 </div>
                 <div class="form-group">
                   <label class="form-label">7. Alamat Email <span class="req">*</span></label>
-                  <input type="email" class="form-input" id="suratEmail" placeholder="hendra.kurniawan@soedarso.kalbarprov.go.id" value="hendra.kurniawan@soedarso.kalbarprov.go.id" oninput="syncHpEmailToRkk()" required>
+                  <input type="email" class="form-input" id="suratEmail" placeholder="Masukkan Alamat Email Aktif" value="" oninput="syncHpEmailToRkk()" required>
                 </div>
               </div>
 
@@ -5134,7 +5147,8 @@
                       <option value="Rawat Inap Isolasi Paru">Rawat Inap Isolasi Paru</option>
                       <option value="Rawat Inap Isolasi ICU">Rawat Inap Isolasi ICU</option>
                       <option value="Arwana">Arwana</option>
-                      <option value="Kakap" selected>Kakap</option>
+                      <option value="">-- Pilih Unit --</option>
+              <option value="Kakap">Kakap</option>
                     </optgroup>
 
                     <optgroup label="B. INSTALASI JANTUNG TERPADU">
@@ -5182,7 +5196,8 @@
                     <optgroup label="A. PERAWAT KLINIS (PK) - BUKU PUTIH 2026">
                       <option value="Pra PK">Pra PK / Belum Memiliki Jenjang (Perawat Baru)</option>
                       <option value="PK I">Perawat Klinis I (PK I - Novice / Generalis)</option>
-                      <option value="PK II" selected>Perawat Klinis II (PK II - Advance Beginner)</option>
+                      <option value="">-- Pilih Jenjang PK Saat Ini --</option>
+                    <option value="PK II">Perawat Klinis II (PK II - Advance Beginner)</option>
                       <option value="PK III">Perawat Klinis III (PK III - Competent / Spesifik Area)</option>
                       <option value="PK IV">Perawat Klinis IV (PK IV - Proficient / Mahir Konsultan)</option>
                       <option value="PK V">Perawat Klinis V (PK V - Expert / Pakar)</option>
@@ -5207,7 +5222,8 @@
                     <optgroup label="A. PERAWAT KLINIS (PK) - BUKU PUTIH 2026">
                       <option value="PK I">Perawat Klinis I (PK I - Novice / Generalis)</option>
                       <option value="PK II">Perawat Klinis II (PK II - Advance Beginner)</option>
-                      <option value="PK III" selected>Perawat Klinis III (PK III - Competent / Spesifik Area)</option>
+                      <option value="">-- Pilih Jenjang PK --</option>
+                    <option value="PK III">Perawat Klinis III (PK III - Competent / Spesifik Area)</option>
                       <option value="PK IV">Perawat Klinis IV (PK IV - Proficient / Mahir Konsultan)</option>
                       <option value="PK V">Perawat Klinis V (PK V - Expert / Pakar)</option>
                     </optgroup>
@@ -5244,7 +5260,8 @@
                     <span class="locked-badge" title="Data ini diambil dari Langkah 1 (CV)"><i class="fa-solid fa-lock"></i> Langkah 1</span>
                   </label>
                   <select class="form-select input-locked" id="suratPendidikan" tabindex="-1" required>
-                    <option value="S1+Profesi Ners" selected>S1+Profesi (Ners)</option>
+                    <option value="">-- Pilih Pendidikan Terakhir --</option>
+                    <option value="S1+Profesi Ners">S1+Profesi (Ners)</option>
                     <option value="D3 Keperawatan">D3 Keperawatan</option>
                     <option value="D4+Profesi Kebidanan">D4+Profesi Kebidanan</option>
                     <option value="D3 Kebidanan">D3 Kebidanan</option>
@@ -5277,7 +5294,7 @@
                     5. Masa Berlaku STR <span class="req">*</span>
                     <span class="locked-badge" title="Data ini diambil dari Langkah 1 (CV)"><i class="fa-solid fa-lock"></i> Langkah 1</span>
                   </label>
-                  <input type="text" class="form-input input-locked" id="suratStrExpiry" placeholder="17 Agustus 2028 (Seumur Hidup / Masa Berlaku)" value="17 Agustus 2028" readonly required>
+                  <input type="text" class="form-input input-locked" id="suratStrExpiry" placeholder="Masa Berlaku STR / Seumur Hidup" value="" readonly required>
                 </div>
               </div>
 
@@ -5295,7 +5312,7 @@
                     7. Masa Berlaku SIPP/SIPB <span class="req">*</span>
                     <span class="locked-badge" title="Data ini diambil dari Langkah 1 (CV)"><i class="fa-solid fa-lock"></i> Langkah 1</span>
                   </label>
-                  <input type="text" class="form-input input-locked" id="suratSippExpiry" placeholder="17 Agustus 2028" value="17 Agustus 2028" readonly required>
+                  <input type="text" class="form-input input-locked" id="suratSippExpiry" placeholder="Masa Berlaku SIPP / SIPB" value="" readonly required>
                 </div>
               </div>
             </div>
@@ -5323,49 +5340,49 @@
                   <tr style="border-bottom: 1px solid var(--border-subtle);">
                     <td style="padding: 0.5rem; text-align: center; font-weight: bold;">1</td>
                     <td style="padding: 0.5rem;">Salinan Ijazah Keperawatan/Kebidanan Terakhir Terlegalisir</td>
-                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas1" value="ada" checked></td>
+                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas1" value="ada"></td>
                     <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas1" value="tidak"></td>
                   </tr>
                   <tr style="border-bottom: 1px solid var(--border-subtle);">
                     <td style="padding: 0.5rem; text-align: center; font-weight: bold;">2</td>
                     <td style="padding: 0.5rem;">Salinan Surat Tanda Registrasi (STR) yang masih aktif secara hukum</td>
-                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas2" value="ada" checked></td>
+                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas2" value="ada"></td>
                     <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas2" value="tidak"></td>
                   </tr>
                   <tr style="border-bottom: 1px solid var(--border-subtle);">
                     <td style="padding: 0.5rem; text-align: center; font-weight: bold;">3</td>
                     <td style="padding: 0.5rem;">Salinan SIPP/SIPB</td>
-                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas3" value="ada" checked></td>
+                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas3" value="ada"></td>
                     <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas3" value="tidak"></td>
                   </tr>
                   <tr style="border-bottom: 1px solid var(--border-subtle);">
                     <td style="padding: 0.5rem; text-align: center; font-weight: bold;">4</td>
                     <td style="padding: 0.5rem;">Salinan Sertifikat Pelatihan Khusus Keperawatan/Kebidanan (ICU/OK/HD/dll.)</td>
-                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas4" value="ada" checked></td>
+                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas4" value="ada"></td>
                     <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas4" value="tidak"></td>
                   </tr>
                   <tr style="border-bottom: 1px solid var(--border-subtle);">
                     <td style="padding: 0.5rem; text-align: center; font-weight: bold;">5</td>
                     <td style="padding: 0.5rem;">Tangkapan layar bukti pendidikan keperawatan/kebidanan terakhir dari PDDikti (<a href="https://pisn.kemdiktisaintek.go.id/" target="_blank" style="color: var(--primary-600); text-decoration: underline;">https://pisn.kemdiktisaintek.go.id/</a>)</td>
-                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas5" value="ada" checked></td>
+                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas5" value="ada"></td>
                     <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas5" value="tidak"></td>
                   </tr>
                   <tr style="border-bottom: 1px solid var(--border-subtle);">
                     <td style="padding: 0.5rem; text-align: center; font-weight: bold;">6</td>
                     <td style="padding: 0.5rem;">Surat Keterangan Sehat dari Dokter Pemerintah</td>
-                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas6" value="ada" checked></td>
+                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas6" value="ada"></td>
                     <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas6" value="tidak"></td>
                   </tr>
                   <tr style="border-bottom: 1px solid var(--border-subtle);">
                     <td style="padding: 0.5rem; text-align: center; font-weight: bold;">7</td>
                     <td style="padding: 0.5rem;">Asli Buku Logbook Kinerja Klinis Harian (Telah diverifikasi Kepala Ruangan)</td>
-                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas7" value="ada" checked></td>
+                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas7" value="ada"></td>
                     <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas7" value="tidak"></td>
                   </tr>
                   <tr style="border-bottom: 1px solid var(--border-subtle);">
                     <td style="padding: 0.5rem; text-align: center; font-weight: bold;">8</td>
                     <td style="padding: 0.5rem;">Curriculum Vitae / Daftar Riwayat Hidup</td>
-                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas8" value="ada" checked></td>
+                    <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas8" value="ada"></td>
                     <td style="padding: 0.5rem; text-align: center;"><input type="radio" name="chkBerkas8" value="tidak"></td>
                   </tr>
                 </tbody>
@@ -5391,7 +5408,7 @@
               </div>
 
               <label style="display: flex; align-items: flex-start; gap: 0.65rem; margin-top: 0.75rem; cursor: pointer; font-size: 0.84rem; color: var(--text-main);">
-                <input type="checkbox" id="chkSetujuPernyataan" checked required style="margin-top: 3px;">
+                <input type="checkbox" id="chkSetujuPernyataan" required style="margin-top: 3px;">
                 <span>Saya menyetujui seluruh klausul pernyataan integritas dan menyatakan kebenaran dokumen yang saya lampirkan untuk proses kredensial RSUD dr. Soedarso.</span>
               </label>
             </div>
@@ -5787,7 +5804,8 @@
                     <option value="Rawat Inap Isolasi Paru">Rawat Inap Isolasi Paru</option>
                     <option value="Rawat Inap Isolasi ICU">Rawat Inap Isolasi ICU</option>
                     <option value="Arwana">Arwana</option>
-                    <option value="Kakap" selected>Kakap</option>
+                    <option value="">-- Pilih Unit --</option>
+              <option value="Kakap">Kakap</option>
                   </optgroup>
 
                   <optgroup label="B. INSTALASI JANTUNG TERPADU (55 TT)">
