@@ -1243,12 +1243,29 @@ function loadData() {
   
   // Load Nurses from localStorage or Master Data
   const masterNurses = master.nurses || [];
-  const NURSE_SYNC_VER = '20261125-dpt717';
+  const NURSE_SYNC_VER = '20261202-clean-registry';
+  const isDummyNurseRecord = (n) => {
+    if (!n) return true;
+    const s = JSON.stringify(n).toLowerCase();
+    return (
+      s.includes('contoh perawat') ||
+      s.includes('hendra kurniawan') ||
+      s.includes('hendra.kurniawan') ||
+      s.includes('bambang prasetyo') ||
+      s.includes('siti aminah') ||
+      s.includes('ratna juwita') ||
+      s.includes('desi ratnasari') ||
+      s.includes('0000000000') ||
+      s.includes('140152119-2849103') ||
+      s.includes('dummy')
+    );
+  };
   const savedNurses = localStorage.getItem('komite_nurses');
   const savedSyncVer = localStorage.getItem('komite_nurses_sync_ver');
   if (savedNurses) {
     try {
-      const parsed = JSON.parse(savedNurses);
+      const parsedRaw = JSON.parse(savedNurses);
+      const parsed = Array.isArray(parsedRaw) ? parsedRaw.filter(n => !isDummyNurseRecord(n)) : [];
       const masterById = new Map(masterNurses.map(mn => [mn.id, mn]));
       const masterByNip = new Map(
         masterNurses
@@ -1363,12 +1380,6 @@ function loadData() {
     }
   } else {
     state.credentialApplications = master.credentialApplications || [];
-    saveCredentialApplications();
-  }
-  // Pastikan sampel master KRED-2026-001 (Ns. Hendra Kurniawan) selalu tersedia untuk verifikasi
-  const sampleHendra = (master.credentialApplications || []).find(a => a.id === 'KRED-2026-001');
-  if (sampleHendra && !state.credentialApplications.some(a => a.id === 'KRED-2026-001')) {
-    state.credentialApplications.unshift(sampleHendra);
     saveCredentialApplications();
   }
 
@@ -10844,60 +10855,7 @@ let currentWfFilterCategory = 'all';
 let isWfUnreadOnly = false;
 
 function getDefaultWorkflowNotifications() {
-  return [
-    
-    {
-      id: "WF-NOTIF-102",
-      timestamp: "28 Oktober 2026, 09:15 WIB",
-      category: "kredensial",
-      title: "Pengusulan Rekredensialing Ruang Kakap: Berkas Perlu Diverifikasi",
-      message: "Pengajuan perpanjangan SPK & RKK atas nama Ns. Ratna Juwita, S.Kep (PK II - Ruang Rawat Inap Bedah / Kakap) telah masuk di portal. Berkas siap diverifikasi oleh Subkomite Mutu & Kredensial.",
-      applicantName: "Ns. Ratna Juwita, S.Kep",
-      applicantNip: "000000000000001005",
-      sourceUnit: "Ruang Bedah / Kakap",
-      sourceId: "KRED-2026-002",
-      actionTab: "kredensial",
-      targetRoles: ["mutu", "kredensial", "sekretaris", "pimpinan"],
-      targetAccounts: ["laila", "yohanes", "rusmulyadi", "separia"],
-      targetDescription: "Ketua Subkomite Mutu (Verifikasi Berkas), Ketua Subkomite Kredensial, & Sekretaris Komite",
-      readBy: [],
-      status: "Menunggu Verifikasi"
-    },
-    {
-      id: "WF-NOTIF-103",
-      timestamp: "28 Oktober 2026, 10:45 WIB",
-      category: "etik",
-      title: "Pengaduan Etik & Disiplin: Berkas Perlu Ditindaklanjuti",
-      message: "Berkas pengaduan/konsultasi etik nomor ETIK-2026-0904 (Kategori: Dugaan Ketidaksesuaian Asuhan - Ruang Pelayanan Rawat) telah diterima sekretariat dan memerlukan tindak lanjut serta telaah awal berkas oleh Ketua Subkomite Etik & Disiplin Profesi.",
-      applicantName: "Pelapor (ETIK-2026-0904)",
-      applicantNip: "-",
-      sourceUnit: "Pelayanan Rawat",
-      sourceId: "ETIK-2026-0904",
-      actionTab: "etik",
-      targetRoles: ["etik", "sekretaris", "pimpinan"],
-      targetAccounts: ["alfonsus", "rusmulyadi", "separia"],
-      targetDescription: "Ketua Subkomite Etika dan Disiplin (Tindak Lanjut Berkas) & Sekretaris Komite Keperawatan",
-      readBy: [],
-      status: "Perlu Ditindaklanjuti"
-    },
-    {
-      id: "WF-NOTIF-104",
-      timestamp: "28 Oktober 2026, 11:20 WIB",
-      category: "mutu",
-      title: "Audit Mutu Profesi: Hasil Audit Asuhan Keperawatan Baru",
-      message: "Laporan audit mutu asuhan keperawatan terbaru untuk Ruang Kakap (Kepala Ruangan: Ns. Desi Ratnasari, S.Kep) telah selesai dicatat dengan skor Kepatuhan CPPT 98.4%, Hand Hygiene 99.1%, predikat A (Sangat Baik). Laporan siap diverifikasi dan ditelaah Ketua Subkomite Mutu.",
-      applicantName: "Auditor Mutu Klinis",
-      applicantNip: "-",
-      sourceUnit: "Ruang Kakap",
-      sourceId: "AUDIT-EG2",
-      actionTab: "mutu",
-      targetRoles: ["mutu", "sekretaris", "pimpinan"],
-      targetAccounts: ["laila", "rusmulyadi", "separia"],
-      targetDescription: "Ketua Subkomite Mutu Keperawatan & Sekretaris Komite Keperawatan",
-      readBy: [],
-      status: "Tercatat Baru"
-    }
-  ];
+  return [];
 }
 
 function getWorkflowNotificationsForUser(user = state.currentUser) {
@@ -11266,7 +11224,7 @@ function markAllWorkflowNotifsRead() {
   showToast('Seluruh notifikasi alur kerja akun Anda telah ditandai sebagai dibaca.', 'info');
 }
 
-let currentVerifyingAppId = 'KRED-2026-001';
+let currentVerifyingAppId = '';
 
 function navigateToWorkflowDoc(category, docId) {
   closeModal('modalWorkflowNotifications');
@@ -14383,7 +14341,7 @@ document.addEventListener('DOMContentLoaded', () => {
  */
 function runLocalStorageSchemaMigration() {
   const SCHEMA_KEY = 'komite_storage_schema_ver';
-  const TARGET_VER = '2026-12-02-clean-v1';
+  const TARGET_VER = '2026-12-02-clean-v2';
   try {
     if (localStorage.getItem(SCHEMA_KEY) === TARGET_VER) return;
 
@@ -14391,13 +14349,26 @@ function runLocalStorageSchemaMigration() {
       if (!obj) return false;
       const s = JSON.stringify(obj).toLowerCase();
       return s.includes('ns. contoh perawat') ||
+        s.includes('hendra kurniawan') ||
         s.includes('hendra.kurniawan') ||
         s.includes('140152119-2849103') ||
         s.includes('simulasi-tahap2-2026') ||
-        s.includes('bambang prasetyo');
+        s.includes('bambang prasetyo') ||
+        s.includes('siti aminah') ||
+        s.includes('ratna juwita') ||
+        s.includes('desi ratnasari') ||
+        s.includes('0000000000') ||
+        s.includes('wf-notif-10') ||
+        s.includes('etik-2026-0904') ||
+        s.includes('audit-eg2') ||
+        s.includes('kred-2026-001') ||
+        s.includes('kred-2026-002');
     };
 
     const arrayKeys = [
+      'komite_nurses',
+      'komite_audits',
+      'komite_ethics_tickets',
       'komite_admin_notifications',
       'komite_security_audit_logs',
       'komite_workflow_notifications',
