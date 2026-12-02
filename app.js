@@ -10845,23 +10845,7 @@ let isWfUnreadOnly = false;
 
 function getDefaultWorkflowNotifications() {
   return [
-    {
-      id: "WF-NOTIF-101",
-      timestamp: "28 Oktober 2026, 08:30 WIB",
-      category: "kredensial",
-      title: "Pengusulan Kredensial Baru: Berkas Perlu Diverifikasi",
-      message: "Berkas pengusulan kredensialing atas nama Ns. Contoh Perawat, S.Kep (PK III - Ruang Kakap) telah diajukan lengkap (6 tahap) dan membutuhkan verifikasi berkas persyaratan serta verifikasi sumber primer (PSV) oleh Subkomite.",
-      applicantName: "Ns. Contoh Perawat, S.Kep",
-      applicantNip: "000000000000000001",
-      sourceUnit: "Ruang Kakap",
-      sourceId: "KRED-2026-001",
-      actionTab: "kredensial",
-      targetRoles: ["mutu", "kredensial", "sekretaris", "pimpinan"],
-      targetAccounts: ["laila", "yohanes", "rusmulyadi", "separia"],
-      targetDescription: "Ketua Subkomite Mutu (Verifikasi Berkas), Ketua Subkomite Kredensial, & Sekretaris Komite",
-      readBy: [],
-      status: "Menunggu Verifikasi"
-    },
+    
     {
       id: "WF-NOTIF-102",
       timestamp: "28 Oktober 2026, 09:15 WIB",
@@ -11615,7 +11599,7 @@ function togglePreviewRkkMode() {
 function generateRkkHVS(mode) {
   const isBlank = (mode === 'blank');
   
-  const nama = isBlank ? '....................................................................' : (document.getElementById('formNama')?.value.trim() || state.currentApplicant?.nama || 'Ns. Contoh Perawat, S.Kep');
+  const nama = isBlank ? '....................................................................' : (document.getElementById('formNama')?.value.trim() || state.currentApplicant?.nama || '');
   const nip = isBlank ? '....................................................................' : (document.getElementById('formNip')?.value.trim() || state.currentApplicant?.nip || '000000000000000001');
   const jenjang = isBlank ? '....................................................................' : (document.getElementById('formJenjang')?.value || state.currentApplicant?.jenjang || 'PK III');
   const unit = isBlank ? '....................................................................' : (document.getElementById('formUnit')?.value || state.currentApplicant?.unit || 'Kakap');
@@ -12282,7 +12266,7 @@ function generatePsvHVS(mode) {
   const isBlank = (mode === 'blank');
   const d = state.psvData || {};
 
-  const nama = isBlank ? '[ Nama dan Gelar Lengkap ]' : (d.nama || document.getElementById('psvNama')?.value.trim() || state.currentApplicant?.nama || 'Ns. Contoh Perawat, S.Kep');
+  const nama = isBlank ? '[ Nama dan Gelar Lengkap ]' : (d.nama || document.getElementById('psvNama')?.value.trim() || state.currentApplicant?.nama || '');
   const nip = isBlank ? '[ NIP / NIPPPK / NIK ]' : (d.nip || document.getElementById('psvNip')?.value.trim() || state.currentApplicant?.nip || '000000000000000001');
   const pendidikan = isBlank ? '[ Universitas / Poltekkes / Sekolah Tinggi Asal ]' : (d.pendidikan || document.getElementById('psvPendidikan')?.value.trim() || 'S1 Keperawatan & Profesi Ners / Universitas Tanjungpura');
   const unit = isBlank ? '[ Misal: Instalasi Gawat Darurat / ICU / Rawat Inap ]' : (d.unit || document.getElementById('psvUnit')?.value.trim() || state.currentApplicant?.unit || 'Kakap');
@@ -13020,11 +13004,11 @@ async function simpanGantiPassword(e) {
 // Menampilkan Pop-Up Notifikasi & Banner Simulasi Pemilihan (Dibatalkan Sementara)
 function showSimulasiElectionBanner() {
   // Simulasi dibatalkan sementara; jangan tampilkan pop-up simulasi saat login
-  closeModal('modalNotifikasiSimulasi');
+  // modalNotifikasiSimulasi telah dihapus
 }
 
 function masukBilikSuaraDariNotifikasi() {
-  closeModal('modalNotifikasiSimulasi');
+  // modalNotifikasiSimulasi telah dihapus
   if (typeof switchTab === 'function') {
     switchTab('pemilihan');
   }
