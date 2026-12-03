@@ -577,62 +577,18 @@
     const container = document.getElementById('pemilihanProfilContainer');
     if (!container) return;
 
-    const sk = window.KOMITE_DATA && window.KOMITE_DATA.panitiaAdHocSK;
-    const panitiaRows = sk && Array.isArray(sk.anggota)
-      ? sk.anggota.map(p => `
-          <tr style="border-bottom: 1px solid #e2e8f0;">
-            <td style="padding: 0.55rem 0.65rem; text-align: center; color: #64748b;">${p.no}</td>
-            <td style="padding: 0.55rem 0.65rem; font-weight: 700; color: #0f172a;">${escapeHtml(p.kedudukan)}</td>
-            <td style="padding: 0.55rem 0.65rem;">
-              <div style="font-weight: 800; color: #0f172a;">${escapeHtml(p.name)}</div>
-              <div style="font-size: 0.76rem; color: #475569; font-family: monospace;">NIP. ${escapeHtml(p.nip)} &bull; ${escapeHtml(p.unit)}</div>
-            </td>
-            <td style="padding: 0.55rem 0.65rem; font-size: 0.8rem; color: #334155;">${escapeHtml(p.unsur)}</td>
-          </tr>
-        `).join('')
-      : '';
-
-    const tugasItems = sk && Array.isArray(sk.tugasWewenang)
-      ? sk.tugasWewenang.map(t => `<li style="margin-bottom: 0.35rem;">${escapeHtml(t)}</li>`).join('')
-      : '';
-
-    const panitiaCard = sk ? `
-      <div style="background: var(--bg-surface); border: 1.5px solid #0d9488; border-radius: 14px; padding: 1.4rem; margin-top: 1.5rem; box-shadow: var(--shadow-sm);">
-        <div style="display: flex; align-items: center; gap: 0.75rem; margin-bottom: 0.9rem;">
-          <div style="width: 40px; height: 40px; border-radius: 10px; background: #0d5f5b; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
-            <i class="fa-solid fa-gavel"></i>
-          </div>
-          <div>
-            <h3 style="font-size: 1.02rem; font-weight: 800; margin: 0; color: var(--text-main);">Susunan Panitia Ad Hoc Pemilihan Ketua Komite Keperawatan (2027–2030)</h3>
-            <div style="font-size: 0.78rem; color: var(--text-muted);">
-              SK Direktur RSUD dr. Soedarso Nomor ${escapeHtml(sk.nomorSK)} &bull; Nota Dinas ${escapeHtml(sk.notaDinas)} &bull; Perdir No. 01/II/05 Tahun 2026
-            </div>
+    if (!state.candidates || state.candidates.length === 0) {
+      container.innerHTML = `
+        <div style="background: var(--bg-surface); border: 1.5px dashed var(--border-subtle); border-radius: 14px; padding: 2.25rem 1.5rem; text-align: center; color: var(--text-muted);">
+          <i class="fa-solid fa-users-viewfinder fa-2x" style="color: #0d5f5b; margin-bottom: 0.75rem;"></i>
+          <div style="font-weight: 800; font-size: 1rem; color: var(--text-main); margin-bottom: 0.35rem;">Profil Calon Belum Diterbitkan</div>
+          <div style="font-size: 0.84rem; max-width: 520px; margin: 0 auto; line-height: 1.5;">
+            Profil lengkap beserta video paparan visi &amp; misi calon Ketua Komite Keperawatan (2027–2030) akan tampil di sini setelah penetapan resmi oleh Panitia Pemilihan.
           </div>
         </div>
-        <div style="overflow-x: auto;">
-          <table style="width: 100%; border-collapse: collapse; font-size: 0.83rem;">
-            <thead>
-              <tr style="background: #f0fdfa; border-bottom: 2px solid #99f6e4; text-align: left;">
-                <th style="padding: 0.6rem; text-align: center; width: 42px;">No</th>
-                <th style="padding: 0.6rem;">Kedudukan dalam Panitia</th>
-                <th style="padding: 0.6rem;">Nama, NIP &amp; Unit Kerja</th>
-                <th style="padding: 0.6rem;">Unsur</th>
-              </tr>
-            </thead>
-            <tbody>${panitiaRows}</tbody>
-          </table>
-        </div>
-        <div style="margin-top: 1rem; padding-top: 0.85rem; border-top: 1px dashed #cbd5e1;">
-          <div style="font-size: 0.82rem; font-weight: 800; color: #0f172a; margin-bottom: 0.4rem;">Tugas &amp; Wewenang Panitia Ad Hoc (Lampiran II SK):</div>
-          <ol style="font-size: 0.8rem; color: #334155; padding-left: 1.25rem; margin: 0; line-height: 1.5;">
-            ${tugasItems}
-          </ol>
-          <div style="font-size: 0.76rem; color: #64748b; margin-top: 0.6rem;">
-            Ditetapkan oleh Direktur RSUD dr. Soedarso: <strong>${escapeHtml(sk.direktur.name)}</strong> (${escapeHtml(sk.direktur.pangkat)}, NIP. ${escapeHtml(sk.direktur.nip)}).
-          </div>
-        </div>
-      </div>
-    ` : '';
+      `;
+      return;
+    }
 
     function parseVideoSource(raw) {
       const val = String(raw || '').trim();
@@ -708,7 +664,7 @@
         <p style="font-size: 0.84rem; color: #475569; margin: 0;"><strong>Misi:</strong> ${escapeHtml(c.misi)}</p>
         ${renderLazyVideoCard(c)}
       </div>
-    `).join('') + panitiaCard;
+    `).join('');
   }
 
   async function renderAdminPanel(sched) {
