@@ -17,6 +17,15 @@
   const SIMULATION_ELECTION_ID = 'e1ec7100-2026-1124-0000-000000000002';
 
   // Daftar calon resmi diisi dari konfigurasi/server panitia saat pemilihan dibuka.
+  // Contoh struktur 1 objek calon (termasuk video Click-to-Play):
+  // {
+  //   id: 'calon-01', number: 1, name: 'Ns. Nama Calon, S.Kep',
+  //   unit: 'Ruang Perawatan', pengalaman: '15 Tahun',
+  //   visi: '...', misi: '...',
+  //   videoUrl: 'https://youtu.be/VIDEO_ID', // YouTube Unlisted atau Google Drive link
+  //   videoThumbnail: '',                    // Opsional: URL gambar 16:9 kustom
+  //   videoDuration: '2:45'                  // Opsional: label durasi
+  // }
   const CANDIDATES_RESMI = [];
 
   const state = {
@@ -625,6 +634,65 @@
       </div>
     ` : '';
 
+    function parseVideoSource(raw) {
+      const val = String(raw || '').trim();
+      if (!val) return null;
+      // 1. YouTube ID langsung (11 karakter) atau URL YouTube (watch, youtu.be, shorts, embed)
+      const ytMatch = val.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|^)([A-Za-z0-9_-]{11})(?:[?&#]|$)/);
+      if (ytMatch && ytMatch[1]) {
+        const ytId = ytMatch[1];
+        return {
+          provider: 'youtube',
+          embedUrl: `https://www.youtube-nocookie.com/embed/${ytId}?autoplay=1&rel=0&modestbranding=1`,
+          thumbUrl: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`
+        };
+      }
+      // 2. Google Drive file URL
+      const gdMatch = val.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      if (gdMatch && gdMatch[1]) {
+        return {
+          provider: 'gdrive',
+          embedUrl: `https://drive.google.com/file/d/${gdMatch[1]}/preview`,
+          thumbUrl: ''
+        };
+      }
+      return null;
+    }
+
+    function renderLazyVideoCard(c) {
+      const src = parseVideoSource(c.videoUrl || c.youtubeId);
+      if (!src) {
+        return `
+          <div style="margin-top: 0.85rem; padding: 0.7rem 0.9rem; border-radius: 10px; background: #f8fafc; border: 1px dashed #cbd5e1; font-size: 0.78rem; color: #64748b; display: flex; align-items: center; gap: 0.5rem;">
+            <i class="fa-solid fa-video-slash"></i>
+            <span>Video paparan visi &amp; misi (2–3 menit) sedang disiapkan panitia.</span>
+          </div>
+        `;
+      }
+      const thumb = c.videoThumbnail || src.thumbUrl;
+      const durBadge = c.videoDuration ? ` &bull; ${escapeHtml(c.videoDuration)}` : ' &bull; 2–3 Menit';
+      const titleText = `Video Paparan Visi & Misi Calon No. 0${c.number} - ${c.name}`;
+      return `
+        <div class="komkep-lazy-video"
+             role="button"
+             tabindex="0"
+             aria-label="${escapeHtml(titleText)}"
+             data-embed-url="${escapeHtml(src.embedUrl)}"
+             data-embed-title="${escapeHtml(titleText)}"
+             onclick="window.PemilihanKomkep.playCandidateVideo(this)"
+             onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();window.PemilihanKomkep.playCandidateVideo(this);}">
+          ${thumb ? `<img class="komkep-lazy-video-thumb" src="${escapeHtml(thumb)}" alt="${escapeHtml(titleText)}" loading="lazy" decoding="async">` : ''}
+          <div class="komkep-lazy-video-overlay">
+            <div class="komkep-lazy-video-play" aria-hidden="true">
+              <i class="fa-solid fa-play" style="margin-left: 3px;"></i>
+            </div>
+            <div class="komkep-lazy-video-label">Tonton Video Visi &amp; Misi</div>
+            <div class="komkep-lazy-video-meta">Calon No. 0${c.number}${durBadge} &bull; Klik untuk memutar</div>
+          </div>
+        </div>
+      `;
+    }
+
     container.innerHTML = state.candidates.map(c => `
       <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: var(--shadow-sm);">
         <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.75rem;">
@@ -638,6 +706,7 @@
         </div>
         <p style="font-size: 0.84rem; color: #334155; margin: 0 0 0.5rem 0;"><strong>Visi:</strong> ${escapeHtml(c.visi)}</p>
         <p style="font-size: 0.84rem; color: #475569; margin: 0;"><strong>Misi:</strong> ${escapeHtml(c.misi)}</p>
+        ${renderLazyVideoCard(c)}
       </div>
     `).join('') + panitiaCard;
   }
@@ -833,6 +902,22 @@
     selectCandidateFromProfile: function (candId) {
       state.activeSubTab = 'voting';
       renderAll().then(() => openVoteModal(candId));
+    },
+    playCandidateVideo: function (el) {
+      if (!el || el.dataset.loaded === '1') return;
+      const embedUrl = el.dataset.embedUrl;
+      const embedTitle = el.dataset.embedTitle || 'Video Paparan Visi & Misi Calon';
+      if (!embedUrl) return;
+      el.dataset.loaded = '1';
+      el.style.cursor = 'default';
+      const iframe = document.createElement('iframe');
+      iframe.src = embedUrl;
+      iframe.title = embedTitle;
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      el.innerHTML = '';
+      el.appendChild(iframe);
     },
     renderDptTable: function () { renderAdminPanel(getSchedule()); },
     renderAll
