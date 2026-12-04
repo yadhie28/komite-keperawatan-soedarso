@@ -2293,7 +2293,2024 @@ window.KOMITE_DATA = {
   },
 
   // Data Master Usulan Permohonan Kredensialing (Riwayat Usulan & Pengawasan Pimpinan)
-  credentialApplications: [],
+  credentialApplications: [
+    {
+        "id": "KRED-2026-001",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/001",
+        "tanggalPengajuan": "3 Desember 2026, 15:00 WIB",
+        "timestampIso": "2026-12-03 15:00:05",
+        "nama": "Ns. Rabi'atul Adawiyah, S.Tr.Kep",
+        "nik": "6101154710000001",
+        "nikNote": "",
+        "nip": "6101154710000001",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Ners",
+        "pengalamanKerja": "Belum",
+        "pelatihan": "BTCLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 15:00 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 15:00 WIB",
+                "user": "Ns. Rabi'atul Adawiyah, S.Tr.Kep (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-002",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/002",
+        "tanggalPengajuan": "3 Desember 2026, 15:07 WIB",
+        "timestampIso": "2026-12-03 15:07:02",
+        "nama": "M.Luthfi S.Kep.,Ners",
+        "nik": "6112052909920002",
+        "nikNote": "",
+        "nip": "6112052909920002",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Ners",
+        "pengalamanKerja": "1 tahun (RSUD dr.Soedarso )& 1 tahun (Rs Mitra Medika)",
+        "pelatihan": "Btcls",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 15:07 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 15:07 WIB",
+                "user": "M.Luthfi S.Kep.,Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-003",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/003",
+        "tanggalPengajuan": "3 Desember 2026, 15:12 WIB",
+        "timestampIso": "2026-12-03 15:12:09",
+        "nama": "Nuraini, S. Kep., Ners",
+        "nik": "6101116802030001",
+        "nikNote": "",
+        "nip": "6101116802030001",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "Belum Bekerja",
+        "pelatihan": "BTCLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 15:12 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 15:12 WIB",
+                "user": "Nuraini, S. Kep., Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-004",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/004",
+        "tanggalPengajuan": "3 Desember 2026, 15:12 WIB",
+        "timestampIso": "2026-12-03 15:12:35",
+        "nama": "Rendie Rianto, S. Kep, Ners",
+        "nik": "6112012704920003",
+        "nikNote": "",
+        "nip": "6112012704920003",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "S1, Profesi",
+        "pengalamanKerja": "12 tahun di RS Anugerah Bunda Khatulistiwa",
+        "pelatihan": "Pelatihan keterampilan dasar bagi perawat kamar bedah, pelatihan basic laparascopy for nurse, BTCLS, pelatihan asuhan keperawatan laparascopy digestive dan ginekologi untuk perawat kamar bedah",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 15:12 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 15:12 WIB",
+                "user": "Rendie Rianto, S. Kep, Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-005",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/005",
+        "tanggalPengajuan": "3 Desember 2026, 15:12 WIB",
+        "timestampIso": "2026-12-03 15:12:49",
+        "nama": "Wanda Heryana Rukmana, S. Kep., Ners",
+        "nik": "6103211707980002",
+        "nikNote": "",
+        "nip": "6103211707980002",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "S1 profesi Ners",
+        "pengalamanKerja": "4 tahun kerja di klinik kitamura Dr. Suriadi",
+        "pelatihan": "Certified Diabetic wound care nurse (CDWCN)",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 15:12 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 15:12 WIB",
+                "user": "Wanda Heryana Rukmana, S. Kep., Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-006",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/006",
+        "tanggalPengajuan": "3 Desember 2026, 15:23 WIB",
+        "timestampIso": "2026-12-03 15:23:45",
+        "nama": "Desi Ekasari, S.Kep., Ns",
+        "nik": "6112065607960002",
+        "nikNote": "",
+        "nip": "6112065607960002",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "1.8 th (rsia nabasa), 6 bulan (Rs Promedika), 2 th (RS Medika Djaya)",
+        "pelatihan": "BTCLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 15:23 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 15:23 WIB",
+                "user": "Desi Ekasari, S.Kep., Ns (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-007",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/007",
+        "tanggalPengajuan": "3 Desember 2026, 15:45 WIB",
+        "timestampIso": "2026-12-03 15:45:51",
+        "nama": "Ns. Restu Andani Hikmawati, S.Tr. Kep",
+        "nik": "6102084807960003",
+        "nikNote": "",
+        "nip": "6102084807960003",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "5 Tahun ( OK RSIA Anugrah)",
+        "pelatihan": "Pelatihan Penatalaksaan Keperawatan Perioperatif Bagi Perawat Kamar Bedah (HIPKABI)",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 15:45 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 15:45 WIB",
+                "user": "Ns. Restu Andani Hikmawati, S.Tr. Kep (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-008",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/008",
+        "tanggalPengajuan": "3 Desember 2026, 15:47 WIB",
+        "timestampIso": "2026-12-03 15:47:18",
+        "nama": "Ns. Mohammad Yoga Fatoni, S. Tr. Kep",
+        "nik": "6112062404970004",
+        "nikNote": "",
+        "nip": "6112062404970004",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Diploma IV Profesi Ners",
+        "pengalamanKerja": "3 Tahun ( Puskesmas Kubu)",
+        "pelatihan": "BTCLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 15:47 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 15:47 WIB",
+                "user": "Ns. Mohammad Yoga Fatoni, S. Tr. Kep (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-009",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/009",
+        "tanggalPengajuan": "3 Desember 2026, 15:59 WIB",
+        "timestampIso": "2026-12-03 15:59:44",
+        "nama": "Ns. Billi Eden Saputra, S. Kep",
+        "nik": "6103072201970002",
+        "nikNote": "",
+        "nip": "6103072201970002",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "3 tahun di RSAU dr. Mohammad Sutomo",
+        "pelatihan": "1. Pelatihan Keperawatan Intensif Dasar (PKID) Angkatan 10; 2. BTCLS Angkatan 39",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 15:59 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 15:59 WIB",
+                "user": "Ns. Billi Eden Saputra, S. Kep (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-010",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/010",
+        "tanggalPengajuan": "3 Desember 2026, 16:13 WIB",
+        "timestampIso": "2026-12-03 16:13:16",
+        "nama": "Nanda Herlia, S.Kep., Ners",
+        "nik": "6112064703010002",
+        "nikNote": "",
+        "nip": "6112064703010002",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "2 Tahun 9 Bulan di Puskesmas Kubu",
+        "pelatihan": "BTCLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 16:13 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 16:13 WIB",
+                "user": "Nanda Herlia, S.Kep., Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-011",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/011",
+        "tanggalPengajuan": "3 Desember 2026, 16:14 WIB",
+        "timestampIso": "2026-12-03 16:14:42",
+        "nama": "Bella Pratiwi, S.Kep.,Ners",
+        "nik": "6105015906950002",
+        "nikNote": "",
+        "nip": "6105015906950002",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "3 tahun 7 bulan ( Rumah Sakit Tk. IV 12.07.02 Sintang)",
+        "pelatihan": "Pelatihan BTCLS AGD 118 (2022 dan 2026)",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 16:14 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 16:14 WIB",
+                "user": "Bella Pratiwi, S.Kep.,Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-012",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/012",
+        "tanggalPengajuan": "3 Desember 2026, 16:51 WIB",
+        "timestampIso": "2026-12-03 16:51:01",
+        "nama": "Ns. Sri Rahayu,S.Tr,kep",
+        "nik": "61710315512990010",
+        "nikNote": "Perlu verifikasi NIK asli KTP (17 digit)",
+        "nip": "61710315512990010",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "S1",
+        "pengalamanKerja": "Belum pernah bekerja",
+        "pelatihan": "BTCLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "Perlu verifikasi NIK asli KTP (17 digit)",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 16:51 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 16:51 WIB",
+                "user": "Ns. Sri Rahayu,S.Tr,kep (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-013",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/013",
+        "tanggalPengajuan": "3 Desember 2026, 17:12 WIB",
+        "timestampIso": "2026-12-03 17:12:28",
+        "nama": "Ns. Yuda Permana, S.Tr.Kep.",
+        "nik": "6104012002010001",
+        "nikNote": "",
+        "nip": "6104012002010001",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "2 Tahun",
+        "pelatihan": "BTCLS dan Seminar Interpretasi EKG",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 17:12 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 17:12 WIB",
+                "user": "Ns. Yuda Permana, S.Tr.Kep. (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-014",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/014",
+        "tanggalPengajuan": "3 Desember 2026, 17:41 WIB",
+        "timestampIso": "2026-12-03 17:41:19",
+        "nama": "Cici Desmuantika, S.Kep., Ners",
+        "nik": "6111015212910002",
+        "nikNote": "",
+        "nip": "6111015212910002",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "Pengalaman kerja kurang lebih 2 tahun di Klinik Mutiara khusus Hemodialisa",
+        "pelatihan": "BTCLS dan Pelatihan Hemodialisis di RSUP DR HASAN SADIKIN BANDUNG",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 17:41 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 17:41 WIB",
+                "user": "Cici Desmuantika, S.Kep., Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-015",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/015",
+        "tanggalPengajuan": "3 Desember 2026, 18:03 WIB",
+        "timestampIso": "2026-12-03 18:03:51",
+        "nama": "Ratih Diyan Kumala Sari, S.Kep.,Ners",
+        "nik": "6103206801960003",
+        "nikNote": "",
+        "nip": "6103206801960003",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "5 tahun, Klinik Naavagreen",
+        "pelatihan": "BTCLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:03 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:03 WIB",
+                "user": "Ratih Diyan Kumala Sari, S.Kep.,Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-016",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/016",
+        "tanggalPengajuan": "3 Desember 2026, 18:05 WIB",
+        "timestampIso": "2026-12-03 18:05:34",
+        "nama": "Ns. Nurhidayanti, S.Tr.Kep",
+        "nik": "6101116003020002",
+        "nikNote": "",
+        "nip": "6101116003020002",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "Belum pernah bekerja",
+        "pelatihan": "BTCLS & Komunikasi Efektif",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:05 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:05 WIB",
+                "user": "Ns. Nurhidayanti, S.Tr.Kep (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-017",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/017",
+        "tanggalPengajuan": "3 Desember 2026, 18:08 WIB",
+        "timestampIso": "2026-12-03 18:08:12",
+        "nama": "Viola Pricillia, S.Kep., Ners",
+        "nik": "6172025304020002",
+        "nikNote": "",
+        "nip": "6172025304020002",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "S1 Keperawatan + Profesi Ners",
+        "pengalamanKerja": "belum pernah bekerja. Tamat profesi tahun 2025",
+        "pelatihan": "BTCLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:08 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:08 WIB",
+                "user": "Viola Pricillia, S.Kep., Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-018",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/018",
+        "tanggalPengajuan": "3 Desember 2026, 18:10 WIB",
+        "timestampIso": "2026-12-03 18:10:18",
+        "nama": "Rizki Munandar, S. Kep., Ners",
+        "nik": "2103062407030001",
+        "nikNote": "",
+        "nip": "2103062407030001",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "-",
+        "pelatihan": "Hiperkes",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:10 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:10 WIB",
+                "user": "Rizki Munandar, S. Kep., Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-019",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/019",
+        "tanggalPengajuan": "3 Desember 2026, 18:13 WIB",
+        "timestampIso": "2026-12-03 18:13:29",
+        "nama": "Ns.Era Elfarina, S.Tr.Kep",
+        "nik": "6171015207980001",
+        "nikNote": "",
+        "nip": "6171015207980001",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "4 tahun di RSU Yarsi",
+        "pelatihan": "BTCLS.EWS. BHD",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:13 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:13 WIB",
+                "user": "Ns.Era Elfarina, S.Tr.Kep (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-020",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/020",
+        "tanggalPengajuan": "3 Desember 2026, 18:17 WIB",
+        "timestampIso": "2026-12-03 18:17:46",
+        "nama": "Ns.Sulastri,S.kep",
+        "nik": "6112024502890003",
+        "nikNote": "",
+        "nip": "6112024502890003",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi ners",
+        "pengalamanKerja": "9 tahun di RSUD soedarso",
+        "pelatihan": "-",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:17 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:17 WIB",
+                "user": "Ns.Sulastri,S.kep (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-021",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/021",
+        "tanggalPengajuan": "3 Desember 2026, 18:19 WIB",
+        "timestampIso": "2026-12-03 18:19:59",
+        "nama": "Petrus Rundi",
+        "nik": "6106112708880001",
+        "nikNote": "",
+        "nip": "6106112708880001",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "D-3 Keperawatan",
+        "pengalamanKerja": "Kurang lebih 12 tahun(rumah sakit umum daerah Dr.soedarso",
+        "pelatihan": "-",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:19 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:19 WIB",
+                "user": "Petrus Rundi (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-022",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/022",
+        "tanggalPengajuan": "3 Desember 2026, 18:20 WIB",
+        "timestampIso": "2026-12-03 18:20:46",
+        "nama": "Eva Muzdhalifah As Seggaf, S.Kep Ners",
+        "nik": "6.17103661095001e+15",
+        "nikNote": "Perlu verifikasi NIK asli KTP (format ilmiah dari Excel)",
+        "nip": "6.17103661095001e+15",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "S1 Keperawatan + Ners",
+        "pengalamanKerja": "Klinik Dokter Keluarga (6 Tahun)",
+        "pelatihan": "Btcls",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "Perlu verifikasi NIK asli KTP (format ilmiah dari Excel)",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:20 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:20 WIB",
+                "user": "Eva Muzdhalifah As Seggaf, S.Kep Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-023",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/023",
+        "tanggalPengajuan": "3 Desember 2026, 18:23 WIB",
+        "timestampIso": "2026-12-03 18:23:19",
+        "nama": "Resti Mulya Tauhidia, S.Kep., Ners",
+        "nik": "6103206503000001",
+        "nikNote": "",
+        "nip": "6103206503000001",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Ners",
+        "pengalamanKerja": "2 th 11 bulan (RS Mitra Medika)",
+        "pelatihan": "BTCLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:23 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:23 WIB",
+                "user": "Resti Mulya Tauhidia, S.Kep., Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-024",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/024",
+        "tanggalPengajuan": "3 Desember 2026, 22:09 WIB",
+        "timestampIso": "2026-12-03 22:09:06",
+        "nama": "Ns. Nurjannah, S.Tr.Kep",
+        "nik": "6172016811010002",
+        "nikNote": "",
+        "nip": "6172016811010002",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "D4 Keperawatan+profesi ners",
+        "pengalamanKerja": "Belum ada / Tidak diisi",
+        "pelatihan": "Btcls",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 22:09 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 22:09 WIB",
+                "user": "Ns. Nurjannah, S.Tr.Kep (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-025",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/025",
+        "tanggalPengajuan": "3 Desember 2026, 18:25 WIB",
+        "timestampIso": "2026-12-03 18:25:59",
+        "nama": "Ns.Isro Andria,S.Tr.Kep",
+        "nik": "6172020611990005",
+        "nikNote": "",
+        "nip": "6172020611990005",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "profesi ners",
+        "pengalamanKerja": "4 bulan klinik DNA",
+        "pelatihan": "BTCLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:25 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:25 WIB",
+                "user": "Ns.Isro Andria,S.Tr.Kep (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-026",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/026",
+        "tanggalPengajuan": "3 Desember 2026, 18:31 WIB",
+        "timestampIso": "2026-12-03 18:31:16",
+        "nama": "DESY EKA MUTIARA",
+        "nik": "6.17103621296001e+15",
+        "nikNote": "Perlu verifikasi NIK asli KTP (format ilmiah dari Excel)",
+        "nip": "6.17103621296001e+15",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "D-III Keperawatan",
+        "pengalamanKerja": "Dinkes Kota(RUSUNAWA) 8bulan, Dinkes Provinsi (RSDC) 3bulan, Klinik Pratama Polda KALBAR 1th 2bulan",
+        "pelatihan": "BTCLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "Perlu verifikasi NIK asli KTP (format ilmiah dari Excel)",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:31 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:31 WIB",
+                "user": "DESY EKA MUTIARA (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-027",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/027",
+        "tanggalPengajuan": "3 Desember 2026, 18:33 WIB",
+        "timestampIso": "2026-12-03 18:33:24",
+        "nama": "Alma, S. Kep., Ners",
+        "nik": "6112065709980001",
+        "nikNote": "",
+        "nip": "6112065709980001",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "Puskesmas pal 9 ( 2 tahun) dan RSU yarsi Pontianak (1 tahun)",
+        "pelatihan": "Btcls",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:33 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:33 WIB",
+                "user": "Alma, S. Kep., Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-028",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/028",
+        "tanggalPengajuan": "3 Desember 2026, 18:38 WIB",
+        "timestampIso": "2026-12-03 18:38:51",
+        "nama": "Febri Yanti Putri Arini,A.Md.Kep",
+        "nik": "6171064202040002",
+        "nikNote": "",
+        "nip": "6171064202040002",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "d3 Keperawatan",
+        "pengalamanKerja": "Belum ada",
+        "pelatihan": "BTCLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:38 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:38 WIB",
+                "user": "Febri Yanti Putri Arini,A.Md.Kep (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-029",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/029",
+        "tanggalPengajuan": "3 Desember 2026, 18:51 WIB",
+        "timestampIso": "2026-12-03 18:51:58",
+        "nama": "Ardi. S.Kep., Ners",
+        "nik": "6101042311930005",
+        "nikNote": "",
+        "nip": "6101042311930005",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "1 tahun di RSU HARAPAN BERSAMA 2019, Relawan Covid RSUD Dr. Soedarso 2021, 3tahun staf bedah RSUD PEMANGKAT 2023-2026.",
+        "pelatihan": "BTCLS, PERAWATAN LUKA",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 18:51 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 18:51 WIB",
+                "user": "Ardi. S.Kep., Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-030",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/030",
+        "tanggalPengajuan": "3 Desember 2026, 19:02 WIB",
+        "timestampIso": "2026-12-03 19:02:52",
+        "nama": "Hernirin, S.Kep Ners",
+        "nik": "6107156701940001",
+        "nikNote": "",
+        "nip": "6107156701940001",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Ners",
+        "pengalamanKerja": "7 tahun rs bhayangkara pontianak",
+        "pelatihan": "Btcls",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 19:02 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 19:02 WIB",
+                "user": "Hernirin, S.Kep Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-031",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/031",
+        "tanggalPengajuan": "3 Desember 2026, 19:11 WIB",
+        "timestampIso": "2026-12-03 19:11:35",
+        "nama": "Ns. Nur Ikhwan S. Kep",
+        "nik": "6112012906010009",
+        "nikNote": "",
+        "nip": "6112012906010009",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Profesi Ners",
+        "pengalamanKerja": "UGD Puskesmas Sungai Asam (3 tahun)",
+        "pelatihan": "Btcls",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 19:11 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 19:11 WIB",
+                "user": "Ns. Nur Ikhwan S. Kep (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    },
+    {
+        "id": "KRED-2026-032",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/032",
+        "tanggalPengajuan": "3 Desember 2026, 21:30 WIB",
+        "timestampIso": "2026-12-03 21:30:11",
+        "nama": "Suci Fitriyani Amanda Kartini, S. Kep., Ners",
+        "nik": "6171035412020004",
+        "nikNote": "",
+        "nip": "6171035412020004",
+        "unit": "Calon / Pemohon Kredensial Baru",
+        "jenjang": "Kredensial Awal (Pra-PK / PK I)",
+        "jenisPermohonan": "Kredensialing Awal",
+        "areaKlinis": "umum",
+        "areaName": "Keperawatan Umum",
+        "strNumber": "-",
+        "strExpiry": "-",
+        "sippNumber": "-",
+        "pendidikan": "Ners",
+        "pengalamanKerja": "1 tahun 5 bulan dan RSM Medika Djaya",
+        "pelatihan": "BTCLS dan ACLS",
+        "status": "Menunggu Verifikasi Subkomite",
+        "totalTindakan": 0,
+        "dokumen": {
+            "cv": false,
+            "logbook": false,
+            "surat": false,
+            "rkk": false,
+            "psv": false,
+            "berkas8": false
+        },
+        "psvChecklist": {
+            "pddikti": false,
+            "strBsre": false,
+            "sipp": false,
+            "pelatihan": false
+        },
+        "verifikator": {
+            "nama": "",
+            "nip": "",
+            "tanggal": "",
+            "catatan": "",
+            "status": "Belum Diverifikasi"
+        },
+        "mitraBestari": {
+            "nama": "Tim Mitra Bestari Subkomite Kredensial",
+            "tanggal": "",
+            "rekomendasi": "Belum Ditelaah",
+            "catatan": ""
+        },
+        "pengawasanPimpinan": {
+            "statusReview": "Dalam Pemantauan",
+            "catatanKetua": "",
+            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
+            "waktuMonitoring": "3 Desember 2026, 21:30 WIB"
+        },
+        "timeline": [
+            {
+                "waktu": "3 Desember 2026, 21:30 WIB",
+                "user": "Suci Fitriyani Amanda Kartini, S. Kep., Ners (Pemohon)",
+                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
+            }
+        ]
+    }
+],
 
   // Konfigurasi Notifikasi Administrasi Resmi (Email Komite & Sekretaris)
   administrativeNotification: {

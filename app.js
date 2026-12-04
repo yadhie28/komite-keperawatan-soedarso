@@ -1370,18 +1370,37 @@ function loadData() {
     saveAdminNotifications();
   }
 
-  // Load Usulan Kredensialing
+  // Load Usulan Kredensialing (gabungkan data master terbaru tanpa menimpa progres lokal)
+  const masterApps = Array.isArray(master.credentialApplications) ? master.credentialApplications : [];
   const savedApps = localStorage.getItem('komite_credential_applications');
   if (savedApps) {
     try {
-      state.credentialApplications = JSON.parse(savedApps);
+      const parsed = JSON.parse(savedApps);
+      const existing = Array.isArray(parsed) ? parsed : [];
+      const existingIds = new Set(existing.map(a => a.id));
+      const existingNiks = new Set(existing.filter(a => a.nik).map(a => String(a.nik).trim()));
+      let merged = [...existing];
+      let added = 0;
+      masterApps.forEach(ma => {
+        const nikStr = ma.nik ? String(ma.nik).trim() : '';
+        if (!existingIds.has(ma.id) && (!nikStr || !existingNiks.has(nikStr))) {
+          merged.push(JSON.parse(JSON.stringify(ma)));
+          added++;
+        }
+      });
+      state.credentialApplications = merged;
+      if (added > 0) saveCredentialApplications();
     } catch (e) {
-      state.credentialApplications = master.credentialApplications || [];
+      state.credentialApplications = JSON.parse(JSON.stringify(masterApps));
+      saveCredentialApplications();
     }
   } else {
-    state.credentialApplications = master.credentialApplications || [];
+    state.credentialApplications = JSON.parse(JSON.stringify(masterApps));
     saveCredentialApplications();
   }
+  setTimeout(() => {
+    if (typeof renderPemohonKredensialTable === 'function') renderPemohonKredensialTable();
+  }, 50);
 
   // Load Workflow Notifications (Sistem Alur Kerja Subkomite PMK 49/2013)
   const savedWfNotifs = localStorage.getItem('komite_workflow_notifications');
@@ -1425,7 +1444,79 @@ function saveAdminNotifications() {
 
 function saveCredentialApplications() {
   localStorage.setItem('komite_credential_applications', JSON.stringify(state.credentialApplications));
+  if (typeof renderPemohonKredensialTable === 'function') renderPemohonKredensialTable();
 }
+
+function renderPemohonKredensialTable() {
+  const tbody = document.getElementById('pemohonKredensialTableBody');
+  const badge = document.getElementById('pemohonKredensialCountBadge');
+  if (!tbody) return;
+
+  const list = Array.isArray(state.credentialApplications) ? state.credentialApplications : [];
+  const q = (document.getElementById('pemohonKredensialSearch')?.value || '').trim().toLowerCase();
+  const statusFilter = document.getElementById('pemohonKredensialStatusFilter')?.value || 'all';
+
+  const isPrivileged = !!(state.currentUser && state.currentUser.role && state.currentUser.role !== 'guest');
+  const esc = (s) => String(s || '-').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const maskNik = (nik) => {
+    const raw = String(nik || '-').trim();
+    if (isPrivileged || raw.length < 8) return raw;
+    return raw.slice(0, 4) + '••••••••' + raw.slice(-4);
+  };
+
+  const filtered = list.filter(app => {
+    if (statusFilter !== 'all' && !(app.status || '').toLowerCase().includes(statusFilter.toLowerCase())) return false;
+    if (q) {
+      const hay = `${app.nama || ''} ${app.pendidikan || ''} ${app.pengalamanKerja || ''} ${app.pelatihan || ''} ${isPrivileged ? (app.nik || '') : ''}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+
+  if (badge) {
+    badge.textContent = filtered.length === list.length
+      ? `${list.length} Pemohon`
+      : `${filtered.length} dari ${list.length} Pemohon`;
+  }
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="7" style="padding: 1.25rem; text-align: center; color: #64748b;">Tidak ada data pemohon kredensial yang sesuai.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = filtered.map((app, idx) => {
+    const nikDisp = maskNik(app.nik || app.nip || '-');
+    const nikWarn = app.nikNote
+      ? `<div style="font-size: 0.7rem; color: #b45309; margin-top: 2px;"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(app.nikNote)}</div>`
+      : '';
+    const statusCls = (app.status || '').includes('Terverifikasi') || (app.status || '').includes('Selesai')
+      ? 'background:#dcfce7; color:#166534;'
+      : 'background:#fef3c7; color:#92400e;';
+    return `
+      <tr style="border-bottom: 1px solid #e2e8f0;">
+        <td style="padding: 0.6rem 0.55rem; color: #64748b;">${idx + 1}</td>
+        <td style="padding: 0.6rem 0.55rem;">
+          <div style="font-weight: 700; color: var(--text-main, #0f172a);">${esc(app.nama)}</div>
+          <div style="font-size: 0.74rem; color: #64748b; font-family: monospace;">NIK: ${esc(nikDisp)}</div>
+          ${nikWarn}
+        </td>
+        <td style="padding: 0.6rem 0.55rem;">${esc(app.pendidikan)}</td>
+        <td style="padding: 0.6rem 0.55rem;">${esc(app.pengalamanKerja || '-')}</td>
+        <td style="padding: 0.6rem 0.55rem;">${esc(app.pelatihan || '-')}</td>
+        <td style="padding: 0.6rem 0.55rem; font-size: 0.76rem; color: #475569;">${esc(app.tanggalPengajuan || app.timestampIso || '-')}</td>
+        <td style="padding: 0.6rem 0.55rem;">
+          <span style="display: inline-block; padding: 0.18rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; ${statusCls}">${esc(app.status || 'Menunggu Verifikasi')}</span>
+          <div style="margin-top: 0.35rem;">
+            <button type="button" onclick="openVerifikasiBerkasSubkomite('${esc(app.id)}')" style="padding: 0.25rem 0.55rem; font-size: 0.74rem; font-weight: 700; border-radius: 6px; border: 1px solid #0d9488; background: #f0fdfa; color: #0f766e; cursor: pointer;">
+              <i class="fa-solid fa-clipboard-check"></i> Verifikasi
+            </button>
+          </div>
+        </td>
+      </tr>
+    `;
+  }).join('');
+}
+window.renderPemohonKredensialTable = renderPemohonKredensialTable;
 
 function saveWorkflowNotifications() {
   localStorage.setItem('komite_workflow_notifications', JSON.stringify(state.workflowNotifications || []));
