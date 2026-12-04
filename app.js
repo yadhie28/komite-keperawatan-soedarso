@@ -1380,16 +1380,26 @@ function loadData() {
       const existingIds = new Set(existing.map(a => a.id));
       const existingNiks = new Set(existing.filter(a => a.nik).map(a => String(a.nik).trim()));
       let merged = [...existing];
-      let added = 0;
+      let changed = 0;
+      const masterById = new Map(masterApps.map(m => [m.id, m]));
+      merged.forEach(item => {
+        const ma = masterById.get(item.id);
+        if (ma && ma.jenjangKategori && (!item.jenjangKategori || item.jenjang === 'Kredensial Awal (Pra-PK / PK I)')) {
+          item.jenjang = ma.jenjang;
+          item.jenjangKategori = ma.jenjangKategori;
+          item.catatanPK = ma.catatanPK || '';
+          changed++;
+        }
+      });
       masterApps.forEach(ma => {
         const nikStr = ma.nik ? String(ma.nik).trim() : '';
         if (!existingIds.has(ma.id) && (!nikStr || !existingNiks.has(nikStr))) {
           merged.push(JSON.parse(JSON.stringify(ma)));
-          added++;
+          changed++;
         }
       });
       state.credentialApplications = merged;
-      if (added > 0) saveCredentialApplications();
+      if (changed > 0) saveCredentialApplications();
     } catch (e) {
       state.credentialApplications = JSON.parse(JSON.stringify(masterApps));
       saveCredentialApplications();
@@ -1454,6 +1464,7 @@ function renderPemohonKredensialTable() {
 
   const list = Array.isArray(state.credentialApplications) ? state.credentialApplications : [];
   const q = (document.getElementById('pemohonKredensialSearch')?.value || '').trim().toLowerCase();
+  const jenjangFilter = document.getElementById('pemohonKredensialJenjangFilter')?.value || 'all';
   const statusFilter = document.getElementById('pemohonKredensialStatusFilter')?.value || 'all';
 
   const isPrivileged = !!(state.currentUser && state.currentUser.role && state.currentUser.role !== 'guest');
@@ -1463,11 +1474,23 @@ function renderPemohonKredensialTable() {
     if (isPrivileged || raw.length < 8) return raw;
     return raw.slice(0, 4) + '••••••••' + raw.slice(-4);
   };
+  const getPkStyle = (kat, jenjang) => {
+    const k = String(kat || jenjang || '');
+    if (k.includes('PK III')) return 'background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd;';
+    if (k.includes('PK I / Potensi PK II')) return 'background:#fef3c7; color:#92400e; border:1px solid #fcd34d;';
+    if (k.includes('Potensi PK II') || k === 'PK II') return 'background:#dcfce7; color:#166534; border:1px solid #86efac;';
+    if (k.startsWith('PK I')) return 'background:#e0f2fe; color:#075985; border:1px solid #7dd3fc;';
+    return 'background:#f1f5f9; color:#334155; border:1px solid #cbd5e1;';
+  };
 
   const filtered = list.filter(app => {
+    if (jenjangFilter !== 'all') {
+      const kat = app.jenjangKategori || app.jenjang || '';
+      if (kat !== jenjangFilter) return false;
+    }
     if (statusFilter !== 'all' && !(app.status || '').toLowerCase().includes(statusFilter.toLowerCase())) return false;
     if (q) {
-      const hay = `${app.nama || ''} ${app.pendidikan || ''} ${app.pengalamanKerja || ''} ${app.pelatihan || ''} ${isPrivileged ? (app.nik || '') : ''}`.toLowerCase();
+      const hay = `${app.nama || ''} ${app.pendidikan || ''} ${app.pengalamanKerja || ''} ${app.pelatihan || ''} ${app.jenjang || ''} ${app.jenjangKategori || ''} ${app.catatanPK || ''} ${isPrivileged ? (app.nik || '') : ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1480,7 +1503,7 @@ function renderPemohonKredensialTable() {
   }
 
   if (filtered.length === 0) {
-    tbody.innerHTML = '<tr><td colspan="7" style="padding: 1.25rem; text-align: center; color: #64748b;">Tidak ada data pemohon kredensial yang sesuai.</td></tr>';
+    tbody.innerHTML = '<tr><td colspan="8" style="padding: 1.25rem; text-align: center; color: #64748b;">Tidak ada data pemohon kredensial yang sesuai.</td></tr>';
     return;
   }
 
@@ -1488,6 +1511,11 @@ function renderPemohonKredensialTable() {
     const nikDisp = maskNik(app.nik || app.nip || '-');
     const nikWarn = app.nikNote
       ? `<div style="font-size: 0.7rem; color: #b45309; margin-top: 2px;"><i class="fa-solid fa-triangle-exclamation"></i> ${esc(app.nikNote)}</div>`
+      : '';
+    const pkLabel = app.jenjang || 'Pra-PK';
+    const pkStyle = getPkStyle(app.jenjangKategori, app.jenjang);
+    const pkNoteHtml = app.catatanPK
+      ? `<div style="font-size: 0.7rem; color: #475569; margin-top: 4px; line-height: 1.3;">${esc(app.catatanPK)}</div>`
       : '';
     const statusCls = (app.status || '').includes('Terverifikasi') || (app.status || '').includes('Selesai')
       ? 'background:#dcfce7; color:#166534;'
@@ -1503,6 +1531,10 @@ function renderPemohonKredensialTable() {
         <td style="padding: 0.6rem 0.55rem;">${esc(app.pendidikan)}</td>
         <td style="padding: 0.6rem 0.55rem;">${esc(app.pengalamanKerja || '-')}</td>
         <td style="padding: 0.6rem 0.55rem;">${esc(app.pelatihan || '-')}</td>
+        <td style="padding: 0.6rem 0.55rem;">
+          <span style="display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.72rem; font-weight: 800; ${pkStyle}">${esc(pkLabel)}</span>
+          ${pkNoteHtml}
+        </td>
         <td style="padding: 0.6rem 0.55rem; font-size: 0.76rem; color: #475569;">${esc(app.tanggalPengajuan || app.timestampIso || '-')}</td>
         <td style="padding: 0.6rem 0.55rem;">
           <span style="display: inline-block; padding: 0.18rem 0.5rem; border-radius: 999px; font-size: 0.72rem; font-weight: 700; ${statusCls}">${esc(app.status || 'Menunggu Verifikasi')}</span>
