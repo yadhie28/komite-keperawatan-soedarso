@@ -7038,3 +7038,135 @@ textarea:focus-visible {
   font-size: 0.78rem;
   opacity: 0.9;
 }
+
+/* ============================================================================
+   APPLE DESIGN & MOBILE-NATIVE POLISH (Fluid Motion + Touch Ergonomics)
+   ============================================================================ */
+:root {
+  --ease-out-fluid: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* Hilangkan kilatan tap abu/biru bawaan browser seluler */
+html {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Hilangkan jeda tap 300ms dan cegah seleksi teks tak sengaja pada tombol */
+button,
+a,
+[role="button"],
+.nav-tab-btn,
+.btn-primary,
+.btn-secondary,
+.btn-hero-primary,
+.btn-hero-secondary,
+.btn-card-action,
+.btn-cta-quick {
+  touch-action: manipulation;
+}
+
+button,
+.nav-tab-btn,
+.btn-primary,
+.btn-secondary,
+.btn-hero-primary,
+.btn-hero-secondary,
+.btn-card-action {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Umpan balik sentuhan instan saat pointer-down (composite-only transform) */
+.nav-tab-btn,
+.btn-primary,
+.btn-secondary,
+.btn-hero-primary,
+.btn-hero-secondary,
+.btn-card-action,
+.btn-cta-quick {
+  transition: transform 140ms var(--ease-out-fluid), box-shadow 180ms var(--ease-out-fluid), background-color 150ms ease, border-color 150ms ease;
+}
+
+.nav-tab-btn:active,
+.btn-primary:active:not(:disabled),
+.btn-secondary:active:not(:disabled),
+.btn-hero-primary:active:not(:disabled),
+.btn-hero-secondary:active:not(:disabled),
+.btn-card-action:active:not(:disabled),
+.btn-cta-quick:active:not(:disabled) {
+  transform: scale(0.97);
+  transition: transform 100ms var(--ease-out-fluid);
+}
+
+/* Cegah sticky hover state pada perangkat layar sentuh */
+@media (hover: none) {
+  .btn-primary:hover,
+  .btn-secondary:hover,
+  .btn-hero-primary:hover,
+  .btn-hero-secondary:hover,
+  .btn-card-action:hover,
+  .nav-tab-btn:hover {
+    transform: none;
+  }
+}
+
+/* Cegah iOS Safari auto-zoom saat mengetik di form pada ponsel */
+@media (pointer: coarse) {
+  input:not([type="checkbox"]):not([type="radio"]),
+  textarea,
+  select {
+    font-size: 16px;
+  }
+}
+
+/* Cegah scroll chaining dari modal ke halaman belakang */
+.modal-container,
+.modal-container-lg,
+.modal-body {
+  overscroll-behavior: contain;
+}
+
+/* Transisi masuk modal yang halus (scale 0.96 -> 1) */
+@keyframes komkepModalEnter {
+  from {
+    opacity: 0;
+    transform: scale(0.96) translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+.modal-overlay[style*="flex"] .modal-container,
+.modal-overlay[style*="flex"] .modal-container-lg,
+.modal-overlay.active .modal-container {
+  animation: komkepModalEnter 220ms var(--ease-drawer) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .nav-tab-btn,
+  .btn-primary,
+  .btn-secondary,
+  .btn-hero-primary,
+  .btn-hero-secondary,
+  .btn-card-action,
+  .btn-cta-quick {
+    transition: none !important;
+  }
+  .nav-tab-btn:active,
+  .btn-primary:active,
+  .btn-secondary:active,
+  .btn-hero-primary:active,
+  .btn-hero-secondary:active,
+  .btn-card-action:active,
+  .btn-cta-quick:active {
+    transform: none !important;
+  }
+  .modal-overlay[style*="flex"] .modal-container,
+  .modal-overlay[style*="flex"] .modal-container-lg,
+  .modal-overlay.active .modal-container {
+    animation: none !important;
+  }
+}

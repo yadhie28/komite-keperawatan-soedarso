@@ -1,18 +1,14 @@
 # Portal Terpadu Komite Keperawatan RSUD dr. Soedarso Pontianak
 
-Aplikasi portal web resmi Komite Keperawatan RSUD dr. Soedarso Provinsi Kalimantan Barat yang mengintegrasikan seluruh layanan tata kelola keperawatan: **E-Kredensialing & RKK**, **Mutu Profesi**, **Etik & Disiplin**, **Analitik Data**, **Pusat Regulasi**, serta **E-Voting Pemilihan Ketua Komite Keperawatan Periode 2027–2030** dalam satu sistem terpadu (Single Sign-On).
+Portal web resmi Komite Keperawatan RSUD dr. Soedarso Provinsi Kalimantan Barat. Satu sistem login (Single Sign-On) ini menyatukan layanan E-Kredensialing & RKK, Mutu Profesi, Etik & Disiplin, Analitik Data, Pusat Regulasi, dan E-Voting Pemilihan Ketua Komite Keperawatan periode 2027–2030.
 
----
+## Akses Online (GitHub Pages)
 
-## 🌐 Akses Live (GitHub Pages)
+- Portal utama: [https://yadhie28.github.io/komite-keperawatan-soedarso/](https://yadhie28.github.io/komite-keperawatan-soedarso/)
+- Tautan langsung E-Voting: [https://yadhie28.github.io/komite-keperawatan-soedarso/#evoting](https://yadhie28.github.io/komite-keperawatan-soedarso/#evoting)
+- Repositori GitHub: [https://github.com/yadhie28/komite-keperawatan-soedarso](https://github.com/yadhie28/komite-keperawatan-soedarso)
 
-- **URL Produksi Portal:** [https://yadhie28.github.io/komite-keperawatan-soedarso/](https://yadhie28.github.io/komite-keperawatan-soedarso/)
-- **Menu Langsung E-Voting:** [https://yadhie28.github.io/komite-keperawatan-soedarso/#evoting](https://yadhie28.github.io/komite-keperawatan-soedarso/#evoting)
-- **Repository GitHub:** [https://github.com/yadhie28/komite-keperawatan-soedarso](https://github.com/yadhie28/komite-keperawatan-soedarso)
-
----
-
-## 📁 Struktur Repositori Terpadu
+## Struktur Repositori
 
 ```text
 komite-keperawatan-soedarso/
@@ -26,6 +22,7 @@ komite-keperawatan-soedarso/
 ├── supabase_schema.sql          # Skema database PostgreSQL & Security Row-Level Security (RLS)
 ├── data_pegawai_manifest.js     # Metadata publik 717 tenaga keperawatan & kebidanan (tanpa password)
 ├── Code.gs                      # Backend Google Apps Script (V8) untuk notifikasi & automasi
+├── tests/                       # Pengujian otomatis integritas portal & aset
 ├── evoting/                     # Kode sumber aplikasi E-Voting (hasil penggabungan repo)
 │   ├── src/                     # Source code Next.js 14 App Router, React 18, TypeScript
 │   │   ├── app/                 # Routing Next.js (/voting, /hasil, /admin, /api/*)
@@ -40,77 +37,61 @@ komite-keperawatan-soedarso/
 └── README.md                    # Dokumentasi utama proyek
 ```
 
----
+## Autentikasi & Keamanan (Single Sign-On)
 
-## 🔐 Sistem Autentikasi & Keamanan (Single Sign-On)
+1. **Satu akun untuk semua layanan**
+   Login menggunakan NIP / NIPPPK / NIK dan kata sandi. Unit pelayanan dan hak akses dikenali otomatis tanpa memilih ruangan secara manual.
+2. **Privasi & kepatuhan UU PDP No. 27/2022**
+   - Kata sandi diverifikasi dengan cryptographic salt dan SHA-256 hash.
+   - Tabel partisipasi pemilih dipisahkan dari tabel kotak suara agar prinsip LUBER dan JURDIL (Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil) tetap terjaga.
+   - Pengguna dengan kata sandi bawaan wajib mengganti sandi saat login pertama.
+   - Akun terkunci sementara setelah 5 kali salah sandi berturut-turut (*rate-limiting*).
 
-1. **Satu Login untuk Seluruh Layanan**:
-   - Autentikasi hanya memerlukan **NIP / NIPPPK / NIK** dan **Password**.
-   - Unit pelayanan dan hak akses dikenali secara otomatis oleh sistem tanpa perlu memilih ruangan secara manual.
-2. **Kepatuhan Privasi & UU PDP No. 27/2022**:
-   - Sandi diverifikasi menggunakan *cryptographic salt & SHA-256 hash*.
-   - Pemisahan mutlak antara **Tabel Partisipasi Pemilih** (siapa yang sudah menggunakan hak suara) dengan **Tabel Kotak Suara** (calon mana yang dipilih) untuk menjamin prinsip **LUBER dan JURDIL** (Langsung, Umum, Bebas, Rahasia, Jujur, dan Adil).
-   - Pengguna dengan kata sandi default diwajibkan melakukan penggantian kata sandi baru pada login perdana.
-   - Perlindungan *rate-limiting* (penguncian akun sementara setelah 5 kali kesalahan beruntun).
+## Modul E-Voting Ketua Komite Keperawatan 2027–2030
 
----
+Modul dapat dibuka lewat menu **E-Voting** atau hash URL `#evoting` (alias `#pemilihan`).
 
-## 🗳️ Modul E-Voting Ketua Komite Keperawatan 2027–2030
+Alur bilik suara:
+1. Identifikasi pemilih dan validasi status hak pilih.
+2. Masuk bilik suara dan konfirmasi pilihan calon ketua.
+3. Penerbitan **Bukti Telah Memilih** bertanda tangan digital dengan kode token unik (tanpa mencantumkan nama calon).
+4. Unduh atau cetak bukti memilih.
 
-- **Navigasi Terintegrasi**: Dapat diakses melalui menu navigasi **"E-Voting"** atau hash URL `#evoting` (dengan alias transparan `#pemilihan`).
-- **Alur Bilik Suara**:
-  1. Identifikasi pemilih & validasi status hak pilih secara real-time.
-  2. Masuk bilik suara dan konfirmasi pilihan calon ketua.
-  3. Penerbitan **Bukti Telah Memilih** resmi bertanda tangan digital dan kode token unik (tanpa memuat pilihan kandidat untuk menjaga kerahasiaan).
-  4. Unduh / cetak bukti suara format resmi.
-- **Panel Rekapitulasi**: Quick count perolehan suara real-time, persentase partisipasi DPT, dan rincian partisipasi per unit kerja.
+Panel rekapitulasi menampilkan quick count perolehan suara, persentase partisipasi DPT, dan rincian partisipasi per unit kerja.
 
----
+## Menjalankan Secara Lokal
 
-## 🛠️ Panduan Menjalankan Secara Lokal
+### 1. Portal statis (web utama)
 
-### 1. Menjalankan Portal Terpadu (Static Web)
-Gunakan server statis bawaan Python atau VS Code Live Server:
 ```bash
-# Masuk ke direktori proyek
 cd komite-keperawatan-soedarso
-
-# Jalankan server lokal:
 python3 -m http.server 8080
-
-# Buka di browser:
-# http://localhost:8080/
 ```
 
-### 2. Menjalankan Modul E-Voting Fullstack Next.js (Opsional untuk Pengembangan)
+Buka `http://localhost:8080/` di browser.
+
+### 2. Pengujian otomatis integritas portal
+
 ```bash
-# Masuk ke subdirektori evoting
+node tests/test_portal_integrity.js
+```
+
+### 3. Modul E-Voting Next.js (opsional untuk pengembangan)
+
+```bash
 cd evoting
-
-# Instal dependensi:
 npm install
-
-# Inisialisasi database lokal (SQLite):
 npx prisma db push
 npx prisma db seed
-
-# Jalankan server pengembangan Next.js:
 npm run dev
-
-# Buka di browser:
-# http://localhost:3000/
 ```
 
----
+Buka `http://localhost:3000/` di browser.
 
-## 🚀 Deployment ke GitHub Pages
+## Publikasi (GitHub Pages)
 
-Proyek ini ter-deploy secara otomatis melalui GitHub Pages:
-- **Branch Sumber**: `main`
-- **Folder**: `/ (root)`
-- Setiap pembaruan yang di-push ke branch `main` akan memicu workflow GitHub Actions untuk mempublikasikan versi web terbaru ke `https://yadhie28.github.io/komite-keperawatan-soedarso/`.
+Branch `main` (folder root `/`) dipublikasikan otomatis ke `https://yadhie28.github.io/komite-keperawatan-soedarso/` melalui GitHub Actions setiap kali ada push ke `main`.
 
----
+## Hak Cipta
 
-## ⚖️ Lisensi & Hak Cipta
-Hak Cipta © 2026 Komite Keperawatan RSUD dr. Soedarso Pontianak, Provinsi Kalimantan Barat. Dilindungi oleh Undang-Undang.
+Hak Cipta &copy; 2026 Komite Keperawatan RSUD dr. Soedarso Pontianak, Provinsi Kalimantan Barat. Dilindungi oleh Undang-Undang.
