@@ -90,3 +90,4 @@ test('6. Aturan aksesibilitas prefers-reduced-motion dan mobile-native polish te
 
 console.log(`\nTotal passed: ${passed}/6`);
 process.exit(process.exitCode || 0);
+
