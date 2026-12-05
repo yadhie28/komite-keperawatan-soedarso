@@ -948,12 +948,11 @@
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
             <input type="text" id="pemohonKredensialSearch" placeholder="Cari nama, pendidikan, pengalaman, pelatihan, PK..." oninput="renderPemohonKredensialTable()" style="padding: 0.45rem 0.75rem; border: 1px solid var(--border-color, #cbd5e1); border-radius: 8px; font-size: 0.83rem; min-width: 240px; background: var(--bg-card, #fff); color: var(--text-main, #0f172a);" />
             <select id="pemohonKredensialJenjangFilter" onchange="renderPemohonKredensialTable()" style="padding: 0.45rem 0.7rem; border: 1px solid var(--border-color, #cbd5e1); border-radius: 8px; font-size: 0.83rem; background: var(--bg-card, #fff); color: var(--text-main, #0f172a);">
-              <option value="all">Semua Jenjang PK</option>
-              <option value="Pra-PK">Pra-PK (Orientasi)</option>
-              <option value="PK I">PK I</option>
-              <option value="PK I / Potensi PK II">PK I / Potensi PK II</option>
-              <option value="Potensi PK II">Potensi PK II</option>
-              <option value="Potensi PK III">Potensi PK III</option>
+              <option value="all">Semua Jenjang PK (32)</option>
+              <option value="PK I supervisi">PK I supervisi (10)</option>
+              <option value="PK I">PK I (12)</option>
+              <option value="PK II">PK II (7)</option>
+              <option value="PK III">PK III (3)</option>
             </select>
             <select id="pemohonKredensialStatusFilter" onchange="renderPemohonKredensialTable()" style="padding: 0.45rem 0.7rem; border: 1px solid var(--border-color, #cbd5e1); border-radius: 8px; font-size: 0.83rem; background: var(--bg-card, #fff); color: var(--text-main, #0f172a);">
               <option value="all">Semua Status</option>
@@ -2453,6 +2452,7 @@
             <select id="regulasiCategoryFilter" class="select-filter">
               <option value="">Semua Kategori Regulasi</option>
               <option value="Laporan & Arsip Komite">Laporan & Arsip Komite</option>
+              <option value="Kredensial & Jenjang PK">Kredensial &amp; Jenjang PK</option>
               <option value="Regulasi Nasional">Regulasi Nasional (Permenkes)</option>
               <option value="Kebijakan Direktur">Kebijakan Direktur RSUD Soedarso</option>
               <option value="Buku Putih (White Paper)">Buku Putih (White Paper) RKK</option>
@@ -7263,8 +7263,8 @@
   <script src="data_pegawai_manifest.js?v=20261125b"></script>
   <script src="supabase_client.js?v=20261125b"></script>
   <script src="logo_asset.js?v=20261124n"></script>
-  <script src="data.js?v=20261204b"></script>
-  <script src="app.js?v=20261204b"></script>
+  <script src="data.js?v=20261205pk"></script>
+  <script src="app.js?v=20261205pk"></script>
   <script src="pemilihan.js?v=20261125c"></script>
   <script src="elogbook.js?v=20261124n"></script>
 

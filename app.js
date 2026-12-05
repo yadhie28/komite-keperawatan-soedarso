@@ -1384,10 +1384,15 @@ function loadData() {
       const masterById = new Map(masterApps.map(m => [m.id, m]));
       merged.forEach(item => {
         const ma = masterById.get(item.id);
-        if (ma && ma.jenjangKategori && (!item.jenjangKategori || item.jenjang === 'Kredensial Awal (Pra-PK / PK I)')) {
+        if (ma && ma.jenjangKategori && (
+          !item.jenjangKategori ||
+          item.jenjang === 'Kredensial Awal (Pra-PK / PK I)' ||
+          (ma.pkFinalConfirmed && (!item.pkFinalConfirmed || item.jenjang !== ma.jenjang || item.jenjangKategori !== ma.jenjangKategori))
+        )) {
           item.jenjang = ma.jenjang;
           item.jenjangKategori = ma.jenjangKategori;
           item.catatanPK = ma.catatanPK || '';
+          if (ma.pkFinalConfirmed) item.pkFinalConfirmed = true;
           changed++;
         }
       });
@@ -1477,8 +1482,8 @@ function renderPemohonKredensialTable() {
   const getPkStyle = (kat, jenjang) => {
     const k = String(kat || jenjang || '');
     if (k.includes('PK III')) return 'background:#ede9fe; color:#5b21b6; border:1px solid #c4b5fd;';
-    if (k.includes('PK I / Potensi PK II')) return 'background:#fef3c7; color:#92400e; border:1px solid #fcd34d;';
-    if (k.includes('Potensi PK II') || k === 'PK II') return 'background:#dcfce7; color:#166534; border:1px solid #86efac;';
+    if (k.includes('PK II')) return 'background:#dcfce7; color:#166534; border:1px solid #86efac;';
+    if (/supervisi/i.test(k)) return 'background:#fef3c7; color:#92400e; border:1px solid #fcd34d;';
     if (k.startsWith('PK I')) return 'background:#e0f2fe; color:#075985; border:1px solid #7dd3fc;';
     return 'background:#f1f5f9; color:#334155; border:1px solid #cbd5e1;';
   };
