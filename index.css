@@ -6997,3 +6997,44 @@ textarea:focus-visible {
   height: 100%;
   border: 0;
 }
+
+/* Official Copyright Avatar Emblem in Site Footer */
+.footer-copyright-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.footer-copyright-avatar {
+  width: 52px;
+  height: 52px;
+  padding: 3px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #f0fdfa, #f8fafc);
+  border: 2px solid rgba(46, 196, 182, 0.55);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.22);
+}
+
+.footer-copyright-avatar img {
+  width: 46px;
+  height: 46px;
+  object-fit: contain;
+  display: block;
+}
+
+.footer-copyright-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.4;
+}
+
+.footer-copyright-credit {
+  font-size: 0.78rem;
+  opacity: 0.9;
+}
