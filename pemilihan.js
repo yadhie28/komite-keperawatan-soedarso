@@ -16,17 +16,52 @@
 
   const SIMULATION_ELECTION_ID = 'e1ec7100-2026-1124-0000-000000000002';
 
-  // Daftar calon resmi diisi dari konfigurasi/server panitia saat pemilihan dibuka.
-  // Contoh struktur 1 objek calon (termasuk video Click-to-Play):
-  // {
-  //   id: 'calon-01', number: 1, name: 'Ns. Nama Calon, S.Kep',
-  //   unit: 'Ruang Perawatan', pengalaman: '15 Tahun',
-  //   visi: '...', misi: '...',
-  //   videoUrl: 'https://youtu.be/VIDEO_ID', // YouTube Unlisted atau Google Drive link
-  //   videoThumbnail: '',                    // Opsional: URL gambar 16:9 kustom
-  //   videoDuration: '2:45'                  // Opsional: label durasi
-  // }
-  const CANDIDATES_RESMI = [];
+  const DEFAULT_GRADIENTS = [
+    'linear-gradient(135deg, #0d5f5b 0%, #0f766e 100%)',
+    'linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%)',
+    'linear-gradient(135deg, #065f46 0%, #059669 100%)',
+    'linear-gradient(135deg, #7c2d12 0%, #d97706 100%)',
+    'linear-gradient(135deg, #4c1d95 0%, #7c3aed 100%)',
+    'linear-gradient(135deg, #0f172a 0%, #334155 100%)',
+    'linear-gradient(135deg, #831843 0%, #db2777 100%)',
+    'linear-gradient(135deg, #115e59 0%, #0d9488 100%)',
+    'linear-gradient(135deg, #1e40af 0%, #0284c7 100%)',
+    'linear-gradient(135deg, #3f6212 0%, #65a30d 100%)'
+  ];
+
+  const DEFAULT_BADGE_COLORS = [
+    '#0d5f5b', '#2563eb', '#059669', '#d97706', '#7c3aed',
+    '#334155', '#db2777', '#0d9488', '#0284c7', '#65a30d'
+  ];
+
+  function formatNum(num) {
+    return String(num || 0).padStart(2, '0');
+  }
+
+  function getConfiguredCandidates() {
+    const cfg = window.KOMKEP_CONFIG || {};
+    const shouldShow = Boolean(cfg.TAMPILKAN_CALON || cfg.PEMILIHAN_AKTIF);
+    if (!shouldShow || !Array.isArray(cfg.CALON_RESMI)) return [];
+    return cfg.CALON_RESMI
+      .filter(c => c && (String(c.name || '').trim() !== '' || cfg.TAMPILKAN_CALON))
+      .map((c, idx) => {
+        const num = Number(c.number) || (idx + 1);
+        return {
+          ...c,
+          id: c.id || `calon-${formatNum(num)}`,
+          number: num,
+          name: String(c.name || '').trim() || `Calon Ketua Komite No. ${formatNum(num)}`,
+          unit: String(c.unit || '').trim() || 'RSUD dr. Soedarso',
+          pengalaman: String(c.pengalaman || '').trim() || '-',
+          visi: String(c.visi || '').trim() || 'Visi akan disampaikan pada paparan resmi.',
+          misi: String(c.misi || '').trim() || 'Misi akan disampaikan pada paparan resmi.',
+          photoGradient: c.photoGradient || DEFAULT_GRADIENTS[idx % DEFAULT_GRADIENTS.length],
+          badgeColor: c.badgeColor || DEFAULT_BADGE_COLORS[idx % DEFAULT_BADGE_COLORS.length]
+        };
+      });
+  }
+
+  const CANDIDATES_RESMI = getConfiguredCandidates();
 
   const state = {
     election: {
@@ -358,11 +393,12 @@
     }
 
     container.innerHTML = state.candidates.map(c => {
+      const noStr = formatNum(c.number);
       let btnHtml = '';
       if (canVoteNow) {
         btnHtml = `
           <button type="button" class="btn-primary" onclick="window.PemilihanKomkep.openVoteModal('${c.id}')" style="width: 100%; justify-content: center; padding: 0.72rem; font-size: 0.85rem; font-weight: 800; border-radius: 10px; background: #0d5f5b; border: none; cursor: pointer;">
-            <i class="fa-solid fa-check-to-slot"></i> PILIH NOMOR URUT 0${c.number}
+            <i class="fa-solid fa-check-to-slot"></i> PILIH NOMOR URUT ${noStr}
           </button>
         `;
       } else {
@@ -376,14 +412,20 @@
         `;
       }
 
+      const videoLinkBtn = c.videoUrl
+        ? `<button type="button" class="btn-secondary" onclick="window.PemilihanKomkep.openCandidateVideo('${c.id}')" style="width: 100%; justify-content: center; padding: 0.55rem; font-size: 0.78rem; font-weight: 700; border-radius: 8px; margin-bottom: 0.5rem;">
+             <i class="fa-solid fa-circle-play" style="color: #0d5f5b;"></i> Tonton Video Visi &amp; Misi
+           </button>`
+        : '';
+
       return `
         <div style="background: var(--bg-surface); border: 2px solid ${canVoteNow ? '#cbd5e1' : '#e2e8f0'}; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; opacity: ${canVoteNow ? '1' : '0.85'};">
           <div style="background: ${c.photoGradient}; padding: 1.5rem 1rem; text-align: center; color: #ffffff; position: relative;">
             <div style="position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 900; font-size: 0.74rem; padding: 3px 10px; border-radius: 20px;">
-              NOMOR URUT 0${c.number}
+              NOMOR URUT ${noStr}
             </div>
             <div style="width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: rgba(255,255,255,0.2); border: 3px solid rgba(255,255,255,0.6); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 900;">
-              ${c.isAbstain ? '<i class="fa-solid fa-ban fa-sm"></i>' : escapeHtml(c.name.charAt(4) || 'C')}
+              ${c.isAbstain ? '<i class="fa-solid fa-ban fa-sm"></i>' : escapeHtml(c.name.charAt(4) || c.name.charAt(0) || 'C')}
             </div>
             <h3 style="font-size: 1rem; font-weight: 800; margin-top: 0.75rem; line-height: 1.3;">${escapeHtml(c.name)}</h3>
             <div style="font-size: 0.8rem; opacity: 0.9; margin-top: 2px;">${escapeHtml(c.unit)}</div>
@@ -393,7 +435,10 @@
             <div>
               <p style="font-size: 0.82rem; line-height: 1.5; color: #334155; margin: 0;">${escapeHtml(c.visi)}</p>
             </div>
-            ${btnHtml}
+            <div>
+              ${videoLinkBtn}
+              ${btnHtml}
+            </div>
           </div>
         </div>
       `;
@@ -422,7 +467,7 @@
     const numEl = document.getElementById('modalVoteCandNum');
     const nameEl = document.getElementById('modalVoteCandName');
     const unitEl = document.getElementById('modalVoteCandUnit');
-    if (numEl) numEl.textContent = `NOMOR URUT 0${cand.number}`;
+    if (numEl) numEl.textContent = `NOMOR URUT ${formatNum(cand.number)}`;
     if (nameEl) nameEl.textContent = cand.name;
     if (unitEl) unitEl.textContent = cand.unit;
 
@@ -562,7 +607,7 @@
       return `
         <div style="margin-bottom: 1rem;">
           <div style="display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 0.3rem;">
-            <span>0${c.number}. ${escapeHtml(c.name)}</span>
+            <span>${formatNum(c.number)}. ${escapeHtml(c.name)}</span>
             <span>${v} suara (${p}%)</span>
           </div>
           <div style="height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
@@ -603,8 +648,8 @@
           thumbUrl: `https://i.ytimg.com/vi/${ytId}/hqdefault.jpg`
         };
       }
-      // 2. Google Drive file URL
-      const gdMatch = val.match(/drive\.google\.com\/file\/d\/([A-Za-z0-9_-]+)/);
+      // 2. Google Drive file URL (/file/d/ID atau open?id=ID)
+      const gdMatch = val.match(/drive\.google\.com\/(?:file\/d\/|open\?id=)([A-Za-z0-9_-]+)/);
       if (gdMatch && gdMatch[1]) {
         return {
           provider: 'gdrive',
@@ -612,10 +657,19 @@
           thumbUrl: ''
         };
       }
+      // 3. Direct MP4 / WebM video file
+      if (/\.(mp4|webm)(\?.*)?$/i.test(val)) {
+        return {
+          provider: 'video',
+          embedUrl: val,
+          thumbUrl: ''
+        };
+      }
       return null;
     }
 
     function renderLazyVideoCard(c) {
+      const noStr = formatNum(c.number);
       const src = parseVideoSource(c.videoUrl || c.youtubeId);
       if (!src) {
         return `
@@ -627,12 +681,13 @@
       }
       const thumb = c.videoThumbnail || src.thumbUrl;
       const durBadge = c.videoDuration ? ` &bull; ${escapeHtml(c.videoDuration)}` : ' &bull; 2–3 Menit';
-      const titleText = `Video Paparan Visi & Misi Calon No. 0${c.number} - ${c.name}`;
+      const titleText = `Video Paparan Visi & Misi Calon No. ${noStr} - ${c.name}`;
       return `
         <div class="komkep-lazy-video"
              role="button"
              tabindex="0"
              aria-label="${escapeHtml(titleText)}"
+             data-provider="${escapeHtml(src.provider)}"
              data-embed-url="${escapeHtml(src.embedUrl)}"
              data-embed-title="${escapeHtml(titleText)}"
              onclick="window.PemilihanKomkep.playCandidateVideo(this)"
@@ -643,28 +698,47 @@
               <i class="fa-solid fa-play" style="margin-left: 3px;"></i>
             </div>
             <div class="komkep-lazy-video-label">Tonton Video Visi &amp; Misi</div>
-            <div class="komkep-lazy-video-meta">Calon No. 0${c.number}${durBadge} &bull; Klik untuk memutar</div>
+            <div class="komkep-lazy-video-meta">Calon No. ${noStr}${durBadge} &bull; Klik untuk memutar</div>
           </div>
         </div>
       `;
     }
 
-    container.innerHTML = state.candidates.map(c => `
-      <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.25rem; box-shadow: var(--shadow-sm);">
-        <div style="display: flex; gap: 1rem; align-items: center; margin-bottom: 0.75rem;">
-          <div style="width: 48px; height: 48px; border-radius: 50%; background: #0d5f5b; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.2rem; font-weight: 800;">
-            0${c.number}
-          </div>
-          <div>
-            <h3 style="font-size: 1.05rem; font-weight: 800; margin: 0; color: var(--text-main);">${escapeHtml(c.name)}</h3>
-            <div style="font-size: 0.8rem; color: var(--text-muted);">${escapeHtml(c.unit)} &bull; ${escapeHtml(c.pengalaman)}</div>
-          </div>
+    const headerHtml = `
+      <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 0.9rem 1.15rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+        <div style="font-size: 0.84rem; color: #115e59;">
+          <i class="fa-solid fa-circle-play" style="color: #0d5f5b;"></i>
+          <strong>Video Visi &amp; Misi (Click-to-Play):</strong> Klik tombol putar pada kartu calon untuk memuat video. Halaman tetap ringan dan hemat kuota.
         </div>
-        <p style="font-size: 0.84rem; color: #334155; margin: 0 0 0.5rem 0;"><strong>Visi:</strong> ${escapeHtml(c.visi)}</p>
-        <p style="font-size: 0.84rem; color: #475569; margin: 0;"><strong>Misi:</strong> ${escapeHtml(c.misi)}</p>
-        ${renderLazyVideoCard(c)}
+        <span style="background: #0d5f5b; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;">
+          ${state.candidates.length} Calon Ketua Komite
+        </span>
       </div>
-    `).join('');
+    `;
+
+    const cardsHtml = state.candidates.map(c => {
+      const noStr = formatNum(c.number);
+      return `
+        <div id="calon-card-${escapeHtml(c.id)}" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.35rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
+          <div>
+            <div style="display: flex; gap: 0.85rem; align-items: center; margin-bottom: 0.75rem;">
+              <div style="width: 46px; height: 46px; border-radius: 50%; background: ${c.badgeColor || '#0d5f5b'}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800; flex-shrink: 0;">
+                ${noStr}
+              </div>
+              <div>
+                <h3 style="font-size: 1.02rem; font-weight: 800; margin: 0; color: var(--text-main);">${escapeHtml(c.name)}</h3>
+                <div style="font-size: 0.78rem; color: var(--text-muted);">${escapeHtml(c.unit)}${c.pengalaman && c.pengalaman !== '-' ? ` &bull; ${escapeHtml(c.pengalaman)}` : ''}</div>
+              </div>
+            </div>
+            <p style="font-size: 0.83rem; color: #334155; margin: 0 0 0.45rem 0; line-height: 1.5;"><strong>Visi:</strong> ${escapeHtml(c.visi)}</p>
+            <p style="font-size: 0.83rem; color: #475569; margin: 0; line-height: 1.5;"><strong>Misi:</strong> ${escapeHtml(c.misi)}</p>
+          </div>
+          ${renderLazyVideoCard(c)}
+        </div>
+      `;
+    }).join('');
+
+    container.innerHTML = `${headerHtml}<div class="pemilihan-profil-grid">${cardsHtml}</div>`;
   }
 
   async function renderAdminPanel(sched) {
@@ -752,7 +826,7 @@
         const ket = c.isAbstain ? 'Abstain Sah' : 'Sah';
         return `
           <tr>
-            <td style="border:1px solid #334155;padding:8px;text-align:center;">0${c.number}</td>
+            <td style="border:1px solid #334155;padding:8px;text-align:center;">${formatNum(c.number)}</td>
             <td style="border:1px solid #334155;padding:8px;">${escapeHtml(c.name)}</td>
             <td style="border:1px solid #334155;padding:8px;font-family:monospace;">${escapeHtml(String(c.nip || '-').replace(/\s+/g, ''))}</td>
             <td style="border:1px solid #334155;padding:8px;">${escapeHtml(c.unit)}</td>
@@ -808,7 +882,7 @@
     const voteMap = {};
     (rekap.rekap_kandidat || []).forEach(r => { voteMap[r.candidate_id] = r.votes; });
     const rows = [['No Urut', 'Nama Calon', 'Unit', 'Jumlah Suara']];
-    state.candidates.forEach(c => rows.push([`0${c.number}`, c.name, c.unit, voteMap[c.id] || 0]));
+    state.candidates.forEach(c => rows.push([formatNum(c.number), c.name, c.unit, voteMap[c.id] || 0]));
     const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
@@ -859,21 +933,39 @@
       state.activeSubTab = 'voting';
       renderAll().then(() => openVoteModal(candId));
     },
+    openCandidateVideo: function (candId) {
+      state.activeSubTab = 'profil';
+      renderAll().then(() => {
+        const card = document.getElementById(`calon-card-${candId}`);
+        if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+    },
     playCandidateVideo: function (el) {
       if (!el || el.dataset.loaded === '1') return;
       const embedUrl = el.dataset.embedUrl;
       const embedTitle = el.dataset.embedTitle || 'Video Paparan Visi & Misi Calon';
+      const provider = el.dataset.provider || 'youtube';
       if (!embedUrl) return;
       el.dataset.loaded = '1';
       el.style.cursor = 'default';
-      const iframe = document.createElement('iframe');
-      iframe.src = embedUrl;
-      iframe.title = embedTitle;
-      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
-      iframe.allowFullscreen = true;
-      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
       el.innerHTML = '';
-      el.appendChild(iframe);
+      if (provider === 'video') {
+        const video = document.createElement('video');
+        video.src = embedUrl;
+        video.controls = true;
+        video.autoplay = true;
+        video.playsInline = true;
+        video.setAttribute('aria-label', embedTitle);
+        el.appendChild(video);
+      } else {
+        const iframe = document.createElement('iframe');
+        iframe.src = embedUrl;
+        iframe.title = embedTitle;
+        iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+        iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+        el.appendChild(iframe);
+      }
     },
     renderDptTable: function () { renderAdminPanel(getSchedule()); },
     renderAll
