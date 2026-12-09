@@ -88,6 +88,52 @@ test('6. Aturan aksesibilitas prefers-reduced-motion dan mobile-native polish te
   assert.ok(css.includes('touch-action: manipulation'), 'touch-action: manipulation tidak ditemukan');
 });
 
-console.log(`\nTotal passed: ${passed}/6`);
+test('7. Regulasi KMK HK.01.07/MENKES/972/2026 dan database standarKompetensi2026 terpasang lengkap', () => {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8'), sandbox);
+  const data = sandbox.window.KOMITE_DATA;
+  assert.ok(data && Array.isArray(data.regulations), 'data.regulations tidak ditemukan');
+  const reg972 = data.regulations.find(r => r.id === 'REG-00I');
+  assert.ok(reg972, 'Entri REG-00I (KMK 972/2026) tidak ditemukan di regulations');
+  assert.ok(fs.existsSync(path.join(ROOT, reg972.url)), `File PDF regulasi hilang: ${reg972.url}`);
+  const sk = data.standarKompetensi2026;
+  assert.ok(sk && sk.regulation.number === 'HK.01.07/MENKES/972/2026', 'standarKompetensi2026 tidak valid');
+  assert.strictEqual(sk.competencyAreas.length, 7, 'Jumlah area kompetensi harus 7');
+  assert.strictEqual(sk.clinicalDomains.length, 8, 'Jumlah domain klinis Area 3 harus 8');
+  assert.strictEqual(sk.nersKeunggulan.length, 6, 'Jumlah bidang Ners Keunggulan harus 6');
+});
+
+test('8. Regulasi SK/181101/RSUD/2026 dan database panitiaAdHocSK terpasang lengkap', () => {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8'), sandbox);
+  const data = sandbox.window.KOMITE_DATA;
+  const reg1811 = data.regulations.find(r => r.id === 'REG-00J');
+  assert.ok(reg1811, 'Entri REG-00J (SK/181101/RSUD/2026) tidak ditemukan di regulations');
+  assert.ok(fs.existsSync(path.join(ROOT, reg1811.url)), `File PDF SK Panitia Ad Hoc hilang: ${reg1811.url}`);
+  const skPanitia = data.panitiaAdHocSK;
+  assert.ok(skPanitia && skPanitia.nomorSK === 'SK/181101/RSUD/2026', 'panitiaAdHocSK.nomorSK belum diperbarui');
+  assert.strictEqual(skPanitia.tanggalDitetapkan, '2026-11-18', 'tanggalDitetapkan harus 2026-11-18');
+  assert.strictEqual(skPanitia.anggota.length, 7, 'Jumlah anggota Panitia Ad Hoc harus 7');
+});
+
+test('9. Regulasi Perdir 01/16/11 Tahun 2026 dan database pedomanPemilihan2026 terpasang lengkap', () => {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'data.js'), 'utf8'), sandbox);
+  const data = sandbox.window.KOMITE_DATA;
+  const regPerdir = data.regulations.find(r => r.id === 'REG-00K');
+  assert.ok(regPerdir, 'Entri REG-00K (PERDIR 01/16/11 / 2026) tidak ditemukan di regulations');
+  assert.ok(fs.existsSync(path.join(ROOT, regPerdir.url)), `File PDF Perdir Pedoman Pemilihan hilang: ${regPerdir.url}`);
+  const ped = data.pedomanPemilihan2026;
+  assert.ok(ped && ped.nomorPerdir === '01/16/11 Tahun 2026', 'pedomanPemilihan2026 tidak valid');
+  assert.strictEqual(ped.tanggalDitetapkan, '2026-11-16', 'tanggalDitetapkan harus 2026-11-16');
+  assert.strictEqual(ped.tahapanPemilihan.length, 10, 'Jumlah tahapan pemilihan harus 10');
+  assert.strictEqual(ped.ketentuanJabatan.rekomendasiCalonTerpilih, 3, 'Rekomendasi calon terpilih harus 3');
+  assert.strictEqual(ped.ketentuanEvoting.kuorumPersenDpt, 50, 'Kuorum DPT harus 50%');
+});
+
+console.log(`\nTotal passed: ${passed}/9`);
 process.exit(process.exitCode || 0);
 

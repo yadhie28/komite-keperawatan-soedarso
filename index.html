@@ -65,7 +65,7 @@
           <p>
             Sistem Informasi Terpadu Kredensialing, Penjaminan Mutu &amp; Disiplin Etika Profesi<br>
             <strong>RSUD Dr. Soedarso Pontianak</strong><br>
-            <span style="font-size: 0.8rem; opacity: 0.95;">Profesional, Cepat, Ramah &bull; PMK No. 49/2013</span>
+            <span style="font-size: 0.8rem; opacity: 0.95;">Profesional, Cepat, Ramah</span>
           </p>
         </div>
       </div>
@@ -942,17 +942,17 @@
               <span id="pemohonKredensialCountBadge" style="background: #ccfbf1; color: #0f766e; font-size: 0.78rem; font-weight: 800; padding: 0.2rem 0.65rem; border-radius: 999px;">0 Pemohon</span>
             </div>
             <p style="margin: 0.25rem 0 0 0; font-size: 0.82rem; color: var(--text-muted, #64748b);">
-              Data pemohon kredensial keperawatan RSUD dr. Soedarso Pontianak (NIK disamarkan untuk tamu sesuai UU PDP).
+              Data resmi pemohon kredensial BLUD Desember 2026 RSUD dr. Soedarso Pontianak (NIK disamarkan untuk tamu sesuai UU PDP).
             </p>
           </div>
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
             <input type="text" id="pemohonKredensialSearch" placeholder="Cari nama, pendidikan, pengalaman, pelatihan, PK..." oninput="renderPemohonKredensialTable()" style="padding: 0.45rem 0.75rem; border: 1px solid var(--border-color, #cbd5e1); border-radius: 8px; font-size: 0.83rem; min-width: 240px; background: var(--bg-card, #fff); color: var(--text-main, #0f172a);" />
             <select id="pemohonKredensialJenjangFilter" onchange="renderPemohonKredensialTable()" style="padding: 0.45rem 0.7rem; border: 1px solid var(--border-color, #cbd5e1); border-radius: 8px; font-size: 0.83rem; background: var(--bg-card, #fff); color: var(--text-main, #0f172a);">
-              <option value="all">Semua Jenjang PK (32)</option>
+              <option value="all">Semua Jenjang PK (30)</option>
               <option value="PK I supervisi">PK I supervisi (10)</option>
               <option value="PK I">PK I (12)</option>
               <option value="PK II">PK II (7)</option>
-              <option value="PK III">PK III (3)</option>
+              <option value="PK III">PK III (1)</option>
             </select>
             <select id="pemohonKredensialStatusFilter" onchange="renderPemohonKredensialTable()" style="padding: 0.45rem 0.7rem; border: 1px solid var(--border-color, #cbd5e1); border-radius: 8px; font-size: 0.83rem; background: var(--bg-card, #fff); color: var(--text-main, #0f172a);">
               <option value="all">Semua Status</option>
@@ -1744,6 +1744,8 @@
       </div>
 
       <!-- Tiket Pengaduan Yang Pernah Diajukan -->
+      <div id="standarKompetensiBanner" style="margin-bottom: 1.25rem;"></div>
+
       <div class="card-table-wrapper">
         <div class="card-table-header">
           <h3 style="font-size: 1.15rem; font-weight: 800; color: var(--text-main);">
@@ -2442,6 +2444,8 @@
         </div>
       </div>
 
+      <div id="standarKompetensiBanner" style="margin-bottom: 1.25rem;"></div>
+
       <div class="card-table-wrapper">
         <div class="card-table-header">
           <div class="table-filter-bar">
@@ -2453,7 +2457,7 @@
               <option value="">Semua Kategori Regulasi</option>
               <option value="Laporan & Arsip Komite">Laporan & Arsip Komite</option>
               <option value="Kredensial & Jenjang PK">Kredensial &amp; Jenjang PK</option>
-              <option value="Regulasi Nasional">Regulasi Nasional (Permenkes)</option>
+              <option value="Regulasi Nasional">Regulasi Nasional (UU / Permenkes / KMK)</option>
               <option value="Kebijakan Direktur">Kebijakan Direktur RSUD Soedarso</option>
               <option value="Buku Putih (White Paper)">Buku Putih (White Paper) RKK</option>
               <option value="Panduan Klinis & Audit">Panduan Klinis & Audit Asuhan</option>
@@ -2495,6 +2499,17 @@
           <h2 class="section-title">Pemilihan Ketua Komite Keperawatan Periode 2027–2030</h2>
           <p class="section-subtitle">
             Pemilihan Ketua Komite Keperawatan secara daring (LUBER &amp; JURDIL). Jadwal dan daftar calon resmi akan aktif sesuai ketetapan Panitia Pemilihan.</p>
+          <div style="display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.6rem; align-items: center;">
+            <a href="dokumen/Perdir_01_16_11_Tahun_2026_Pedoman_Pemilihan_Ketua_Komite_Keperawatan_2027_2030.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 0.3rem 0.65rem; font-size: 0.76rem; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
+              <i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i> Perdir No. 01/16/11 Tahun 2026 (Pedoman Pemilihan)
+            </a>
+            <a href="dokumen/SK_181101_RSUD_2026_Panitia_AdHoc_Pemilihan_Ketua_Komite_Keperawatan_2027_2030.pdf" target="_blank" rel="noopener noreferrer" class="btn-secondary" style="padding: 0.3rem 0.65rem; font-size: 0.76rem; text-decoration: none; display: inline-flex; align-items: center; gap: 5px;">
+              <i class="fa-solid fa-file-pdf" style="color: #dc2626;"></i> SK/181101/RSUD/2026 (Panitia Ad Hoc)
+            </a>
+            <span style="font-size: 0.75rem; color: var(--text-muted);">
+              Kuorum &gt;50% DPT &bull; Rekomendasi 3 Calon Terpilih &bull; Syarat Calon min. Ners &amp; PK II
+            </span>
+          </div>
         </div>
       </div>
 
@@ -6915,7 +6930,7 @@
         </div>
 
         <p style="font-size: 11.5pt; text-align: justify; text-indent: 2rem; margin-bottom: 12px;">
-          Pada hari ini, <strong id="baTanggalLengkap">-</strong>, bertempat di RSUD dr. Soedarso Pontianak, berdasarkan <strong>Keputusan Direktur RSUD Dokter Soedarso tentang Pembentukan Panitia Ad Hoc Pemilihan Ketua Komite Keperawatan Periode 2027–2030</strong> dan <strong>Peraturan Direktur Nomor 01/II/05 Tahun 2026 tentang Peraturan Internal Staf Keperawatan (Nursing Staff By Laws)</strong>, telah dilaksanakan pemungutan dan perhitungan suara secara elektronik (E-Voting) dalam rangka <strong>Pemilihan Ketua Komite Keperawatan RSUD dr. Soedarso Periode 2027–2030</strong> (menggantikan masa jabatan periode 2024–2027 yang berakhir pada 02 Januari 2027). Pemilihan diselenggarakan secara langsung, umum, bebas, jujur, dan adil oleh Panitia Ad Hoc bersama seluruh tenaga keperawatan dan kebidanan rumah sakit yang terdaftar.
+          Pada hari ini, <strong id="baTanggalLengkap">-</strong>, bertempat di RSUD dr. Soedarso Pontianak, berdasarkan <strong>Keputusan Direktur RSUD Dokter Soedarso Nomor SK/181101/RSUD/2026 tanggal 18 November 2026 tentang Pembentukan Panitia Ad Hoc Pemilihan Ketua Komite Keperawatan Periode 2027–2030</strong>, <strong>Peraturan Direktur Nomor 01/11/05 Tahun 2026 tentang Peraturan Internal Staf Keperawatan (Nursing Staff By Laws)</strong>, dan <strong>Peraturan Direktur Nomor 01/16/11 Tahun 2026 tentang Pedoman Pemilihan Ketua Komite Keperawatan Periode 2027–2030</strong>, telah dilaksanakan pemungutan dan perhitungan suara secara elektronik (E-Voting) dalam rangka <strong>Pemilihan Ketua Komite Keperawatan RSUD dr. Soedarso Periode 2027–2030</strong> (menggantikan masa jabatan periode 2024–2027 yang berakhir pada 02 Januari 2027). Pemilihan diselenggarakan secara langsung, umum, bebas, jujur, dan adil oleh Panitia Ad Hoc bersama seluruh tenaga keperawatan dan kebidanan rumah sakit yang terdaftar.
         </p>
 
         <p style="font-size: 11.5pt; margin-bottom: 10px;">
@@ -7263,8 +7278,8 @@
   <script src="data_pegawai_manifest.js?v=20261125b"></script>
   <script src="supabase_client.js?v=20261125b"></script>
   <script src="logo_asset.js?v=20261124n"></script>
-  <script src="data.js?v=20261205pk"></script>
-  <script src="app.js?v=20261205pk"></script>
+  <script src="data.js?v=20261206blud"></script>
+  <script src="app.js?v=20261206blud"></script>
   <script src="pemilihan.js?v=20261125c"></script>
   <script src="elogbook.js?v=20261124n"></script>
 

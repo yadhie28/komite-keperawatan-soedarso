@@ -1370,41 +1370,55 @@ function loadData() {
     saveAdminNotifications();
   }
 
-  // Load Usulan Kredensialing (gabungkan data master terbaru tanpa menimpa progres lokal)
+  // Load Usulan Kredensialing (sinkronkan master 30 pemohon BLUD & gugurkan data di luar daftar resmi)
   const masterApps = Array.isArray(master.credentialApplications) ? master.credentialApplications : [];
   const savedApps = localStorage.getItem('komite_credential_applications');
+  const normNik = (v) => String(v || '').replace(/\s+/g, '').trim();
+  const CANCELLED_NIKS = new Set(['6112024502890003', '6106112708880001']);
   if (savedApps) {
     try {
       const parsed = JSON.parse(savedApps);
       const existing = Array.isArray(parsed) ? parsed : [];
-      const existingIds = new Set(existing.map(a => a.id));
-      const existingNiks = new Set(existing.filter(a => a.nik).map(a => String(a.nik).trim()));
-      let merged = [...existing];
-      let changed = 0;
-      const masterById = new Map(masterApps.map(m => [m.id, m]));
-      merged.forEach(item => {
-        const ma = masterById.get(item.id);
-        if (ma && ma.jenjangKategori && (
-          !item.jenjangKategori ||
-          item.jenjang === 'Kredensial Awal (Pra-PK / PK I)' ||
-          (ma.pkFinalConfirmed && (!item.pkFinalConfirmed || item.jenjang !== ma.jenjang || item.jenjangKategori !== ma.jenjangKategori))
-        )) {
-          item.jenjang = ma.jenjang;
-          item.jenjangKategori = ma.jenjangKategori;
-          item.catatanPK = ma.catatanPK || '';
-          if (ma.pkFinalConfirmed) item.pkFinalConfirmed = true;
-          changed++;
+      const savedByNik = new Map();
+      existing.forEach(item => {
+        const nk = normNik(item && (item.nik || item.nip));
+        if (nk && !/e\+/i.test(nk)) {
+          savedByNik.set(nk, item);
+        } else if (item && /eva muzdhalifah/i.test(item.nama || '')) {
+          savedByNik.set('6171036610950010', item);
+        } else if (item && /desy eka mutiara/i.test(item.nama || '')) {
+          savedByNik.set('6171036212960010', item);
         }
       });
-      masterApps.forEach(ma => {
-        const nikStr = ma.nik ? String(ma.nik).trim() : '';
-        if (!existingIds.has(ma.id) && (!nikStr || !existingNiks.has(nikStr))) {
-          merged.push(JSON.parse(JSON.stringify(ma)));
-          changed++;
+
+      const masterNiks = new Set(masterApps.map(m => normNik(m.nik || m.nip)));
+      const merged = masterApps.map(ma => {
+        const copy = JSON.parse(JSON.stringify(ma));
+        const prev = savedByNik.get(normNik(ma.nik || ma.nip));
+        if (prev) {
+          if (prev.status) copy.status = prev.status;
+          if (prev.dokumen) copy.dokumen = prev.dokumen;
+          if (prev.psvChecklist) copy.psvChecklist = prev.psvChecklist;
+          if (prev.verifikator) copy.verifikator = prev.verifikator;
+          if (prev.mitraBestari) copy.mitraBestari = prev.mitraBestari;
+          if (prev.pengawasanPimpinan) copy.pengawasanPimpinan = prev.pengawasanPimpinan;
+        }
+        return copy;
+      });
+
+      existing.forEach(item => {
+        const nk = normNik(item && (item.nik || item.nip));
+        if (
+          item &&
+          item.jenisPermohonan === 'Kredensialing / Rekredensialing Baru' &&
+          (!nk || (!masterNiks.has(nk) && !CANCELLED_NIKS.has(nk)))
+        ) {
+          merged.push(item);
         }
       });
+
       state.credentialApplications = merged;
-      if (changed > 0) saveCredentialApplications();
+      saveCredentialApplications();
     } catch (e) {
       state.credentialApplications = JSON.parse(JSON.stringify(masterApps));
       saveCredentialApplications();
@@ -1495,7 +1509,7 @@ function renderPemohonKredensialTable() {
     }
     if (statusFilter !== 'all' && !(app.status || '').toLowerCase().includes(statusFilter.toLowerCase())) return false;
     if (q) {
-      const hay = `${app.nama || ''} ${app.pendidikan || ''} ${app.pengalamanKerja || ''} ${app.pelatihan || ''} ${app.jenjang || ''} ${app.jenjangKategori || ''} ${app.catatanPK || ''} ${isPrivileged ? (app.nik || '') : ''}`.toLowerCase();
+      const hay = `${app.nama || ''} ${app.statusKepegawaian || ''} ${app.pendidikan || ''} ${app.pengalamanKerja || ''} ${app.pelatihan || ''} ${app.jenjang || ''} ${app.jenjangKategori || ''} ${app.catatanPK || ''} ${isPrivileged ? (app.nik || '') : ''}`.toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -1525,12 +1539,16 @@ function renderPemohonKredensialTable() {
     const statusCls = (app.status || '').includes('Terverifikasi') || (app.status || '').includes('Selesai')
       ? 'background:#dcfce7; color:#166534;'
       : 'background:#fef3c7; color:#92400e;';
+    const statusPeg = app.statusKepegawaian || 'BLUD';
     return `
       <tr style="border-bottom: 1px solid #e2e8f0;">
         <td style="padding: 0.6rem 0.55rem; color: #64748b;">${idx + 1}</td>
         <td style="padding: 0.6rem 0.55rem;">
           <div style="font-weight: 700; color: var(--text-main, #0f172a);">${esc(app.nama)}</div>
-          <div style="font-size: 0.74rem; color: #64748b; font-family: monospace;">NIK: ${esc(nikDisp)}</div>
+          <div style="display:flex; align-items:center; gap:0.4rem; flex-wrap:wrap; margin-top:2px;">
+            <span style="font-size: 0.74rem; color: #64748b; font-family: monospace;">NIK: ${esc(nikDisp)}</span>
+            <span style="display:inline-block; padding:0.08rem 0.42rem; border-radius:999px; font-size:0.66rem; font-weight:800; background:#e0e7ff; color:#3730a3; border:1px solid #c7d2fe;">${esc(statusPeg)}</span>
+          </div>
           ${nikWarn}
         </td>
         <td style="padding: 0.6rem 0.55rem;">${esc(app.pendidikan)}</td>
@@ -3068,7 +3086,47 @@ function handleTicketActionSave(e) {
 /* ==========================================================================
    REGULASI & UNDUHAN TABLE
    ========================================================================== */
+function renderStandarKompetensiBanner() {
+  const container = document.getElementById('standarKompetensiBanner');
+  const sk = window.KOMITE_DATA?.standarKompetensi2026;
+  if (!container || !sk) return;
+
+  container.innerHTML = `
+    <div style="background: linear-gradient(135deg, #f0fdfa 0%, #eff6ff 100%); border: 1px solid #99f6e4; border-radius: 12px; padding: 1.15rem 1.25rem;">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem; flex-wrap: wrap;">
+        <div>
+          <span class="badge-official" style="font-size: 0.72rem; background: #0f766e; color: #fff;">Acuan Nasional Terbaru &bull; ${sk.regulation.establishedDate}</span>
+          <h3 style="margin: 0.45rem 0 0.25rem; font-size: 1.02rem; color: #0f172a;">
+            KMK No. ${sk.regulation.number} — Standar Kompetensi Tenaga Keperawatan
+          </h3>
+          <p style="margin: 0; font-size: 0.82rem; color: #475569;">
+            7 Area Kompetensi &bull; Diferensiasi Perawat Vokasi (KKNI 5: ${sk.catalogSummary.vokasiMasalahKeperawatan} Masalah) &amp; Ners (KKNI 7: ${sk.catalogSummary.nersDiagnosisKeperawatan} Diagnosis ${sk.catalogSummary.nersDiagnosisRange}) &bull; ${sk.catalogSummary.keterampilanKeperawatan} Keterampilan &bull; ${sk.nersKeunggulan.length} Bidang Ners Keunggulan
+          </p>
+        </div>
+        <a href="${sk.regulation.pdfPath}" target="_blank" rel="noopener noreferrer" class="btn-primary" style="padding: 0.45rem 0.9rem; font-size: 0.82rem; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
+          <i class="fa-solid fa-file-pdf"></i> Buka PDF KMK 972/2026
+        </a>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 0.75rem; margin-top: 0.9rem;">
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.7rem 0.85rem;">
+          <div style="font-size: 0.74rem; font-weight: 700; color: #0f766e; text-transform: uppercase; margin-bottom: 0.35rem;">7 Area Kompetensi</div>
+          <ol style="margin: 0; padding-left: 1.1rem; font-size: 0.78rem; color: #334155; line-height: 1.45;">
+            ${sk.competencyAreas.map(a => `<li>${a.name}</li>`).join('')}
+          </ol>
+        </div>
+        <div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.7rem 0.85rem;">
+          <div style="font-size: 0.74rem; font-weight: 700; color: #1d4ed8; text-transform: uppercase; margin-bottom: 0.35rem;">6 Bidang Ners Keunggulan</div>
+          <ul style="margin: 0; padding-left: 1.1rem; font-size: 0.78rem; color: #334155; line-height: 1.45;">
+            ${sk.nersKeunggulan.map(n => `<li>${n.name} <span style="color: #64748b;">(${n.pageRef})</span></li>`).join('')}
+          </ul>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
 function renderRegulationsTable() {
+  renderStandarKompetensiBanner();
   const tbody = document.getElementById('regulasiTableBody');
   if (!tbody) return;
 

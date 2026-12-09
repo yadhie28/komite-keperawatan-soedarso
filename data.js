@@ -1,6 +1,6 @@
 /**
  * DATASET MASTER: KOMITE KEPERAWATAN RSUD DR. SOEDARSO PONTIANAK
- * Standar Permenkes No. 49 Tahun 2013 & KARS (Komisi Akreditasi Rumah Sakit)
+ * Standar Permenkes No. 49 Tahun 2013, KMK No. HK.01.07/MENKES/972/2026 & KARS (Komisi Akreditasi Rumah Sakit)
  */
 
 window.KOMITE_DATA = {
@@ -803,37 +803,55 @@ window.KOMITE_DATA = {
     ]
   },
 
-  // Fallback / Default Catalog untuk kompatibilitas fungsi lama
+  // Fallback / Default Catalog untuk kompatibilitas fungsi lama (Selaras KMK HK.01.07/MENKES/972/2026)
   rkkCatalog: {
     "PK I": {
       title: "Perawat Klinis I (Novice / Generalis)",
-      description: "Memiliki kompetensi memberikan asuhan keperawatan dasar pada klien dalam kondisi stabil tanpa penyulit.",
-      defaultArea: "generalis"
+      description: "Memiliki kompetensi memberikan asuhan keperawatan dasar pada klien dalam kondisi stabil tanpa penyulit (selaras Perawat Vokasi KKNI 5 / Ners pemula pada Area Kompetensi 1-4 KMK 972/2026).",
+      defaultArea: "generalis",
+      kkniLevel: "KKNI 5 (Vokasi) / KKNI 7 (Ners Pemula)",
+      kualifikasi: "Praktisi (Practitioner) — Generalis Dasar",
+      regulasiAcuan: "PMK No. 49/2013 & KMK No. HK.01.07/MENKES/972/2026"
     },
     "PK II": {
       title: "Perawat Klinis II (Advanced Beginner / Mandiri Dasar)",
-      description: "Mampu memberikan asuhan keperawatan mandiri holistik pada pasien rawat inap/jalan dengan kondisi akut sedang.",
-      defaultArea: "kmb_dewasa_pk2"
+      description: "Mampu memberikan asuhan keperawatan mandiri holistik pada pasien rawat inap/jalan dengan kondisi akut sedang sesuai 7 Area Kompetensi KMK 972/2026.",
+      defaultArea: "kmb_dewasa_pk2",
+      kkniLevel: "KKNI 5-6 (Vokasi Lanjut) / KKNI 7 (Ners)",
+      kualifikasi: "Praktisi Ahli (Advanced Practitioner)",
+      regulasiAcuan: "PMK No. 49/2013 & KMK No. HK.01.07/MENKES/972/2026"
     },
     "PK III": {
       title: "Perawat Klinis III (Competent / Spesifik Area)",
-      description: "Memiliki kompetensi asuhan keperawatan spesifik pada area keperawatan tertentu sesuai Buku Putih RSUD dr. Soedarso.",
-      defaultArea: "kmb_medikal_pk3"
+      description: "Memiliki kompetensi asuhan keperawatan spesifik pada area keperawatan tertentu (termasuk 6 bidang Ners Keunggulan KMK 972/2026) sesuai Buku Putih RSUD dr. Soedarso.",
+      defaultArea: "kmb_medikal_pk3",
+      kkniLevel: "KKNI 7 (Ners / Ners Keunggulan)",
+      kualifikasi: "Praktisi Ahli — Area Klinis Spesifik / Ners-K",
+      regulasiAcuan: "PMK No. 49/2013 & KMK No. HK.01.07/MENKES/972/2026"
     },
     "PK IV": {
       title: "Perawat Klinis IV (Proficient / Mahir Konsultan Ruangan)",
-      description: "Memiliki keahlian mendalam pada sub-spesialisasi, memvalidasi NCP, memimpin investigasi keselamatan, dan audit mutu.",
-      defaultArea: "kmb_medikal_pk4"
+      description: "Memiliki keahlian mendalam pada sub-spesialisasi, memvalidasi NCP, memimpin investigasi keselamatan, praktik berbasis bukti, dan kepemimpinan klinis (Area 5-7 KMK 972/2026).",
+      defaultArea: "kmb_medikal_pk4",
+      kkniLevel: "KKNI 7-8 (Ners Keunggulan / Spesialis)",
+      kualifikasi: "Praktisi Spesialis (Specialist Practitioner)",
+      regulasiAcuan: "PMK No. 49/2013 & KMK No. HK.01.07/MENKES/972/2026"
     },
     "PK V": {
       title: "Perawat Klinis V (Expert / Pakar Rumah Sakit & Provinsi)",
-      description: "Tingkat kepakaran tertinggi perawat konsultan utama penentu kebijakan asuhan klinis di RSUD Dr. Soedarso.",
-      defaultArea: "kmb_medikal_pk5"
+      description: "Tingkat kepakaran tertinggi perawat konsultan utama penentu kebijakan asuhan klinis, riset, dan tata kelola mutu di RSUD Dr. Soedarso.",
+      defaultArea: "kmb_medikal_pk5",
+      kkniLevel: "KKNI 8-9 (Praktisi Spesialis / Konsultan)",
+      kualifikasi: "Praktisi Konsultan (Consultant Practitioner)",
+      regulasiAcuan: "PMK No. 49/2013 & KMK No. HK.01.07/MENKES/972/2026"
     },
     "PMB": {
       title: "Praktisi Bidan Klinis (PMB I - PMB IV Maternal & Neonatal)",
       description: "Kewenangan klinis pelayanan kebidanan, antenatal care 10T, persalinan, kegawatdaruratan maternal dan neonatal.",
-      defaultArea: "pmb_kebidanan"
+      defaultArea: "pmb_kebidanan",
+      kkniLevel: "KKNI 5-7 Kebidanan",
+      kualifikasi: "Praktisi Bidan Klinis",
+      regulasiAcuan: "PMK No. 49/2013"
     }
   },
 
@@ -1530,6 +1548,42 @@ window.KOMITE_DATA = {
   // Regulasi Resmi Komite Keperawatan RSUD Dr. Soedarso
   regulations: [
     {
+      id: "REG-00K",
+      category: "Kebijakan Direktur",
+      title: "Peraturan Direktur RSUD Dokter Soedarso tentang Pedoman Pemilihan Ketua Komite Keperawatan Periode 2027-2030",
+      number: "PERDIR 01/16/11 / 2026",
+      year: "2026",
+      format: "PDF",
+      size: "1.6 MB",
+      url: "dokumen/Perdir_01_16_11_Tahun_2026_Pedoman_Pemilihan_Ketua_Komite_Keperawatan_2027_2030.pdf",
+      viewUrl: "dokumen/Perdir_01_16_11_Tahun_2026_Pedoman_Pemilihan_Ketua_Komite_Keperawatan_2027_2030.pdf",
+      desc: "Peraturan Direktur RSUD dr. Soedarso (ditetapkan di Pontianak, 16 November 2026) tentang pedoman pemilihan Ketua Komite Keperawatan Periode 2027-2030: asas langsung-umum-bebas-rahasia-jujur-adil-transparan-akuntabel, rekomendasi 3 calon terpilih kepada Direktur, masa jabatan 3 tahun, syarat calon (min. Ners & PK II), 10 tahapan, e-voting & kuorum >50%."
+    },
+    {
+      id: "REG-00J",
+      category: "Kebijakan Direktur",
+      title: "SK Direktur RSUD Dokter Soedarso tentang Pembentukan Panitia Ad Hoc Pemilihan Ketua Komite Keperawatan Periode 2027-2030",
+      number: "SK/181101/RSUD/2026",
+      year: "2026",
+      format: "PDF",
+      size: "6.0 MB",
+      url: "dokumen/SK_181101_RSUD_2026_Panitia_AdHoc_Pemilihan_Ketua_Komite_Keperawatan_2027_2030.pdf",
+      viewUrl: "dokumen/SK_181101_RSUD_2026_Panitia_AdHoc_Pemilihan_Ketua_Komite_Keperawatan_2027_2030.pdf",
+      desc: "Keputusan Direktur RSUD dr. Soedarso (ditetapkan di Pontianak, 18 November 2026) tentang susunan 7 anggota dan uraian tugas Panitia Ad Hoc Pemilihan Ketua Komite Keperawatan Periode 2027-2030 (masa kerja paling lama 4 bulan) berdasarkan Perdir No. 01/11/05 Tahun 2026 (NSBL) & Perdir No. 01/16/11 Tahun 2026."
+    },
+    {
+      id: "REG-00I",
+      category: "Regulasi Nasional",
+      title: "Keputusan Menteri Kesehatan RI Nomor HK.01.07/MENKES/972/2026 tentang Standar Kompetensi Tenaga Keperawatan",
+      number: "KMK No. HK.01.07/MENKES/972/2026",
+      year: "2026",
+      format: "PDF",
+      size: "6.0 MB",
+      url: "dokumen/KMK_HK.01.07_MENKES_972_2026_Standar_Kompetensi_Tenaga_Keperawatan.pdf",
+      viewUrl: "dokumen/KMK_HK.01.07_MENKES_972_2026_Standar_Kompetensi_Tenaga_Keperawatan.pdf",
+      desc: "Standar Kompetensi Tenaga Keperawatan nasional terbaru (ditetapkan 14 September 2026, amanat UU No. 17/2023 & PP No. 28/2024): 7 Area Kompetensi, diferensiasi Perawat Vokasi (KKNI 5, 335 Masalah Keperawatan) dan Ners (KKNI 7, 149 Diagnosis Keperawatan D.0001-D.0149, 463 Keterampilan), serta 6 bidang Ners Keunggulan."
+    },
+    {
       id: "REG-00H",
       category: "Formulir & Template",
       title: "Instrumen Orientasi Komprehensif 3 Ruangan (PDF Fillable)",
@@ -1696,19 +1750,66 @@ window.KOMITE_DATA = {
       format: "PDF",
       size: "1.9 MB",
       desc: "Mekanisme pengaduan rahasia, hak pembelaan tenaga kesehatan, prosedur investigasi netral tanpa intimidasi."
-    },
-    {
-      id: "REG-07",
-      category: "Kredensial & Jenjang PK",
-      title: "Daftar Konfirmasi Jenjang Perawat Klinis (PK Final) 32 Pemohon Kredensial — Desember 2026",
-      number: "KONF-PK/KOMKEP/XII/2026",
-      year: "2026",
-      format: "DOCX",
-      size: "221 KB",
-      url: "dokumen/Konfirmasi_PK_32_Pemohon_Kredensial_Desember_2026.docx",
-      desc: "Hasil rapat koordinasi Subkomite Kredensial & Bidang Keperawatan: penetapan PK Final 32 pemohon unik (10 PK I supervisi, 12 PK I, 7 PK II, 3 PK III)."
     }
   ],
+
+  // Database Standar Kompetensi Tenaga Keperawatan Nasional (KMK No. HK.01.07/MENKES/972/2026)
+  standarKompetensi2026: {
+    regulation: {
+      number: "HK.01.07/MENKES/972/2026",
+      title: "Keputusan Menteri Kesehatan Republik Indonesia tentang Standar Kompetensi Tenaga Keperawatan",
+      establishedDate: "2026-09-14",
+      establishedPlace: "Jakarta",
+      minister: "Budi G. Sadikin",
+      legalBasis: [
+        "Pasal 220 ayat (2) UU No. 17 Tahun 2023 tentang Kesehatan",
+        "Pasal 581 ayat (3), Pasal 695 ayat (3) huruf h, dan Pasal 705 ayat (4) huruf a PP No. 28 Tahun 2024",
+        "Usulan Ketua Konsil Kesehatan Indonesia No. KE.01.01/KKI/2297/2026 tanggal 27 Juli 2026 (disusun Kolegium Keperawatan, divalidasi KKI)"
+      ],
+      pdfPath: "dokumen/KMK_HK.01.07_MENKES_972_2026_Standar_Kompetensi_Tenaga_Keperawatan.pdf"
+    },
+    kkniLevels: [
+      { kkni: 5, sebutan: "Praktisi (Practitioner)", profesi: "Perawat Vokasi", aqrf: "AQRF 4 / EQF 4 / ISCED 5" },
+      { kkni: 6, sebutan: "Praktisi Utama (Senior Practitioner)", profesi: "Perawat Vokasi Lanjut / Sarjana Terapan", aqrf: "AQRF 5 / EQF 5 / ISCED 6" },
+      { kkni: 7, sebutan: "Praktisi Ahli (Advanced Practitioner)", profesi: "Ners", aqrf: "AQRF 6 / EQF 6 / ISCED 7" },
+      { kkni: 8, sebutan: "Praktisi Spesialis (Specialist Practitioner)", profesi: "Ners Spesialis (diatur pada aturan tersendiri)", aqrf: "AQRF 7 / EQF 7 / ISCED 7" },
+      { kkni: 9, sebutan: "Praktisi Konsultan (Consultant Practitioner)", profesi: "Ners Konsultan", aqrf: "AQRF 8 / EQF 8 / ISCED 8" }
+    ],
+    competencyAreas: [
+      { number: 1, name: "Keselamatan Pasien dan Mutu Pelayanan", englishName: "Patient Safety and Quality", applicableTo: "Perawat Vokasi & Ners (standar sama)" },
+      { number: 2, name: "Profesionalisme", englishName: "Professionalism", applicableTo: "Perawat Vokasi & Ners (standar sama)" },
+      { number: 3, name: "Pemberian Asuhan Keperawatan Klinis", englishName: "Clinical Care Provision", applicableTo: "Perawat Vokasi & Ners (dengan diferensiasi, 8 Domain)" },
+      { number: 4, name: "Komunikasi Terapeutik dan Kolaborasi Interprofesional", englishName: "Therapeutic Communication and Interprofessional Collaboration", applicableTo: "Perawat Vokasi & Ners (dengan diferensiasi)" },
+      { number: 5, name: "Promosi Kesehatan dan Pemberdayaan Pasien", englishName: "Health Promotion and Patient Empowerment", applicableTo: "Khusus Ners / Ners-K" },
+      { number: 6, name: "Praktik Keperawatan Berbasis Bukti dan Peningkatan Mutu", englishName: "Evidence-Based and Quality Nursing Practice", applicableTo: "Khusus Ners / Ners-K" },
+      { number: 7, name: "Kepemimpinan Klinis", englishName: "Clinical Leadership", applicableTo: "Khusus Ners / Ners-K" }
+    ],
+    clinicalDomains: [
+      { code: "A", name: "Keterampilan Pengkajian Klinis" },
+      { code: "B", name: "Keterampilan Prosedural Klinis" },
+      { code: "C", name: "Pemberian dan Pengelolaan Terapi Obat" },
+      { code: "D", name: "Pemantauan Kondisi dan Respons Kegawatdaruratan" },
+      { code: "E", name: "Penalaran Klinis dan Eskalasi Pelayanan" },
+      { code: "F", name: "Perlindungan dan Pengamanan Pasien" },
+      { code: "G", name: "Pelaksanaan Modalitas Terapeutik" },
+      { code: "H", name: "Edukasi Klinis kepada Pasien dan Keluarga" }
+    ],
+    catalogSummary: {
+      vokasiMasalahKeperawatan: 335,
+      vokasiKategori: 15,
+      nersDiagnosisKeperawatan: 149,
+      nersDiagnosisRange: "D.0001 s/d D.0149",
+      keterampilanKeperawatan: 463
+    },
+    nersKeunggulan: [
+      { id: "NK-01", name: "Keperawatan Kardiovaskular", pageRef: "hal. 142" },
+      { id: "NK-02", name: "Keperawatan Gawat Darurat", pageRef: "hal. 201" },
+      { id: "NK-03", name: "Keperawatan Dialisis (Dialysis)", pageRef: "hal. 234" },
+      { id: "NK-04", name: "Keperawatan Kritis Dewasa (Adult Critical Care)", pageRef: "hal. 272" },
+      { id: "NK-05", name: "Keperawatan Orthopaedi dan Traumatologi", pageRef: "hal. 307" },
+      { id: "NK-06", name: "Keperawatan Perioperatif", pageRef: "hal. 342" }
+    ]
+  },
 
   // Sample Ticket Pengaduan / Konsultasi Etika & Disiplin (Dikelola dinamis)
   sampleTickets: [],
@@ -1873,12 +1974,17 @@ window.KOMITE_DATA = {
   ],
 
   // Susunan Resmi Panitia Ad Hoc Pemilihan Ketua Komite Keperawatan Periode 2027–2030
-  // Keputusan Direktur RSUD dr. Soedarso Provinsi Kalimantan Barat Nomor SK/[ ]/RSUD/2026
+  // Keputusan Direktur RSUD Dokter Soedarso Provinsi Kalimantan Barat Nomor SK/181101/RSUD/2026 (18 November 2026)
   panitiaAdHocSK: {
-    judul: "Pembentukan Panitia Ad Hoc Pemilihan Ketua Komite Keperawatan Periode 2027–2030",
-    nomorSK: "SK/[ ]/RSUD/2026",
+    judul: "Pembentukan Panitia Ad Hoc Pemilihan Ketua Komite Keperawatan Periode 2027-2030 pada Rumah Sakit Umum Daerah Dokter Soedarso Provinsi Kalimantan Barat",
+    nomorSK: "SK/181101/RSUD/2026",
+    tanggalDitetapkan: "2026-11-18",
+    tanggalDitetapkanText: "18 November 2026",
+    tempatDitetapkan: "Pontianak",
+    pdfPath: "dokumen/SK_181101_RSUD_2026_Panitia_AdHoc_Pemilihan_Ketua_Komite_Keperawatan_2027_2030.pdf",
     notaDinas: "044/K.Kep.RSDS/ND/XI/2026",
-    peraturanDirektur: "Peraturan Direktur Nomor 01/II/05 Tahun 2026 tentang Peraturan Internal Staf Keperawatan (Nursing Staff By Laws)",
+    peraturanDirektur: "Peraturan Direktur Nomor 01/11/05 Tahun 2026 tentang Peraturan Internal Staf Keperawatan (Nursing Staff By Laws)",
+    pedomanPemilihan: "Peraturan Direktur Nomor 01/16/11 Tahun 2026 tentang Pedoman Pemilihan Ketua Komite Keperawatan Periode 2027-2030",
     akhirMasaJabatanSebelumnya: "02 Januari 2027",
     masaKerjaBulan: 4,
     direktur: {
@@ -1887,22 +1993,87 @@ window.KOMITE_DATA = {
       nip: "196905201998031008"
     },
     anggota: [
-      { no: 1, kedudukan: "Ketua merangkap anggota", bidang: "Pimpinan Panitia", name: "M. Mushlihuddin, S.Kep., Ns", nip: "198911022014021002", unit: "Unit ICVCU", unsur: "Staf Keperawatan Rumah Sakit" },
-      { no: 2, kedudukan: "Sekretaris merangkap anggota", bidang: "Administrasi & Kesekretariatan", name: "Ns. Rusmulyadi, S.Kep., MARS", nip: "198212282003121005", unit: "Ruang Kakap", unsur: "Staf Keperawatan Rumah Sakit" },
-      { no: 3, kedudukan: "Anggota (verifikasi persyaratan calon)", bidang: "Verifikasi Persyaratan Calon", name: "Ns. Noveriansyah Akbar, S.Kep.", nip: "199311132020121012", unit: "Ruang Camar", unsur: "Staf Keperawatan Rumah Sakit" },
-      { no: 4, kedudukan: "Anggota (verifikasi persyaratan calon)", bidang: "Verifikasi Persyaratan Calon", name: "Herkulanus Yunus, A.Md.Kep", nip: "198606052022211002", unit: "Ruang Singkut Buluh", unsur: "Staf Keperawatan Rumah Sakit" },
-      { no: 5, kedudukan: "Anggota (pemungutan dan penghitungan suara)", bidang: "Pemungutan dan Penghitungan Suara", name: "Stevanus Darmo, A.Md.Kep., SKM", nip: "198806092023211004", unit: "Ruang Kerapu", unsur: "Staf Keperawatan Rumah Sakit" },
-      { no: 6, kedudukan: "Anggota (pemungutan dan penghitungan suara)", bidang: "Pemungutan dan Penghitungan Suara", name: "Diana Rachmawati, S.ST", nip: "198205292006042012", unit: "Ruang Cendana", unsur: "Staf Keperawatan Rumah Sakit" },
-      { no: 7, kedudukan: "Anggota (data pemilih dan sistem informasi)", bidang: "Data Pemilih dan Sistem Informasi", name: "Munazzil, A.Md.Kep.", nip: "199704212022041001", unit: "Cathlab", unsur: "Staf Keperawatan Rumah Sakit" }
+      { no: 1, kedudukan: "Ketua merangkap Anggota", bidang: "Pimpinan Panitia", name: "M. Mushlihuddin, S.Kep., Ners", nip: "198911022014021002", unit: "Unit ICVCU", unsur: "Staf Keperawatan Rumah Sakit" },
+      { no: 2, kedudukan: "Sekretaris merangkap Anggota", bidang: "Administrasi & Kesekretariatan", name: "Ns. Rusmulyadi, S.Kep., MARS", nip: "198212282003121005", unit: "Ruang Kakap", unsur: "Staf Keperawatan Rumah Sakit" },
+      { no: 3, kedudukan: "Anggota (Verifikasi Persyaratan Calon)", bidang: "Verifikasi Persyaratan Calon", name: "Ns. Noveriansyah Akbar, S.Kep", nip: "199311132020121012", unit: "Ruang Camar", unsur: "Staf Keperawatan Rumah Sakit" },
+      { no: 4, kedudukan: "Anggota (Verifikasi Persyaratan Calon)", bidang: "Verifikasi Persyaratan Calon", name: "Herkulanus Yunus, A.Md.Kep", nip: "198606052022211002", unit: "Ruang Singkut Buluh", unsur: "Staf Keperawatan Rumah Sakit" },
+      { no: 5, kedudukan: "Anggota (Pemungutan dan Penghitungan Suara)", bidang: "Pemungutan dan Penghitungan Suara", name: "Stevanus Darmo, A.Md.Kep., SKM", nip: "198806092023211004", unit: "Ruang Kerapu", unsur: "Staf Keperawatan Rumah Sakit" },
+      { no: 6, kedudukan: "Anggota (Pemungutan dan Penghitungan Suara)", bidang: "Pemungutan dan Penghitungan Suara", name: "Diana Rachmawati, S.ST", nip: "198205292006042012", unit: "Ruang Cendana", unsur: "Staf Keperawatan Rumah Sakit" },
+      { no: 7, kedudukan: "Anggota (Data Pemilih dan Sistem Informasi)", bidang: "Data Pemilih dan Sistem Informasi", name: "Munazzil, A.Md.Kep", nip: "199704212022041001", unit: "Cathlab", unsur: "Staf Keperawatan Rumah Sakit" }
     ],
     tugasWewenang: [
-      "Ketua: memimpin dan bertanggung jawab atas seluruh tahapan Pemilihan, serta mewakili Panitia kepada Direktur dan Komite Keperawatan.",
-      "Sekretaris: mengelola administrasi, risalah rapat, pengumuman, dan arsip.",
-      "Anggota verifikasi persyaratan calon: menerima dan memeriksa berkas Calon, termasuk keabsahan STR, SIP/SIB, dan surat penugasan klinis.",
-      "Anggota pemungutan dan penghitungan suara: menyiapkan tempat pemungutan suara atau sistem elektronik, surat suara, saksi, dan berita acara penghitungan.",
-      "Anggota data pemilih dan sistem informasi: menyusun DPT dan menjaga keamanan data.",
-      "Seluruh anggota: menjaga kerahasiaan dan netralitas, serta tidak menerima pemberian dalam bentuk apa pun dari Calon atau pihak yang berkepentingan."
+      "Ketua: memimpin dan bertanggung jawab atas seluruh tahapan Pemilihan, serta mewakili Panitia dalam berkoordinasi dengan Direktur dan Komite Keperawatan.",
+      "Sekretaris: mengelola seluruh administrasi, menyusun risalah rapat, menerbitkan pengumuman resmi, dan mengelola pengarsipan dokumen selama pemilihan.",
+      "Anggota (Verifikasi Persyaratan Calon): menerima, memeriksa, dan memverifikasi kelengkapan berkas pendaftaran Calon, serta memastikan keabsahan STR, SIP/SIB, dan surat penugasan klinis.",
+      "Anggota (Pemungutan dan Penghitungan Suara): menyiapkan sarana dan prasarana pemungutan suara luring (TPS dan surat suara) maupun daring (sistem elektronik), serta mengatur teknis kehadiran saksi dan menyusun berita acara hasil penghitungan suara.",
+      "Anggota (Data Pemilih dan Sistem Informasi): mendata dan menyusun Daftar Pemilih Tetap (DPT), serta mengelola sistem informasi dan menjaga keamanan serta kerahasiaan data Pemilih.",
+      "Seluruh Anggota: menjaga kerahasiaan proses dan bersikap netralitas selama masa pemilihan, serta dilarang menerima gratifikasi atau pemberian dalam bentuk apa pun dari Calon maupun pihak-pihak yang berkepentingan."
     ]
+  },
+
+  // Database Pedoman Pemilihan Ketua Komite Keperawatan Periode 2027-2030 (Perdir No. 01/16/11 Tahun 2026)
+  pedomanPemilihan2026: {
+    nomorPerdir: "01/16/11 Tahun 2026",
+    judul: "Pedoman Pemilihan Ketua Komite Keperawatan Periode 2027-2030 pada Rumah Sakit Umum Daerah Dokter Soedarso Provinsi Kalimantan Barat",
+    tanggalDitetapkan: "2026-11-16",
+    tanggalDitetapkanText: "16 November 2026",
+    tempatDitetapkan: "Pontianak",
+    pdfPath: "dokumen/Perdir_01_16_11_Tahun_2026_Pedoman_Pemilihan_Ketua_Komite_Keperawatan_2027_2030.pdf",
+    asas: ["Langsung", "Umum", "Bebas", "Rahasia", "Jujur", "Adil", "Transparan", "Akuntabel"],
+    ketentuanJabatan: {
+      masaJabatanTahun: 3,
+      periode: "2027-2030",
+      maksimalPeriodeBerturutTurut: 2,
+      rekomendasiCalonTerpilih: 3,
+      kewenanganPenetapan: "Direktur RSUD dr. Soedarso (Pasal 50 ayat 4 PMK No. 6/2026)"
+    },
+    ketentuanPemilih: {
+      unsur: "Staf Keperawatan (Perawat dan Bidan) berstatus Organik dan Mitra",
+      syarat: [
+        "Aktif bekerja di RSUD dr. Soedarso serta memiliki STR dan SIP/SIB yang berlaku",
+        "Tidak sedang dalam penangguhan penugasan klinis atau cuti di luar tanggungan"
+      ],
+      pengecualian: "Staf tamu tidak memiliki hak pilih",
+      masaSanggahDptHariKerja: 3
+    },
+    syaratCalon: {
+      statusPegawai: "Staf Keperawatan Organik (PNS, PPPK, atau BLUD) dengan masa kerja paling sedikit 2 tahun di RS",
+      pendidikanMinimal: "Ners",
+      jenjangKlinisMinimal: "PK II",
+      dokumenWajib: [
+        "Formulir pendaftaran & daftar riwayat hidup",
+        "Fotokopi/salinan STR, SIP/SIB, dan SPK/RKK yang masih berlaku",
+        "Fotokopi/salinan ijazah dan sertifikat kompetensi",
+        "Surat keterangan rekam jejak etik baik dari Subkomite Etik dan Disiplin Profesi",
+        "Naskah visi dan misi paling banyak 2 halaman",
+        "Surat pernyataan kesediaan (dan kesediaan melepas jabatan struktural bila terpilih)"
+      ],
+      dukunganMinimalPemilih: 10,
+      durasiPendaftaranHariKerja: 10,
+      durasiVerifikasiHariKerja: 5,
+      masaSanggahCalonHariKerja: 3
+    },
+    tahapanPemilihan: [
+      "Rapat perdana Panitia dan sosialisasi Pedoman",
+      "Penetapan DPT",
+      "Pendaftaran dan verifikasi Calon",
+      "Penetapan Calon tetap",
+      "Forum pemaparan visi dan misi",
+      "Masa tenang (2 hari kerja)",
+      "Pemungutan suara",
+      "Penghitungan suara dan penetapan hasil",
+      "Laporan kepada Direktur (paling lama 3 hari kerja)",
+      "Penetapan Keputusan Direktur tentang Ketua Komite Keperawatan dan pelantikan"
+    ],
+    ketentuanEvoting: {
+      diperbolehkan: true,
+      syaratEvoting: "Kerahasiaan suara dan jejak audit sistem terjamin",
+      kuorumPersenDpt: 50,
+      pemungutanUlangMaksHariKerja: 5,
+      ambangCalonTunggalPersen: 50,
+      masaSanggahHasilHariKerja: 2,
+      penyimpananArsipMinimalTahun: 3
+    }
   },
 
   // 24 Akun Admin Pengurus Resmi Komite Keperawatan Sesuai SK Direktur
@@ -2314,10 +2485,10 @@ window.KOMITE_DATA = {
         "nik": "6101154710000001",
         "nikNote": "",
         "nip": "6101154710000001",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I supervisi",
-    "jenjangKategori": "PK I supervisi",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th orientasi (NSBL & Perdir Pedoman)",
+        "jenjangKategori": "PK I supervisi",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th orientasi (NSBL & Perdir Pedoman)",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -2369,21 +2540,22 @@ window.KOMITE_DATA = {
                 "user": "Ns. Rabi'atul Adawiyah, S.Tr.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-002",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/002",
         "tanggalPengajuan": "3 Desember 2026, 15:07 WIB",
         "timestampIso": "2026-12-03 15:07:02",
-        "nama": "M.Luthfi S.Kep.,Ners",
+        "nama": "Ns. M. Lutfhi, S.Kep",
         "nik": "6112052909920002",
         "nikNote": "",
         "nip": "6112052909920002",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I",
-    "jenjangKategori": "PK I",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I | Riwayat internal RSUD 1 th; cek sertifikat selesai orientasi/SPK",
+        "jenjangKategori": "PK I",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I | Riwayat internal RSUD 1 th; cek sertifikat selesai orientasi/SPK",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -2432,24 +2604,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 15:07 WIB",
-                "user": "M.Luthfi S.Kep.,Ners (Pemohon)",
+                "user": "Ns. M. Lutfhi, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-003",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/003",
         "tanggalPengajuan": "3 Desember 2026, 15:12 WIB",
         "timestampIso": "2026-12-03 15:12:09",
-        "nama": "Nuraini, S. Kep., Ners",
+        "nama": "Ns. Nuraini, S.Kep",
         "nik": "6101116802030001",
         "nikNote": "",
         "nip": "6101116802030001",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I supervisi",
-    "jenjangKategori": "PK I supervisi",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th orientasi (0 th pengalaman)",
+        "jenjangKategori": "PK I supervisi",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th orientasi (0 th pengalaman)",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -2457,7 +2630,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "Belum Bekerja",
         "pelatihan": "BTCLS",
         "status": "Menunggu Verifikasi Subkomite",
@@ -2498,24 +2671,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 15:12 WIB",
-                "user": "Nuraini, S. Kep., Ners (Pemohon)",
+                "user": "Ns. Nuraini, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-004",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/004",
         "tanggalPengajuan": "3 Desember 2026, 15:12 WIB",
         "timestampIso": "2026-12-03 15:12:35",
-        "nama": "Rendie Rianto, S. Kep, Ners",
+        "nama": "Ns. Rendie Rianto, S.Kep",
         "nik": "6112012704920003",
         "nikNote": "",
         "nip": "6112012704920003",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK III",
-    "jenjangKategori": "PK III",
-    "catatanPK": "Keputusan Rapat (PK Final): PK III | 12 th RS luar + bedah/laparoskopi; koordinasi Bid. Keperawatan & Mitra Bestari",
+        "jenjangKategori": "PK III",
+        "catatanPK": "Keputusan Rapat (PK Final): PK III | 12 th RS luar + bedah/laparoskopi; koordinasi Bid. Keperawatan & Mitra Bestari",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -2523,7 +2697,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "S1, Profesi",
+        "pendidikan": "Ners",
         "pengalamanKerja": "12 tahun di RS Anugerah Bunda Khatulistiwa",
         "pelatihan": "Pelatihan keterampilan dasar bagi perawat kamar bedah, pelatihan basic laparascopy for nurse, BTCLS, pelatihan asuhan keperawatan laparascopy digestive dan ginekologi untuk perawat kamar bedah",
         "status": "Menunggu Verifikasi Subkomite",
@@ -2564,24 +2738,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 15:12 WIB",
-                "user": "Rendie Rianto, S. Kep, Ners (Pemohon)",
+                "user": "Ns. Rendie Rianto, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-005",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/005",
         "tanggalPengajuan": "3 Desember 2026, 15:12 WIB",
         "timestampIso": "2026-12-03 15:12:49",
-        "nama": "Wanda Heryana Rukmana, S. Kep., Ners",
+        "nama": "Ns. Wanda Heryana Rukmana, S.Kep",
         "nik": "6103211707980002",
         "nikNote": "",
         "nip": "6103211707980002",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK II",
-    "jenjangKategori": "PK II",
-    "catatanPK": "Keputusan Rapat (PK Final): PK II | 4 th klinik luka (non-RS); belum BTCLS; koordinasi Bid. Keperawatan",
+        "jenjangKategori": "PK II",
+        "catatanPK": "Keputusan Rapat (PK Final): PK II | 4 th klinik luka (non-RS); belum BTCLS; koordinasi Bid. Keperawatan",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -2589,7 +2764,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "S1 profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "4 tahun kerja di klinik kitamura Dr. Suriadi",
         "pelatihan": "Certified Diabetic wound care nurse (CDWCN)",
         "status": "Menunggu Verifikasi Subkomite",
@@ -2630,24 +2805,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 15:12 WIB",
-                "user": "Wanda Heryana Rukmana, S. Kep., Ners (Pemohon)",
+                "user": "Ns. Wanda Heryana Rukmana, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-006",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/006",
         "tanggalPengajuan": "3 Desember 2026, 15:23 WIB",
         "timestampIso": "2026-12-03 15:23:45",
-        "nama": "Desi Ekasari, S.Kep., Ns",
+        "nama": "Ns. Desi Eka Sari, S.Kep",
         "nik": "6112065607960002",
         "nikNote": "",
         "nip": "6112065607960002",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I",
-    "jenjangKategori": "PK I",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I | ±4,3 th di 3 RS + BTCLS; koordinasi Bid. Keperawatan & cek surat kerja",
+        "jenjangKategori": "PK I",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I | ±4,3 th di 3 RS + BTCLS; koordinasi Bid. Keperawatan & cek surat kerja",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -2655,7 +2831,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "1.8 th (rsia nabasa), 6 bulan (Rs Promedika), 2 th (RS Medika Djaya)",
         "pelatihan": "BTCLS",
         "status": "Menunggu Verifikasi Subkomite",
@@ -2696,10 +2872,11 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 15:23 WIB",
-                "user": "Desi Ekasari, S.Kep., Ns (Pemohon)",
+                "user": "Ns. Desi Eka Sari, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-007",
@@ -2710,10 +2887,10 @@ window.KOMITE_DATA = {
         "nik": "6102084807960003",
         "nikNote": "",
         "nip": "6102084807960003",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK II",
-    "jenjangKategori": "PK II",
-    "catatanPK": "Keputusan Rapat (PK Final): PK II | 5 th OK RSIA + HIPKABI; cek sertifikat BTCLS; koordinasi Bid. Keperawatan",
+        "jenjangKategori": "PK II",
+        "catatanPK": "Keputusan Rapat (PK Final): PK II | 5 th OK RSIA + HIPKABI; cek sertifikat BTCLS; koordinasi Bid. Keperawatan",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -2721,7 +2898,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "5 Tahun ( OK RSIA Anugrah)",
         "pelatihan": "Pelatihan Penatalaksaan Keperawatan Perioperatif Bagi Perawat Kamar Bedah (HIPKABI)",
         "status": "Menunggu Verifikasi Subkomite",
@@ -2765,7 +2942,8 @@ window.KOMITE_DATA = {
                 "user": "Ns. Restu Andani Hikmawati, S.Tr. Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-008",
@@ -2776,10 +2954,10 @@ window.KOMITE_DATA = {
         "nik": "6112062404970004",
         "nikNote": "",
         "nip": "6112062404970004",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I",
-    "jenjangKategori": "PK I",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I | 3 th Puskesmas (FKTP); koordinasi Bid. Keperawatan",
+        "jenjangKategori": "PK I",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I | 3 th Puskesmas (FKTP); koordinasi Bid. Keperawatan",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -2787,7 +2965,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Diploma IV Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "3 Tahun ( Puskesmas Kubu)",
         "pelatihan": "BTCLS",
         "status": "Menunggu Verifikasi Subkomite",
@@ -2831,7 +3009,8 @@ window.KOMITE_DATA = {
                 "user": "Ns. Mohammad Yoga Fatoni, S. Tr. Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-009",
@@ -2842,10 +3021,10 @@ window.KOMITE_DATA = {
         "nik": "6103072201970002",
         "nikNote": "",
         "nip": "6103072201970002",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK II",
-    "jenjangKategori": "PK II",
-    "catatanPK": "Keputusan Rapat (PK Final): PK II | 3 th RSAU + PKID & BTCLS; koordinasi Bid. Keperawatan",
+        "jenjangKategori": "PK II",
+        "catatanPK": "Keputusan Rapat (PK Final): PK II | 3 th RSAU + PKID & BTCLS; koordinasi Bid. Keperawatan",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -2853,7 +3032,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "3 tahun di RSAU dr. Mohammad Sutomo",
         "pelatihan": "1. Pelatihan Keperawatan Intensif Dasar (PKID) Angkatan 10; 2. BTCLS Angkatan 39",
         "status": "Menunggu Verifikasi Subkomite",
@@ -2897,21 +3076,22 @@ window.KOMITE_DATA = {
                 "user": "Ns. Billi Eden Saputra, S. Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-010",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/010",
         "tanggalPengajuan": "3 Desember 2026, 16:13 WIB",
         "timestampIso": "2026-12-03 16:13:16",
-        "nama": "Nanda Herlia, S.Kep., Ners",
+        "nama": "Ns. Nanda Herlia, S.Kep",
         "nik": "6112064703010002",
         "nikNote": "",
         "nip": "6112064703010002",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I",
-    "jenjangKategori": "PK I",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I | 2 th 9 bln Puskesmas (<3 th) + BTCLS",
+        "jenjangKategori": "PK I",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I | 2 th 9 bln Puskesmas (<3 th) + BTCLS",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -2919,7 +3099,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "2 Tahun 9 Bulan di Puskesmas Kubu",
         "pelatihan": "BTCLS",
         "status": "Menunggu Verifikasi Subkomite",
@@ -2960,24 +3140,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 16:13 WIB",
-                "user": "Nanda Herlia, S.Kep., Ners (Pemohon)",
+                "user": "Ns. Nanda Herlia, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-011",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/011",
         "tanggalPengajuan": "3 Desember 2026, 16:14 WIB",
         "timestampIso": "2026-12-03 16:14:42",
-        "nama": "Bella Pratiwi, S.Kep.,Ners",
+        "nama": "Ns. Bella Pratiwi, S.Kep",
         "nik": "6105015906950002",
         "nikNote": "",
         "nip": "6105015906950002",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK II",
-    "jenjangKategori": "PK II",
-    "catatanPK": "Keputusan Rapat (PK Final): PK II | 3 th 7 bln RS Tk. IV Sintang + BTCLS aktif 2026; koordinasi Bid. Keperawatan",
+        "jenjangKategori": "PK II",
+        "catatanPK": "Keputusan Rapat (PK Final): PK II | 3 th 7 bln RS Tk. IV Sintang + BTCLS aktif 2026; koordinasi Bid. Keperawatan",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -2985,7 +3166,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "3 tahun 7 bulan ( Rumah Sakit Tk. IV 12.07.02 Sintang)",
         "pelatihan": "Pelatihan BTCLS AGD 118 (2022 dan 2026)",
         "status": "Menunggu Verifikasi Subkomite",
@@ -3026,24 +3207,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 16:14 WIB",
-                "user": "Bella Pratiwi, S.Kep.,Ners (Pemohon)",
+                "user": "Ns. Bella Pratiwi, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-012",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/012",
         "tanggalPengajuan": "3 Desember 2026, 16:51 WIB",
         "timestampIso": "2026-12-03 16:51:01",
-        "nama": "Ns. Sri Rahayu,S.Tr,kep",
+        "nama": "Ns.Sri Rahayu,S.Tr,Kep",
         "nik": "61710315512990010",
         "nikNote": "Perlu verifikasi NIK asli KTP (17 digit)",
         "nip": "61710315512990010",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I supervisi",
-    "jenjangKategori": "PK I supervisi",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th; cek KTP asli (NIK 17 digit) & ijazah Profesi Ners",
+        "jenjangKategori": "PK I supervisi",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th; cek KTP asli (NIK 17 digit) & ijazah Profesi Ners",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3051,7 +3233,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "S1",
+        "pendidikan": "Ners",
         "pengalamanKerja": "Belum pernah bekerja",
         "pelatihan": "BTCLS",
         "status": "Menunggu Verifikasi Subkomite",
@@ -3092,24 +3274,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 16:51 WIB",
-                "user": "Ns. Sri Rahayu,S.Tr,kep (Pemohon)",
+                "user": "Ns.Sri Rahayu,S.Tr,Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-013",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/013",
         "tanggalPengajuan": "3 Desember 2026, 17:12 WIB",
         "timestampIso": "2026-12-03 17:12:28",
-        "nama": "Ns. Yuda Permana, S.Tr.Kep.",
+        "nama": "Ns. Yuda Permana, S.Tr.Kep",
         "nik": "6104012002010001",
         "nikNote": "",
         "nip": "6104012002010001",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I",
-    "jenjangKategori": "PK I",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I | 2 th + BTCLS; wajib lampirkan surat pengalaman kerja (instansi belum diisi)",
+        "jenjangKategori": "PK I",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I | 2 th + BTCLS; wajib lampirkan surat pengalaman kerja (instansi belum diisi)",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3117,7 +3300,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "2 Tahun",
         "pelatihan": "BTCLS dan Seminar Interpretasi EKG",
         "status": "Menunggu Verifikasi Subkomite",
@@ -3158,24 +3341,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 17:12 WIB",
-                "user": "Ns. Yuda Permana, S.Tr.Kep. (Pemohon)",
+                "user": "Ns. Yuda Permana, S.Tr.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-014",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/014",
         "tanggalPengajuan": "3 Desember 2026, 17:41 WIB",
         "timestampIso": "2026-12-03 17:41:19",
-        "nama": "Cici Desmuantika, S.Kep., Ners",
+        "nama": "Ns. Cici Desmuantika, S.Kep",
         "nik": "6111015212910002",
         "nikNote": "",
         "nip": "6111015212910002",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I",
-    "jenjangKategori": "PK I",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I | 2 th Klinik HD + Pelatihan HD RSHS (relevan penempatan Unit HD)",
+        "jenjangKategori": "PK I",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I | 2 th Klinik HD + Pelatihan HD RSHS (relevan penempatan Unit HD)",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3183,7 +3367,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "Pengalaman kerja kurang lebih 2 tahun di Klinik Mutiara khusus Hemodialisa",
         "pelatihan": "BTCLS dan Pelatihan Hemodialisis di RSUP DR HASAN SADIKIN BANDUNG",
         "status": "Menunggu Verifikasi Subkomite",
@@ -3224,24 +3408,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 17:41 WIB",
-                "user": "Cici Desmuantika, S.Kep., Ners (Pemohon)",
+                "user": "Ns. Cici Desmuantika, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-015",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/015",
         "tanggalPengajuan": "3 Desember 2026, 18:03 WIB",
         "timestampIso": "2026-12-03 18:03:51",
-        "nama": "Ratih Diyan Kumala Sari, S.Kep.,Ners",
+        "nama": "Ns. Ratih Diyan Kumala Sari, S.Kep",
         "nik": "6103206801960003",
         "nikNote": "",
         "nip": "6103206801960003",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I supervisi",
-    "jenjangKategori": "PK I supervisi",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | 5 th klinik estetika (non-RS klinis umum); adaptasi via Bid. Keperawatan",
+        "jenjangKategori": "PK I supervisi",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | 5 th klinik estetika (non-RS klinis umum); adaptasi via Bid. Keperawatan",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3249,7 +3434,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "5 tahun, Klinik Naavagreen",
         "pelatihan": "BTCLS",
         "status": "Menunggu Verifikasi Subkomite",
@@ -3290,10 +3475,11 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 18:03 WIB",
-                "user": "Ratih Diyan Kumala Sari, S.Kep.,Ners (Pemohon)",
+                "user": "Ns. Ratih Diyan Kumala Sari, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-016",
@@ -3304,10 +3490,10 @@ window.KOMITE_DATA = {
         "nik": "6101116003020002",
         "nikNote": "",
         "nip": "6101116003020002",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I supervisi",
-    "jenjangKategori": "PK I supervisi",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th orientasi (0 th pengalaman)",
+        "jenjangKategori": "PK I supervisi",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th orientasi (0 th pengalaman)",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3315,7 +3501,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "Belum pernah bekerja",
         "pelatihan": "BTCLS & Komunikasi Efektif",
         "status": "Menunggu Verifikasi Subkomite",
@@ -3359,21 +3545,22 @@ window.KOMITE_DATA = {
                 "user": "Ns. Nurhidayanti, S.Tr.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-017",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/017",
         "tanggalPengajuan": "3 Desember 2026, 18:08 WIB",
         "timestampIso": "2026-12-03 18:08:12",
-        "nama": "Viola Pricillia, S.Kep., Ners",
+        "nama": "Ns. Viola Pricillia, S.Kep",
         "nik": "6172025304020002",
         "nikNote": "",
         "nip": "6172025304020002",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I supervisi",
-    "jenjangKategori": "PK I supervisi",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th orientasi (lulus 2025)",
+        "jenjangKategori": "PK I supervisi",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th orientasi (lulus 2025)",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3381,7 +3568,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "S1 Keperawatan + Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "belum pernah bekerja. Tamat profesi tahun 2025",
         "pelatihan": "BTCLS",
         "status": "Menunggu Verifikasi Subkomite",
@@ -3422,24 +3609,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 18:08 WIB",
-                "user": "Viola Pricillia, S.Kep., Ners (Pemohon)",
+                "user": "Ns. Viola Pricillia, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-018",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/018",
         "tanggalPengajuan": "3 Desember 2026, 18:10 WIB",
         "timestampIso": "2026-12-03 18:10:18",
-        "nama": "Rizki Munandar, S. Kep., Ners",
+        "nama": "Ns. Rizki Munandar, S. Kep",
         "nik": "2103062407030001",
         "nikNote": "",
         "nip": "2103062407030001",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I supervisi",
-    "jenjangKategori": "PK I supervisi",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th; belum ada BTCLS (wajib dipenuhi)",
+        "jenjangKategori": "PK I supervisi",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th; belum ada BTCLS (wajib dipenuhi)",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3447,7 +3635,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "-",
         "pelatihan": "Hiperkes",
         "status": "Menunggu Verifikasi Subkomite",
@@ -3488,10 +3676,11 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 18:10 WIB",
-                "user": "Rizki Munandar, S. Kep., Ners (Pemohon)",
+                "user": "Ns. Rizki Munandar, S. Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-019",
@@ -3502,10 +3691,10 @@ window.KOMITE_DATA = {
         "nik": "6171015207980001",
         "nikNote": "",
         "nip": "6171015207980001",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK II",
-    "jenjangKategori": "PK II",
-    "catatanPK": "Keputusan Rapat (PK Final): PK II | 4 th RSU Yarsi + BTCLS/EWS/BHD; koordinasi Bid. Keperawatan",
+        "jenjangKategori": "PK II",
+        "catatanPK": "Keputusan Rapat (PK Final): PK II | 4 th RSU Yarsi + BTCLS/EWS/BHD; koordinasi Bid. Keperawatan",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3513,7 +3702,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "4 tahun di RSU Yarsi",
         "pelatihan": "BTCLS.EWS. BHD",
         "status": "Menunggu Verifikasi Subkomite",
@@ -3557,153 +3746,22 @@ window.KOMITE_DATA = {
                 "user": "Ns.Era Elfarina, S.Tr.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
         "id": "KRED-2026-020",
         "nomorRegistrasi": "KRED/RSUD-DS/2026/020",
-        "tanggalPengajuan": "3 Desember 2026, 18:17 WIB",
-        "timestampIso": "2026-12-03 18:17:46",
-        "nama": "Ns.Sulastri,S.kep",
-        "nik": "6112024502890003",
-        "nikNote": "",
-        "nip": "6112024502890003",
-        "unit": "Calon / Pemohon Kredensial Baru",
-        "jenjang": "PK III",
-    "jenjangKategori": "PK III",
-    "catatanPK": "Keputusan Rapat (PK Final): PK III | Staf lama RSUD (9 th Ners); cek SPK/RKK, PK II, OPPE/FPPE & BTCLS",
-        "pkFinalConfirmed": true,
-        "jenisPermohonan": "Kredensialing Awal",
-        "areaKlinis": "umum",
-        "areaName": "Keperawatan Umum",
-        "strNumber": "-",
-        "strExpiry": "-",
-        "sippNumber": "-",
-        "pendidikan": "Profesi ners",
-        "pengalamanKerja": "9 tahun di RSUD soedarso",
-        "pelatihan": "-",
-        "status": "Menunggu Verifikasi Subkomite",
-        "totalTindakan": 0,
-        "dokumen": {
-            "cv": false,
-            "logbook": false,
-            "surat": false,
-            "rkk": false,
-            "psv": false,
-            "berkas8": false
-        },
-        "psvChecklist": {
-            "pddikti": false,
-            "strBsre": false,
-            "sipp": false,
-            "pelatihan": false
-        },
-        "verifikator": {
-            "nama": "",
-            "nip": "",
-            "tanggal": "",
-            "catatan": "",
-            "status": "Belum Diverifikasi"
-        },
-        "mitraBestari": {
-            "nama": "Tim Mitra Bestari Subkomite Kredensial",
-            "tanggal": "",
-            "rekomendasi": "Belum Ditelaah",
-            "catatan": ""
-        },
-        "pengawasanPimpinan": {
-            "statusReview": "Dalam Pemantauan",
-            "catatanKetua": "",
-            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
-            "waktuMonitoring": "3 Desember 2026, 18:17 WIB"
-        },
-        "timeline": [
-            {
-                "waktu": "3 Desember 2026, 18:17 WIB",
-                "user": "Ns.Sulastri,S.kep (Pemohon)",
-                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
-            }
-        ]
-    },
-    {
-        "id": "KRED-2026-021",
-        "nomorRegistrasi": "KRED/RSUD-DS/2026/021",
-        "tanggalPengajuan": "3 Desember 2026, 18:19 WIB",
-        "timestampIso": "2026-12-03 18:19:59",
-        "nama": "Petrus Rundi",
-        "nik": "6106112708880001",
-        "nikNote": "",
-        "nip": "6106112708880001",
-        "unit": "Calon / Pemohon Kredensial Baru",
-        "jenjang": "PK III",
-    "jenjangKategori": "PK III",
-    "catatanPK": "Keputusan Rapat (PK Final): PK III | Staf lama RSUD (±12 th D-III); cek SPK/RKK, PK II, OPPE/FPPE & BTCLS",
-        "pkFinalConfirmed": true,
-        "jenisPermohonan": "Kredensialing Awal",
-        "areaKlinis": "umum",
-        "areaName": "Keperawatan Umum",
-        "strNumber": "-",
-        "strExpiry": "-",
-        "sippNumber": "-",
-        "pendidikan": "D-3 Keperawatan",
-        "pengalamanKerja": "Kurang lebih 12 tahun(rumah sakit umum daerah Dr.soedarso",
-        "pelatihan": "-",
-        "status": "Menunggu Verifikasi Subkomite",
-        "totalTindakan": 0,
-        "dokumen": {
-            "cv": false,
-            "logbook": false,
-            "surat": false,
-            "rkk": false,
-            "psv": false,
-            "berkas8": false
-        },
-        "psvChecklist": {
-            "pddikti": false,
-            "strBsre": false,
-            "sipp": false,
-            "pelatihan": false
-        },
-        "verifikator": {
-            "nama": "",
-            "nip": "",
-            "tanggal": "",
-            "catatan": "",
-            "status": "Belum Diverifikasi"
-        },
-        "mitraBestari": {
-            "nama": "Tim Mitra Bestari Subkomite Kredensial",
-            "tanggal": "",
-            "rekomendasi": "Belum Ditelaah",
-            "catatan": ""
-        },
-        "pengawasanPimpinan": {
-            "statusReview": "Dalam Pemantauan",
-            "catatanKetua": "",
-            "catatanSekretaris": "Data pendaftaran pemohon kredensial (3 Desember 2026) telah masuk ke database portal.",
-            "waktuMonitoring": "3 Desember 2026, 18:19 WIB"
-        },
-        "timeline": [
-            {
-                "waktu": "3 Desember 2026, 18:19 WIB",
-                "user": "Petrus Rundi (Pemohon)",
-                "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
-            }
-        ]
-    },
-    {
-        "id": "KRED-2026-022",
-        "nomorRegistrasi": "KRED/RSUD-DS/2026/022",
         "tanggalPengajuan": "3 Desember 2026, 18:20 WIB",
         "timestampIso": "2026-12-03 18:20:46",
-        "nama": "Eva Muzdhalifah As Seggaf, S.Kep Ners",
-        "nik": "6.17103661095001e+15",
-        "nikNote": "Perlu verifikasi NIK asli KTP (format ilmiah dari Excel)",
-        "nip": "6.17103661095001e+15",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "nama": "Ns. Eva Muzdhalifah As Seggaf, S.Kep",
+        "nik": "6171036610950010",
+        "nikNote": "",
+        "nip": "6171036610950010",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I",
-    "jenjangKategori": "PK I",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I | 6 th Klinik Dokter Keluarga (FKTP); koordinasi Bid. Keperawatan; cek KTP asli",
+        "jenjangKategori": "PK I",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I | 6 th Klinik Dokter Keluarga (FKTP); koordinasi Bid. Keperawatan; cek KTP asli",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3711,7 +3769,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "S1 Keperawatan + Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "Klinik Dokter Keluarga (6 Tahun)",
         "pelatihan": "Btcls",
         "status": "Menunggu Verifikasi Subkomite",
@@ -3752,24 +3810,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 18:20 WIB",
-                "user": "Eva Muzdhalifah As Seggaf, S.Kep Ners (Pemohon)",
+                "user": "Ns. Eva Muzdhalifah As Seggaf, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
-        "id": "KRED-2026-023",
-        "nomorRegistrasi": "KRED/RSUD-DS/2026/023",
+        "id": "KRED-2026-021",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/021",
         "tanggalPengajuan": "3 Desember 2026, 18:23 WIB",
         "timestampIso": "2026-12-03 18:23:19",
-        "nama": "Resti Mulya Tauhidia, S.Kep., Ners",
+        "nama": "Ns. Resti Mulya Tauhidia, S.Kep",
         "nik": "6103206503000001",
         "nikNote": "",
         "nip": "6103206503000001",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I",
-    "jenjangKategori": "PK I",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I | 2 th 11 bln RS Mitra Medika (<3 th) + BTCLS",
+        "jenjangKategori": "PK I",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I | 2 th 11 bln RS Mitra Medika (<3 th) + BTCLS",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3818,24 +3877,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 18:23 WIB",
-                "user": "Resti Mulya Tauhidia, S.Kep., Ners (Pemohon)",
+                "user": "Ns. Resti Mulya Tauhidia, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
-        "id": "KRED-2026-024",
-        "nomorRegistrasi": "KRED/RSUD-DS/2026/024",
+        "id": "KRED-2026-022",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/022",
         "tanggalPengajuan": "3 Desember 2026, 22:09 WIB",
         "timestampIso": "2026-12-03 22:09:06",
         "nama": "Ns. Nurjannah, S.Tr.Kep",
         "nik": "6172016811010002",
         "nikNote": "",
         "nip": "6172016811010002",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I supervisi",
-    "jenjangKategori": "PK I supervisi",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th orientasi (data ganda telah digabung)",
+        "jenjangKategori": "PK I supervisi",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Supervisi 1 th orientasi (data ganda telah digabung)",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3843,7 +3903,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "D4 Keperawatan+profesi ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "Belum ada / Tidak diisi",
         "pelatihan": "Btcls",
         "status": "Menunggu Verifikasi Subkomite",
@@ -3887,21 +3947,22 @@ window.KOMITE_DATA = {
                 "user": "Ns. Nurjannah, S.Tr.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
-        "id": "KRED-2026-025",
-        "nomorRegistrasi": "KRED/RSUD-DS/2026/025",
+        "id": "KRED-2026-023",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/023",
         "tanggalPengajuan": "3 Desember 2026, 18:25 WIB",
         "timestampIso": "2026-12-03 18:25:59",
         "nama": "Ns.Isro Andria,S.Tr.Kep",
         "nik": "6172020611990005",
         "nikNote": "",
         "nip": "6172020611990005",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I supervisi",
-    "jenjangKategori": "PK I supervisi",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Pengalaman 4 bln (<1 th) → Pra-PK dalam supervisi",
+        "jenjangKategori": "PK I supervisi",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | Pengalaman 4 bln (<1 th) → Pra-PK dalam supervisi",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3909,7 +3970,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "profesi ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "4 bulan klinik DNA",
         "pelatihan": "BTCLS",
         "status": "Menunggu Verifikasi Subkomite",
@@ -3953,21 +4014,22 @@ window.KOMITE_DATA = {
                 "user": "Ns.Isro Andria,S.Tr.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
-        "id": "KRED-2026-026",
-        "nomorRegistrasi": "KRED/RSUD-DS/2026/026",
+        "id": "KRED-2026-024",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/024",
         "tanggalPengajuan": "3 Desember 2026, 18:31 WIB",
         "timestampIso": "2026-12-03 18:31:16",
-        "nama": "DESY EKA MUTIARA",
-        "nik": "6.17103621296001e+15",
-        "nikNote": "Perlu verifikasi NIK asli KTP (format ilmiah dari Excel)",
-        "nip": "6.17103621296001e+15",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "nama": "Desy Eka Mutiara,A.Md.Kep",
+        "nik": "6171036212960010",
+        "nikNote": "",
+        "nip": "6171036212960010",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I",
-    "jenjangKategori": "PK I",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I | D-III ±2 th 1 bln + BTCLS; cek KTP asli (NIK format ilmiah)",
+        "jenjangKategori": "PK I",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I | D-III ±2 th 1 bln + BTCLS; cek KTP asli (NIK format ilmiah)",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -3975,7 +4037,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "D-III Keperawatan",
+        "pendidikan": "D3 Keperawatan",
         "pengalamanKerja": "Dinkes Kota(RUSUNAWA) 8bulan, Dinkes Provinsi (RSDC) 3bulan, Klinik Pratama Polda KALBAR 1th 2bulan",
         "pelatihan": "BTCLS",
         "status": "Menunggu Verifikasi Subkomite",
@@ -4016,24 +4078,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 18:31 WIB",
-                "user": "DESY EKA MUTIARA (Pemohon)",
+                "user": "Desy Eka Mutiara,A.Md.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
-        "id": "KRED-2026-027",
-        "nomorRegistrasi": "KRED/RSUD-DS/2026/027",
+        "id": "KRED-2026-025",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/025",
         "tanggalPengajuan": "3 Desember 2026, 18:33 WIB",
         "timestampIso": "2026-12-03 18:33:24",
-        "nama": "Alma, S. Kep., Ners",
+        "nama": "Ns. Alma, S. Kep",
         "nik": "6112065709980001",
         "nikNote": "",
         "nip": "6112065709980001",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I",
-    "jenjangKategori": "PK I",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I | 2 th Puskesmas + 1 th RSU Yarsi (total 3 th); koordinasi Bid. Keperawatan",
+        "jenjangKategori": "PK I",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I | 2 th Puskesmas + 1 th RSU Yarsi (total 3 th); koordinasi Bid. Keperawatan",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -4041,7 +4104,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "Puskesmas pal 9 ( 2 tahun) dan RSU yarsi Pontianak (1 tahun)",
         "pelatihan": "Btcls",
         "status": "Menunggu Verifikasi Subkomite",
@@ -4082,24 +4145,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 18:33 WIB",
-                "user": "Alma, S. Kep., Ners (Pemohon)",
+                "user": "Ns. Alma, S. Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
-        "id": "KRED-2026-028",
-        "nomorRegistrasi": "KRED/RSUD-DS/2026/028",
+        "id": "KRED-2026-026",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/026",
         "tanggalPengajuan": "3 Desember 2026, 18:38 WIB",
         "timestampIso": "2026-12-03 18:38:51",
         "nama": "Febri Yanti Putri Arini,A.Md.Kep",
         "nik": "6171064202040002",
         "nikNote": "",
         "nip": "6171064202040002",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I supervisi",
-    "jenjangKategori": "PK I supervisi",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | D-III 0 th → Pra-PK dalam supervisi 1 th",
+        "jenjangKategori": "PK I supervisi",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I supervisi | D-III 0 th → Pra-PK dalam supervisi 1 th",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -4107,7 +4171,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "d3 Keperawatan",
+        "pendidikan": "D3 Keperawatan",
         "pengalamanKerja": "Belum ada",
         "pelatihan": "BTCLS",
         "status": "Menunggu Verifikasi Subkomite",
@@ -4151,21 +4215,22 @@ window.KOMITE_DATA = {
                 "user": "Febri Yanti Putri Arini,A.Md.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
-        "id": "KRED-2026-029",
-        "nomorRegistrasi": "KRED/RSUD-DS/2026/029",
+        "id": "KRED-2026-027",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/027",
         "tanggalPengajuan": "3 Desember 2026, 18:51 WIB",
         "timestampIso": "2026-12-03 18:51:58",
-        "nama": "Ardi. S.Kep., Ners",
+        "nama": "Ns.Ardi. S.Kep",
         "nik": "6101042311930005",
         "nikNote": "",
         "nip": "6101042311930005",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK II",
-    "jenjangKategori": "PK II",
-    "catatanPK": "Keputusan Rapat (PK Final): PK II | ≥4–5 th RS (RSUD Pemangkat & Relawan RSUD Soedarso); koordinasi Bid. Keperawatan",
+        "jenjangKategori": "PK II",
+        "catatanPK": "Keputusan Rapat (PK Final): PK II | ≥4–5 th RS (RSUD Pemangkat & Relawan RSUD Soedarso); koordinasi Bid. Keperawatan",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -4173,7 +4238,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "1 tahun di RSU HARAPAN BERSAMA 2019, Relawan Covid RSUD Dr. Soedarso 2021, 3tahun staf bedah RSUD PEMANGKAT 2023-2026.",
         "pelatihan": "BTCLS, PERAWATAN LUKA",
         "status": "Menunggu Verifikasi Subkomite",
@@ -4214,24 +4279,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 18:51 WIB",
-                "user": "Ardi. S.Kep., Ners (Pemohon)",
+                "user": "Ns.Ardi. S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
-        "id": "KRED-2026-030",
-        "nomorRegistrasi": "KRED/RSUD-DS/2026/030",
+        "id": "KRED-2026-028",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/028",
         "tanggalPengajuan": "3 Desember 2026, 19:02 WIB",
         "timestampIso": "2026-12-03 19:02:52",
-        "nama": "Hernirin, S.Kep Ners",
+        "nama": "Ns. Hernirin, S.Kep",
         "nik": "6107156701940001",
         "nikNote": "",
         "nip": "6107156701940001",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK II",
-    "jenjangKategori": "PK II",
-    "catatanPK": "Keputusan Rapat (PK Final): PK II | 7 th RS Bhayangkara; cek sertifikat PK II/kekhususan; koordinasi Bid. Keperawatan",
+        "jenjangKategori": "PK II",
+        "catatanPK": "Keputusan Rapat (PK Final): PK II | 7 th RS Bhayangkara; cek sertifikat PK II/kekhususan; koordinasi Bid. Keperawatan",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -4280,24 +4346,25 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 19:02 WIB",
-                "user": "Hernirin, S.Kep Ners (Pemohon)",
+                "user": "Ns. Hernirin, S.Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
-        "id": "KRED-2026-031",
-        "nomorRegistrasi": "KRED/RSUD-DS/2026/031",
+        "id": "KRED-2026-029",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/029",
         "tanggalPengajuan": "3 Desember 2026, 19:11 WIB",
         "timestampIso": "2026-12-03 19:11:35",
         "nama": "Ns. Nur Ikhwan S. Kep",
         "nik": "6112012906010009",
         "nikNote": "",
         "nip": "6112012906010009",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I",
-    "jenjangKategori": "PK I",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I | 3 th UGD Puskesmas (FKTP); koordinasi Bid. Keperawatan",
+        "jenjangKategori": "PK I",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I | 3 th UGD Puskesmas (FKTP); koordinasi Bid. Keperawatan",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -4305,7 +4372,7 @@ window.KOMITE_DATA = {
         "strNumber": "-",
         "strExpiry": "-",
         "sippNumber": "-",
-        "pendidikan": "Profesi Ners",
+        "pendidikan": "Ners",
         "pengalamanKerja": "UGD Puskesmas Sungai Asam (3 tahun)",
         "pelatihan": "Btcls",
         "status": "Menunggu Verifikasi Subkomite",
@@ -4349,21 +4416,22 @@ window.KOMITE_DATA = {
                 "user": "Ns. Nur Ikhwan S. Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     },
     {
-        "id": "KRED-2026-032",
-        "nomorRegistrasi": "KRED/RSUD-DS/2026/032",
+        "id": "KRED-2026-030",
+        "nomorRegistrasi": "KRED/RSUD-DS/2026/030",
         "tanggalPengajuan": "3 Desember 2026, 21:30 WIB",
         "timestampIso": "2026-12-03 21:30:11",
-        "nama": "Suci Fitriyani Amanda Kartini, S. Kep., Ners",
+        "nama": "Ns. Suci Fitriyani Amanda Kartini, S. Kep",
         "nik": "6171035412020004",
         "nikNote": "",
         "nip": "6171035412020004",
-        "unit": "Calon / Pemohon Kredensial Baru",
+        "unit": "Pemohon Kredensial BLUD",
         "jenjang": "PK I",
-    "jenjangKategori": "PK I",
-    "catatanPK": "Keputusan Rapat (PK Final): PK I | 1 th 5 bln RS Medika Djaya + BTCLS & ACLS",
+        "jenjangKategori": "PK I",
+        "catatanPK": "Keputusan Rapat (PK Final): PK I | 1 th 5 bln RS Medika Djaya + BTCLS & ACLS",
         "pkFinalConfirmed": true,
         "jenisPermohonan": "Kredensialing Awal",
         "areaKlinis": "umum",
@@ -4412,10 +4480,11 @@ window.KOMITE_DATA = {
         "timeline": [
             {
                 "waktu": "3 Desember 2026, 21:30 WIB",
-                "user": "Suci Fitriyani Amanda Kartini, S. Kep., Ners (Pemohon)",
+                "user": "Ns. Suci Fitriyani Amanda Kartini, S. Kep (Pemohon)",
                 "aksi": "Mendaftar sebagai pemohon kredensial keperawatan RSUD dr. Soedarso"
             }
-        ]
+        ],
+        "statusKepegawaian": "BLUD"
     }
 ],
 
