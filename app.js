@@ -86,8 +86,8 @@ function toggleTheme() {
 function updateThemeIcon() {
   const btn = document.getElementById('themeToggleBtn');
   if (btn) {
-    btn.innerHTML = state.theme === 'dark' 
-      ? '<i class="fa-solid fa-sun" style="color: #fbbf24;"></i>' 
+    btn.innerHTML = state.theme === 'dark'
+      ? '<i class="fa-solid fa-sun" style="color: #fbbf24;"></i>'
       : '<i class="fa-solid fa-moon"></i>';
   }
 }
@@ -239,7 +239,7 @@ async function handleAdminLogin(e) {
       closeModal('modalAdminLogin');
       hidePortalGateway();
       updateAuthUI();
-      try { renderAllViews(); } catch (_) {}
+      try { renderAllViews(); } catch (_) { }
 
       if (supaRes.wajib_ganti_password) {
         showToast('Demi keamanan, segera perbarui kata sandi awal Anda.', 'warning');
@@ -401,8 +401,8 @@ async function handlePengusulLogin(e) {
         closeModal('modalAdminLogin');
         hidePortalGateway();
         updateAuthUI();
-        try { syncApplicantToCvMaster(state.currentUser); } catch (_) {}
-        try { renderAllViews(); } catch (_) {}
+        try { syncApplicantToCvMaster(state.currentUser); } catch (_) { }
+        try { renderAllViews(); } catch (_) { }
 
         if (res.wajib_ganti_password || state.currentUser.wajib_ganti_password || state.currentUser.wajib_isi_gmail) {
           showToast('Login berhasil! Silakan isi Gmail pribadi & ganti kata sandi awal di menu Profil Akun Anda.', 'warning');
@@ -484,7 +484,7 @@ function handleDaftarPengusul(e) {
   const regSaved = localStorage.getItem('komite_registered_pengusul');
   let regList = [];
   if (regSaved) {
-    try { regList = JSON.parse(regSaved); } catch(err) { regList = []; }
+    try { regList = JSON.parse(regSaved); } catch (err) { regList = []; }
   }
   regList.push(newUser);
   localStorage.setItem('komite_registered_pengusul', JSON.stringify(regList));
@@ -543,9 +543,9 @@ function openDashboardPengusul(user) {
   if (statusContent) {
     if (app) {
       const badgeClass = app.status === 'Proses Telaah Mitra Bestari' ? 'status-mitra-bestari' :
-                         app.status === 'Menunggu Pengesahan Pimpinan' ? 'status-pimpinan' :
-                         app.status.includes('Selesai') ? 'status-selesai' :
-                         app.status === 'Perlu Revisi' ? 'status-revisi' : 'status-subkomite';
+        app.status === 'Menunggu Pengesahan Pimpinan' ? 'status-pimpinan' :
+          app.status.includes('Selesai') ? 'status-selesai' :
+            app.status === 'Perlu Revisi' ? 'status-revisi' : 'status-subkomite';
       const strWarn = getStrEarlyWarning(app.strExpiry || curUser.strExpiry || '2028-04-15');
 
       statusContent.innerHTML = `
@@ -880,7 +880,7 @@ async function simpanPengaturanPassword() {
   try {
     localStorage.setItem('komite_privacy_consent_' + idLogin, new Date().toISOString());
     if (curUser) curUser.privacy_consent_at = new Date().toISOString();
-  } catch (_) {}
+  } catch (_) { }
 
   if (window.SupabaseKomkep && typeof window.SupabaseKomkep.setGmail === 'function') {
     const gRes = window.SupabaseKomkep.setGmail(idLogin, gmailVal);
@@ -924,7 +924,7 @@ async function simpanPengaturanPassword() {
 
   try {
     localStorage.setItem('komite_auth_user', JSON.stringify(curUser));
-  } catch (_) {}
+  } catch (_) { }
 
   // Clear password inputs
   const curPassEl = document.getElementById('settingsCurrentPass');
@@ -1116,7 +1116,7 @@ function updateAuthUI() {
   const adminAvatar = document.getElementById('adminAvatarText');
   if (state.currentUser && (state.currentUser.role === 'guest' || state.currentUser.username === 'guest')) {
     state.currentUser = null;
-    try { localStorage.removeItem('komite_auth_user'); } catch (_) {}
+    try { localStorage.removeItem('komite_auth_user'); } catch (_) { }
   }
 
   if (state.currentUser) {
@@ -1240,7 +1240,7 @@ function hasRole(roleFragment) {
    ========================================================================== */
 function loadData() {
   const master = window.KOMITE_DATA || {};
-  
+
   // Load Nurses from localStorage or Master Data
   const masterNurses = master.nurses || [];
   const NURSE_SYNC_VER = '20261202-clean-registry';
@@ -1683,9 +1683,9 @@ function switchTab(tabId) {
   // Update Navigation Tab Buttons
   document.querySelectorAll('.nav-tab-btn').forEach(btn => {
     const btnTab = btn.getAttribute('data-tab');
-    const isMatch = (btnTab === canonicalId) || 
-                    (canonicalId === 'evoting' && btnTab === 'pemilihan') ||
-                    (canonicalId === 'pemilihan' && btnTab === 'evoting');
+    const isMatch = (btnTab === canonicalId) ||
+      (canonicalId === 'evoting' && btnTab === 'pemilihan') ||
+      (canonicalId === 'pemilihan' && btnTab === 'evoting');
     btn.classList.toggle('active', isMatch);
   });
 
@@ -1792,10 +1792,10 @@ function renderStructureSK() {
 
   list.forEach(item => {
     const isSuper = (item.badge || '').toLowerCase().includes('super');
-    const badgeBg = isSuper ? 'background: #fef3c7; color: #92400e; border: 1px solid #fde68a;' : 
-                    item.badge.includes('Kredensial') ? 'background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;' :
-                    item.badge.includes('Mutu') ? 'background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0;' :
-                    'background: #fef3c7; color: #b45309; border: 1px solid #fde68a;';
+    const badgeBg = isSuper ? 'background: #fef3c7; color: #92400e; border: 1px solid #fde68a;' :
+      item.badge.includes('Kredensial') ? 'background: #e0f2fe; color: #0369a1; border: 1px solid #bae6fd;' :
+        item.badge.includes('Mutu') ? 'background: #dcfce7; color: #15803d; border: 1px solid #bbf7d0;' :
+          'background: #fef3c7; color: #b45309; border: 1px solid #fde68a;';
 
     html += `
       <tr>
@@ -1904,6 +1904,13 @@ function updateHeroStats() {
    ========================================================================== */
 
 // 1. Data Masking Utilities
+function isNikIdentifier(nurse) {
+  if (!nurse) return false;
+  if (String(nurse.jenisId || '').toUpperCase() === 'NIK') return true;
+  const clean = String(nurse.nip || '').replace(/\s+/g, '');
+  return /^\d{16}$/.test(clean);
+}
+
 function maskNip(nip) {
   if (!nip) return '-';
   const clean = String(nip).trim();
@@ -1912,8 +1919,8 @@ function maskNip(nip) {
   const end = clean.slice(-3);
   const maskLen = Math.max(4, clean.length - 7);
   return `<span class="masked-data-tag" title="Data Disamarkan untuk Perlindungan Privasi (UU PDP)">` +
-         `<i class="fa-solid fa-shield-halved" style="font-size: 0.62rem; color: #059669;"></i> ` +
-         `${start}${'•'.repeat(maskLen)}${end}</span>`;
+    `<i class="fa-solid fa-shield-halved" style="font-size: 0.62rem; color: #059669;"></i> ` +
+    `${start}${'•'.repeat(maskLen)}${end}</span>`;
 }
 
 function maskStr(str) {
@@ -1923,8 +1930,8 @@ function maskStr(str) {
   const start = clean.slice(0, 5);
   const end = clean.slice(-2);
   return `<span class="masked-data-tag" title="Nomor STR Rahasia Tenaga Medis/Keperawatan (UU PDP)">` +
-         `<i class="fa-solid fa-lock" style="font-size: 0.62rem; color: #059669;"></i> ` +
-         `${start}••••-••••${end}</span>`;
+    `<i class="fa-solid fa-lock" style="font-size: 0.62rem; color: #059669;"></i> ` +
+    `${start}••••-••••${end}</span>`;
 }
 
 function maskPhone(phone) {
@@ -2242,7 +2249,7 @@ function recordSecurityAudit({ action, targetNurse, targetNip, status }) {
   const logs = getSecurityAuditLogs();
   const now = new Date();
   const newEntry = {
-    id: 'AUD-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(Math.random()*900 + 100),
+    id: 'AUD-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(Math.random() * 900 + 100),
     timeDisplay: now.toLocaleString('id-ID', { dateStyle: 'short', timeStyle: 'medium' }),
     actor: state.currentUser ? state.currentUser.name : 'Anonim / Publik',
     role: state.currentUser ? (state.currentUser.role || state.currentUser.badge) : 'Tamu / Tanpa Login',
@@ -2410,7 +2417,7 @@ async function handleUnlockSession(event) {
   const idLogin = curUser ? (curUser.id_login || curUser.nip || curUser.username) : '';
 
   let isMatch = false;
-  let errMsg  = 'Kata sandi tidak sesuai. Silakan coba lagi atau gunakan "Keluar / Ganti Akun".';
+  let errMsg = 'Kata sandi tidak sesuai. Silakan coba lagi atau gunakan "Keluar / Ganti Akun".';
 
   if (idLogin && window.SupabaseKomkep && typeof window.SupabaseKomkep.login === 'function') {
     const res = await window.SupabaseKomkep.login(idLogin, enteredPass);
@@ -2587,12 +2594,12 @@ function renderNursesTable() {
     const statusFilter = document.getElementById('filterStatus')?.value || '';
 
     filtered = filtered.filter(n => {
-      const matchQ = !q || 
-        n.name.toLowerCase().includes(q) || 
-        n.nip.toLowerCase().includes(q) || 
+      const matchQ = !q ||
+        n.name.toLowerCase().includes(q) ||
+        n.nip.toLowerCase().includes(q) ||
         n.strNumber.toLowerCase().includes(q);
-      const matchUnit = !unitFilter || 
-        n.unit.toLowerCase().includes(unitFilter.toLowerCase()) || 
+      const matchUnit = !unitFilter ||
+        n.unit.toLowerCase().includes(unitFilter.toLowerCase()) ||
         unitFilter.toLowerCase().includes(n.unit.toLowerCase()) ||
         (unitFilter === 'ICU' && n.unit.includes('ICU')) ||
         (unitFilter === 'IGD' && n.unit.includes('IGD'));
@@ -2625,9 +2632,9 @@ function renderNursesTable() {
     const statusBadgeClass = getStatusBadgeClass(nurse.credentialStatus);
     const avatar = nurse.avatar || 'https://images.unsplash.com/photo-1594824813589-4a0b271d50c1?w=150&auto=format&fit=crop&q=80';
 
-    // Privacy & Security Evaluation
+    // Privacy & Security Evaluation (NIK KTP selalu disamarkan di tabel Registry)
     const canSeeFull = canViewFullData(nurse) || state.privacyModeRevealed;
-    const nipDisplay = canSeeFull ? nurse.nip : maskNip(nurse.nip);
+    const nipDisplay = (!canSeeFull || isNikIdentifier(nurse)) ? maskNip(nurse.nip) : nurse.nip;
     const strDisplay = canSeeFull ? nurse.strNumber : maskStr(nurse.strNumber);
 
     let statusContent = `
@@ -3008,7 +3015,7 @@ function handleEthicsSubmit(e) {
 
   // Format Notifikasi Administrasi Resmi (Komite & Sekretaris)
   const adminSubject = `[RAHASIA - ETIK & DISIPLIN] Laporan Konsultasi Baru: ${newTicket.ticketCode}`;
-  const adminBody = 
+  const adminBody =
     `Kepada Yth.\n` +
     `1. Sekretariat Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n\n` +
     `PEMBERITAHUAN PENERIMAAN LAPORAN / KONSULTASI ETIK & DISIPLIN PROFESI (KONFIDENSIAL):\n\n` +
@@ -3392,28 +3399,28 @@ function getUnrecordedSpkEntries() {
   return list;
 }
 
-window.unrecSpkSetSearch = function(val) {
+window.unrecSpkSetSearch = function (val) {
   window._unrecSpkState.search = val;
   renderUnrecordedSpkList();
 };
-window.unrecSpkSetUnit = function(val) {
+window.unrecSpkSetUnit = function (val) {
   window._unrecSpkState.unit = val;
   renderUnrecordedSpkList();
 };
-window.unrecSpkSetProf = function(val) {
+window.unrecSpkSetProf = function (val) {
   window._unrecSpkState.prof = val;
   renderUnrecordedSpkList();
 };
-window.unrecSpkSetStatus = function(val) {
+window.unrecSpkSetStatus = function (val) {
   window._unrecSpkState.status = val;
   renderUnrecordedSpkList();
 };
-window.unrecSpkSetSort = function(val) {
+window.unrecSpkSetSort = function (val) {
   window._unrecSpkState.sort = val;
   renderUnrecordedSpkList();
 };
 
-window.exportUnrecordedSpkCsv = function() {
+window.exportUnrecordedSpkCsv = function () {
   const all = getUnrecordedSpkEntries();
   const st = window._unrecSpkState;
   const q = String(st.search || '').trim().toLowerCase();
@@ -3500,13 +3507,13 @@ function renderUnrecordedSpkList() {
   const rowsHtml = filtered.length === 0
     ? `<tr><td colspan="6" style="text-align:center; padding: 1.75rem; color: var(--text-muted);">Tidak ada tenaga yang cocok dengan filter pencarian.</td></tr>`
     : filtered.map((it, idx) => {
-        const profBadge = it.prof === 'Bidan'
-          ? '<span style="background:#fdf2f8; color:#be185d; border:1px solid #fbcfe8; padding:2px 7px; border-radius:999px; font-size:0.72rem; font-weight:700;">Bidan</span>'
-          : '<span style="background:#f0fdfa; color:#0f766e; border:1px solid #99f6e4; padding:2px 7px; border-radius:999px; font-size:0.72rem; font-weight:700;">Perawat</span>';
-        const stBadgeBg = it.statusGroup === 'PNS' ? '#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe'
-          : (it.statusGroup === 'PPPK' ? '#f0fdf4; color:#15803d; border:1px solid #bbf7d0'
+      const profBadge = it.prof === 'Bidan'
+        ? '<span style="background:#fdf2f8; color:#be185d; border:1px solid #fbcfe8; padding:2px 7px; border-radius:999px; font-size:0.72rem; font-weight:700;">Bidan</span>'
+        : '<span style="background:#f0fdfa; color:#0f766e; border:1px solid #99f6e4; padding:2px 7px; border-radius:999px; font-size:0.72rem; font-weight:700;">Perawat</span>';
+      const stBadgeBg = it.statusGroup === 'PNS' ? '#eff6ff; color:#1d4ed8; border:1px solid #bfdbfe'
+        : (it.statusGroup === 'PPPK' ? '#f0fdf4; color:#15803d; border:1px solid #bbf7d0'
           : '#fffbeb; color:#b45309; border:1px solid #fde68a');
-        return `
+      return `
           <tr style="background: ${idx % 2 === 1 ? rowAltBg : 'transparent'};">
             <td style="padding: 0.5rem 0.65rem; text-align:center; font-weight:700; color:var(--text-muted); font-size:0.78rem;">${idx + 1}</td>
             <td style="padding: 0.5rem 0.65rem; font-weight:700; color:var(--text-main); font-size:0.83rem;">${escapeInfogHtml(it.nama)}</td>
@@ -3521,7 +3528,7 @@ function renderUnrecordedSpkList() {
             <td style="padding: 0.5rem 0.65rem; font-size:0.78rem; color:var(--text-muted);">${escapeInfogHtml(it.pend)}</td>
           </tr>
         `;
-      }).join('');
+    }).join('');
 
   // Preserve search focus if user is typing
   const activeEl = document.activeElement;
@@ -3690,27 +3697,27 @@ function escapeInfogHtml(str) {
   return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 }
 
-window.pkInfogSetCluster = function(cat) {
+window.pkInfogSetCluster = function (cat) {
   window._pkInfogState.cluster = (window._pkInfogState.cluster === cat && cat !== 'Semua Klaster') ? 'Semua Klaster' : cat;
   renderUnitDistributionChart();
 };
-window.pkInfogSetPk = function(val) {
+window.pkInfogSetPk = function (val) {
   window._pkInfogState.pk = val;
   renderUnitDistributionChart();
 };
-window.pkInfogSetSearch = function(val) {
+window.pkInfogSetSearch = function (val) {
   window._pkInfogState.search = val;
   renderUnitDistributionChart();
 };
-window.pkInfogSetSort = function(val) {
+window.pkInfogSetSort = function (val) {
   window._pkInfogState.sort = val;
   renderUnitDistributionChart();
 };
-window.pkInfogSetView = function(mode) {
+window.pkInfogSetView = function (mode) {
   window._pkInfogState.view = mode;
   renderUnitDistributionChart();
 };
-window.pkInfogToggleDetail = function(unitName) {
+window.pkInfogToggleDetail = function (unitName) {
   window._pkInfogState.selectedUnit = (window._pkInfogState.selectedUnit === unitName) ? null : unitName;
   renderUnitDistributionChart();
 };
@@ -3990,8 +3997,8 @@ function renderUnitDistributionChart() {
           </thead>
           <tbody>
             ${filtered.map((u, idx) => {
-              const safeName = escapeInfogHtml(u.name).replace(/'/g, "\\'");
-              return `
+      const safeName = escapeInfogHtml(u.name).replace(/'/g, "\\'");
+      return `
                 <tr onclick="pkInfogToggleDetail('${safeName}')">
                   <td style="font-family:var(--font-mono); color:var(--text-muted);">${idx + 1}</td>
                   <td style="font-weight:700;">${escapeInfogHtml(u.name)}</td>
@@ -4003,7 +4010,7 @@ function renderUnitDistributionChart() {
                   <td class="right" style="font-family:var(--font-mono); font-weight:800;">${u.total}</td>
                 </tr>
               `;
-            }).join('')}
+    }).join('')}
           </tbody>
         </table>
       </div>
@@ -4157,7 +4164,7 @@ function renderEducationDistributionChart() {
 
   const maxVal = Math.max(...Object.values(counts), 1);
   const sarjanaUp = (counts['S2 / Magister'] || 0) + (counts['Profesi Ners'] || 0) + (counts['Profesi Bidan'] || 0) +
-                    (counts['S1 / D-IV Keperawatan'] || 0) + (counts['S1 / D-IV Kebidanan'] || 0);
+    (counts['S1 / D-IV Keperawatan'] || 0) + (counts['S1 / D-IV Kebidanan'] || 0);
   const vokasi = (counts['D-III Keperawatan'] || 0) + (counts['D-III Kebidanan'] || 0);
   const pct = (v) => ((v / total) * 100).toFixed(1);
 
@@ -4370,258 +4377,6 @@ function renderGenderDistributionChart() {
   `;
 }
 
-// 6. Proyeksi Pensiun & Masa Kerja (TMT ASN & BUP 58/60 Thn)
-window._retState = window._retState || {
-  horizon: '5',
-  selectedYear: null,
-  search: ''
-};
-
-window.retSetHorizon = function(h) {
-  window._retState.horizon = h;
-  window._retState.selectedYear = null;
-  renderRetirementProjectionChart();
-};
-window.retToggleYear = function(yr) {
-  window._retState.selectedYear = (window._retState.selectedYear === yr) ? null : yr;
-  renderRetirementProjectionChart();
-};
-window.retSetSearch = function(q) {
-  window._retState.search = q;
-  renderRetirementProjectionChart();
-};
-
-function renderRetirementProjectionChart() {
-  const container = document.getElementById('chartRetirementProjection');
-  if (!container) return;
-
-  const roster = Array.isArray(window.KOMKEP_PEGAWAI_717) ? window.KOMKEP_PEGAWAI_717 : [];
-  const st = window._retState;
-  const now = new Date();
-  const baseYear = Math.max(2026, now.getFullYear());
-
-  // Compute masa kerja (from tmtIso) and sisa waktu pensiun (from pensiunIso)
-  let asnCount = 0;
-  let totalMasaKerjaYrs = 0;
-  let bup60Count = 0;
-  const byYear = {};
-
-  const enriched = roster.map(p => {
-    const pIso = p.pensiunIso || '';
-    const pYear = pIso ? parseInt(pIso.slice(0, 4), 10) : 9999;
-    const pMonth = pIso ? parseInt(pIso.slice(5, 7), 10) : 1;
-    if (pYear < 9999) {
-      byYear[pYear] = (byYear[pYear] || 0) + 1;
-    }
-    if (p.bup === 60) bup60Count++;
-
-    let masaKerjaStr = '-';
-    if (p.tmtIso) {
-      const ty = parseInt(p.tmtIso.slice(0, 4), 10);
-      const tm = parseInt(p.tmtIso.slice(5, 7), 10);
-      const diffM = Math.max(0, (now.getFullYear() - ty) * 12 + (now.getMonth() + 1 - tm));
-      const y = Math.floor(diffM / 12);
-      const m = diffM % 12;
-      masaKerjaStr = `${y} thn ${m} bln`;
-      asnCount++;
-      totalMasaKerjaYrs += diffM / 12;
-    }
-
-    const remMonths = (pYear - now.getFullYear()) * 12 + (pMonth - (now.getMonth() + 1));
-    const remY = Math.floor(Math.max(0, remMonths) / 12);
-    const remM = Math.max(0, remMonths) % 12;
-    const sisaStr = remMonths <= 0 ? 'Jatuh Tempo' : (remY > 0 ? `${remY} thn ${remM} bln` : `${remM} bln`);
-
-    return { ...p, pYear, remMonths, masaKerjaStr, sisaStr };
-  });
-
-  const avgMasaKerja = asnCount ? (totalMasaKerjaYrs / asnCount).toFixed(1) : '0.0';
-  const ret2026_2027 = enriched.filter(x => x.pYear >= 2026 && x.pYear <= 2027).length;
-  const ret5Yr = enriched.filter(x => x.pYear >= 2026 && x.pYear <= 2031).length;
-  const ret10Yr = enriched.filter(x => x.pYear >= 2026 && x.pYear <= 2035).length;
-
-  const badgeEl = document.getElementById('retirementTotalBadge');
-  if (badgeEl) {
-    badgeEl.textContent = `${ret5Yr} Pensiun (2026–2031) · ${bup60Count} BUP 60 Thn`;
-  }
-
-  // Build SVG bar chart for years 2026..2037
-  const chartYears = [];
-  for (let y = 2026; y <= 2037; y++) chartYears.push(y);
-  const maxYrCount = Math.max(...chartYears.map(y => byYear[y] || 0), 1);
-  const isDark = state.theme === 'dark';
-  const txtCol = isDark ? '#cbd5e1' : '#334155';
-  const mutCol = isDark ? '#94a3b8' : '#64748b';
-
-  const barW = 42;
-  const gap = 16;
-  const svgW = chartYears.length * (barW + gap) + 40;
-  const chartH = 145;
-
-  const barsSvg = chartYears.map((y, idx) => {
-    const val = byYear[y] || 0;
-    const h = Math.max((val / maxYrCount) * (chartH - 32), val > 0 ? 8 : 2);
-    const x = 24 + idx * (barW + gap);
-    const yPos = chartH - h;
-    const isSel = st.selectedYear === y;
-    const fill = isSel ? '#0f766e' : (y <= 2027 ? '#ef4444' : (y <= 2031 ? '#f59e0b' : '#0d9488'));
-    return `
-      <g class="ret-year-bar" onclick="retToggleYear(${y})">
-        <title>Tahun ${y}: ${val} pegawai pensiun (klik untuk filter)</title>
-        <rect x="${x}" y="${yPos}" width="${barW}" height="${h}" rx="5" fill="${fill}" opacity="${st.selectedYear && !isSel ? '0.4' : '1'}" />
-        <text x="${x + barW / 2}" y="${yPos - 5}" text-anchor="middle" font-size="11" font-weight="800" fill="${txtCol}">${val}</text>
-        <text x="${x + barW / 2}" y="${chartH + 16}" text-anchor="middle" font-size="10.5" font-weight="${isSel ? '800' : '600'}" fill="${isSel ? '#0d9488' : mutCol}">${y}</text>
-      </g>
-    `;
-  }).join('');
-
-  // Filter table rows
-  const q = String(st.search || '').trim().toLowerCase();
-  let list = enriched.filter(x => {
-    if (st.selectedYear) {
-      if (x.pYear !== st.selectedYear) return false;
-    } else if (st.horizon !== 'all') {
-      const maxY = 2026 + parseInt(st.horizon, 10);
-      if (x.pYear > maxY) return false;
-    }
-    if (q) {
-      const hay = `${x.nama} ${x.unit} ${x.pend} ${x.status} ${x.pensiun}`.toLowerCase();
-      if (!hay.includes(q)) return false;
-    }
-    return true;
-  }).sort((a, b) => (a.pensiunIso || '9999').localeCompare(b.pensiunIso || '9999') || a.nama.localeCompare(b.nama));
-
-  const displayLimit = 60;
-  const shown = list.slice(0, displayLimit);
-
-  const wasFocused = document.activeElement && document.activeElement.id === 'retSearchInput';
-  const selStart = wasFocused ? document.activeElement.selectionStart : null;
-  const selEnd = wasFocused ? document.activeElement.selectionEnd : null;
-
-  container.innerHTML = `
-    <div class="pk-infog-wrap">
-      <!-- KPI Strip Pensiun -->
-      <div class="pk-infog-kpi-grid">
-        <div class="pk-infog-kpi">
-          <div class="pk-infog-kpi-top"><span>Pensiun 2026–2027</span><span class="pk-infog-dot" style="background:#ef4444;"></span></div>
-          <div class="pk-infog-kpi-val">${ret2026_2027}</div>
-          <div class="pk-infog-kpi-track"><div class="pk-infog-kpi-fill" style="width:${Math.min(100, (ret2026_2027 / (roster.length || 1)) * 100 * 10)}%; background:#ef4444;"></div></div>
-          <div class="pk-infog-kpi-sub">Prioritas segera suksesi &amp; regenerasi</div>
-        </div>
-        <div class="pk-infog-kpi">
-          <div class="pk-infog-kpi-top"><span>Pensiun 5 Tahun (2026–2031)</span><span class="pk-infog-dot" style="background:#f59e0b;"></span></div>
-          <div class="pk-infog-kpi-val">${ret5Yr}</div>
-          <div class="pk-infog-kpi-track"><div class="pk-infog-kpi-fill" style="width:${((ret5Yr / (roster.length || 1)) * 100).toFixed(1)}%; background:#f59e0b;"></div></div>
-          <div class="pk-infog-kpi-sub">${((ret5Yr / (roster.length || 1)) * 100).toFixed(1)}% dari total 717 tenaga</div>
-        </div>
-        <div class="pk-infog-kpi">
-          <div class="pk-infog-kpi-top"><span>Pensiun 10 Tahun (2026–2035)</span><span class="pk-infog-dot" style="background:#0d9488;"></span></div>
-          <div class="pk-infog-kpi-val">${ret10Yr}</div>
-          <div class="pk-infog-kpi-track"><div class="pk-infog-kpi-fill" style="width:${((ret10Yr / (roster.length || 1)) * 100).toFixed(1)}%; background:#0d9488;"></div></div>
-          <div class="pk-infog-kpi-sub">${((ret10Yr / (roster.length || 1)) * 100).toFixed(1)}% proyeksi 1 dekade ke depan</div>
-        </div>
-        <div class="pk-infog-kpi">
-          <div class="pk-infog-kpi-top"><span>Rata-rata Masa Kerja ASN</span><span class="pk-infog-dot" style="background:#0284c7;"></span></div>
-          <div class="pk-infog-kpi-val">${avgMasaKerja} <span style="font-size:0.85rem; font-weight:600;">thn</span></div>
-          <div class="pk-infog-kpi-track"><div class="pk-infog-kpi-fill" style="width:100%; background:#0284c7;"></div></div>
-          <div class="pk-infog-kpi-sub">${asnCount} ASN bertMT · ${bup60Count} BUP 60 thn (Madya)</div>
-        </div>
-      </div>
-
-      <!-- Grafik Proyeksi per Tahun (2026-2037) -->
-      <div class="pk-infog-panel">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.5rem;">
-          <div>
-            <div class="pk-infog-panel-title">Grafik Jumlah Pegawai Pensiun per Tahun (2026–2037)</div>
-            <div class="pk-infog-panel-sub">Klik salah satu batang tahun untuk menyaring daftar pegawai di bawah · Merah: 2026–2027, Kuning: 2028–2031, Hijau: 2032–2037</div>
-          </div>
-          ${st.selectedYear ? `<button type="button" class="pk-chip active" onclick="retToggleYear(${st.selectedYear})">Filter Tahun ${st.selectedYear} ×</button>` : ''}
-        </div>
-        <div style="width:100%; overflow-x:auto;">
-          <svg width="100%" height="180" viewBox="0 0 ${svgW} 175" preserveAspectRatio="xMidYMid meet" style="min-width:560px;">
-            <line x1="16" y1="${chartH}" x2="${svgW - 16}" y2="${chartH}" stroke="${isDark ? '#334155' : '#e2e8f0'}" stroke-width="1.5" />
-            ${barsSvg}
-          </svg>
-        </div>
-      </div>
-
-      <!-- Filter & Tabel Daftar Pegawai Pensiun -->
-      <div class="pk-infog-controls">
-        <div class="pk-infog-chips-row">
-          <div class="pk-infog-chips">
-            <button type="button" class="pk-chip ${!st.selectedYear && st.horizon === '1' ? 'active' : ''}" onclick="retSetHorizon('1')">2026–2027 (${ret2026_2027})</button>
-            <button type="button" class="pk-chip ${!st.selectedYear && st.horizon === '3' ? 'active' : ''}" onclick="retSetHorizon('3')">≤ 3 Tahun (2026–2029)</button>
-            <button type="button" class="pk-chip ${!st.selectedYear && st.horizon === '5' ? 'active' : ''}" onclick="retSetHorizon('5')">≤ 5 Tahun (2026–2031 · ${ret5Yr})</button>
-            <button type="button" class="pk-chip ${!st.selectedYear && st.horizon === '10' ? 'active' : ''}" onclick="retSetHorizon('10')">≤ 10 Tahun (2026–2036)</button>
-            <button type="button" class="pk-chip ${!st.selectedYear && st.horizon === 'all' ? 'active' : ''}" onclick="retSetHorizon('all')">Semua (${roster.length})</button>
-          </div>
-          <input type="text" id="retSearchInput" class="pk-infog-input" style="max-width:280px;" placeholder="Cari nama, unit, pendidikan..." value="${escapeInfogHtml(st.search)}" oninput="retSetSearch(this.value)" />
-        </div>
-      </div>
-
-      <div class="pk-heat-wrap">
-        <table class="pk-heat-table">
-          <thead>
-            <tr>
-              <th style="width:36px;">#</th>
-              <th>Nama &amp; Profesi</th>
-              <th>Unit Kerja</th>
-              <th>Pendidikan</th>
-              <th>Status &amp; Est. Golongan</th>
-              <th>TMT ASN (Masa Kerja)</th>
-              <th class="center">BUP</th>
-              <th class="right">Tgl Pensiun &amp; Sisa</th>
-            </tr>
-          </thead>
-          <tbody>
-            ${shown.length ? shown.map((p, idx) => {
-              const badgeCls = p.remMonths <= 18 ? 'ret-badge-soon' : (p.remMonths <= 60 ? 'ret-badge-mid' : 'ret-badge-ok');
-              return `
-                <tr>
-                  <td style="font-family:var(--font-mono); color:var(--text-muted);">${idx + 1}</td>
-                  <td>
-                    <div style="font-weight:700; color:var(--text-main);">${escapeInfogHtml(p.nama)}</div>
-                    <div style="font-size:0.72rem; color:var(--text-muted);">${escapeInfogHtml(p.kat)} · ${escapeInfogHtml(p.jk || '-')}</div>
-                  </td>
-                  <td style="font-size:0.78rem; font-weight:600;">${escapeInfogHtml(p.unit)}</td>
-                  <td style="font-size:0.77rem;">${escapeInfogHtml(p.pend || '-')}</td>
-                  <td>
-                    <div style="font-size:0.77rem; font-weight:700;">${escapeInfogHtml(p.status)}</div>
-                    <div style="font-size:0.71rem; color:var(--text-muted);">${escapeInfogHtml(p.pangkatEst || '-')}</div>
-                  </td>
-                  <td style="font-size:0.76rem; font-family:var(--font-mono);">
-                    ${p.tmt ? `${escapeInfogHtml(p.tmt)}<div style="font-family:var(--font-sans); font-size:0.71rem; color:var(--text-muted);">${escapeInfogHtml(p.masaKerjaStr)}</div>` : '<span style="color:var(--text-muted);">- (BLUD)</span>'}
-                  </td>
-                  <td class="center" style="font-family:var(--font-mono); font-weight:700;">${p.bup || 58} thn</td>
-                  <td class="right">
-                    <div style="font-weight:700; font-size:0.78rem;">${escapeInfogHtml(p.pensiun || '-')}</div>
-                    <span class="${badgeCls}">${escapeInfogHtml(p.sisaStr)}</span>
-                  </td>
-                </tr>
-              `;
-            }).join('') : `<tr><td colspan="8" style="text-align:center; padding:1.5rem; color:var(--text-muted);">Tidak ada pegawai yang cocok dengan filter saat ini.</td></tr>`}
-          </tbody>
-        </table>
-      </div>
-
-      <div class="pk-infog-footer">
-        <span>Menampilkan <strong>${shown.length}</strong>${list.length > displayLimit ? ` dari ${list.length}` : ''} pegawai${st.selectedYear ? ` pensiun tahun ${st.selectedYear}` : ''}.</span>
-        <span>BUP 58 tahun (Terampil/Ahli Pertama–Muda/BLUD) &amp; BUP 60 tahun (Ahli Madya / Gol. IV · 32 PNS) sesuai data kepegawaian 23 Nov 2026.</span>
-      </div>
-    </div>
-  `;
-
-  if (wasFocused) {
-    const inp = document.getElementById('retSearchInput');
-    if (inp) {
-      inp.focus();
-      if (selStart !== null && selEnd !== null) {
-        inp.setSelectionRange(selStart, selEnd);
-      }
-    }
-  }
-}
-
 // 4. Chart Distribusi Pendidikan Terakhir (717 Tenaga)
 function renderEducationDistributionChart() {
   const container = document.getElementById('chartEducationDist');
@@ -4648,7 +4403,7 @@ function renderEducationDistributionChart() {
 
   const maxVal = Math.max(...Object.values(counts), 1);
   const sarjanaUp = (counts['S2 / Magister'] || 0) + (counts['Profesi Ners'] || 0) + (counts['Profesi Bidan'] || 0) +
-                    (counts['S1 / D-IV Keperawatan'] || 0) + (counts['S1 / D-IV Kebidanan'] || 0);
+    (counts['S1 / D-IV Keperawatan'] || 0) + (counts['S1 / D-IV Kebidanan'] || 0);
   const vokasi = (counts['D-III Keperawatan'] || 0) + (counts['D-III Kebidanan'] || 0);
   const pct = (v) => ((v / total) * 100).toFixed(1);
 
@@ -4753,16 +4508,16 @@ window._retState = window._retState || {
   search: ''
 };
 
-window.retSetHorizon = function(h) {
+window.retSetHorizon = function (h) {
   window._retState.horizon = h;
   window._retState.selectedYear = null;
   renderRetirementProjectionChart();
 };
-window.retToggleYear = function(yr) {
+window.retToggleYear = function (yr) {
   window._retState.selectedYear = (window._retState.selectedYear === yr) ? null : yr;
   renderRetirementProjectionChart();
 };
-window.retSetSearch = function(q) {
+window.retSetSearch = function (q) {
   window._retState.search = q;
   renderRetirementProjectionChart();
 };
@@ -4851,7 +4606,8 @@ function renderRetirementProjectionChart() {
     `;
   }).join('');
 
-  // Filter table rows
+  // Filter table rows (nama tenaga pensiun hanya dapat dicari & dilihat oleh akun Pengurus Komite)
+  const canSeeRetNames = isKomiteAdminUser();
   const q = String(st.search || '').trim().toLowerCase();
   let list = enriched.filter(x => {
     if (st.selectedYear) {
@@ -4861,7 +4617,10 @@ function renderRetirementProjectionChart() {
       if (x.pYear > maxY) return false;
     }
     if (q) {
-      const hay = `${x.nama} ${x.unit} ${x.pend} ${x.status} ${x.pensiun}`.toLowerCase();
+      const hay = (canSeeRetNames
+        ? `${x.nama} ${x.unit} ${x.pend} ${x.status} ${x.pensiun}`
+        : `${x.unit} ${x.pend} ${x.status} ${x.pensiun}`
+      ).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
@@ -4931,7 +4690,7 @@ function renderRetirementProjectionChart() {
             <button type="button" class="pk-chip ${!st.selectedYear && st.horizon === '10' ? 'active' : ''}" onclick="retSetHorizon('10')">≤ 10 Tahun (2026–2036)</button>
             <button type="button" class="pk-chip ${!st.selectedYear && st.horizon === 'all' ? 'active' : ''}" onclick="retSetHorizon('all')">Semua (${roster.length})</button>
           </div>
-          <input type="text" id="retSearchInput" class="pk-infog-input" style="max-width:280px;" placeholder="Cari nama, unit, pendidikan..." value="${escapeInfogHtml(st.search)}" oninput="retSetSearch(this.value)" />
+          <input type="text" id="retSearchInput" class="pk-infog-input" style="max-width:280px;" placeholder="${canSeeRetNames ? 'Cari nama, unit, pendidikan...' : 'Cari unit, pendidikan, status...'}" value="${escapeInfogHtml(st.search)}" oninput="retSetSearch(this.value)" />
         </div>
       </div>
 
@@ -4951,12 +4710,12 @@ function renderRetirementProjectionChart() {
           </thead>
           <tbody>
             ${shown.length ? shown.map((p, idx) => {
-              const badgeCls = p.remMonths <= 18 ? 'ret-badge-soon' : (p.remMonths <= 60 ? 'ret-badge-mid' : 'ret-badge-ok');
-              return `
+    const badgeCls = p.remMonths <= 18 ? 'ret-badge-soon' : (p.remMonths <= 60 ? 'ret-badge-mid' : 'ret-badge-ok');
+    return `
                 <tr>
                   <td style="font-family:var(--font-mono); color:var(--text-muted);">${idx + 1}</td>
                   <td>
-                    <div style="font-weight:700; color:var(--text-main);">${escapeInfogHtml(p.nama)}</div>
+                    <div style="font-weight:700; color:${canSeeRetNames ? 'var(--text-main)' : 'var(--text-muted)'};">${canSeeRetNames ? escapeInfogHtml(p.nama) : '<i class="fa-solid fa-lock" style="font-size:0.72rem; margin-right:5px;"></i>Terlindungi (Khusus Pengurus Komite)'}</div>
                     <div style="font-size:0.72rem; color:var(--text-muted);">${escapeInfogHtml(p.kat)} · ${escapeInfogHtml(p.jk || '-')}</div>
                   </td>
                   <td style="font-size:0.78rem; font-weight:600;">${escapeInfogHtml(p.unit)}</td>
@@ -4975,13 +4734,13 @@ function renderRetirementProjectionChart() {
                   </td>
                 </tr>
               `;
-            }).join('') : `<tr><td colspan="8" style="text-align:center; padding:1.5rem; color:var(--text-muted);">Tidak ada pegawai yang cocok dengan filter saat ini.</td></tr>`}
+  }).join('') : `<tr><td colspan="8" style="text-align:center; padding:1.5rem; color:var(--text-muted);">Tidak ada pegawai yang cocok dengan filter saat ini.</td></tr>`}
           </tbody>
         </table>
       </div>
 
       <div class="pk-infog-footer">
-        <span>Menampilkan <strong>${shown.length}</strong>${list.length > displayLimit ? ` dari ${list.length}` : ''} pegawai${st.selectedYear ? ` pensiun tahun ${st.selectedYear}` : ''}.</span>
+        <span>Menampilkan <strong>${shown.length}</strong>${list.length > displayLimit ? ` dari ${list.length}` : ''} pegawai${st.selectedYear ? ` pensiun tahun ${st.selectedYear}` : ''}.${canSeeRetNames ? '' : ' <em>(Nama tenaga yang akan pensiun hanya terlihat oleh akun Pengurus Komite Keperawatan.)</em>'}</span>
         <span>BUP 58 tahun (Terampil/Ahli Pertama–Muda/BLUD) &amp; BUP 60 tahun (Ahli Madya / Gol. IV · 32 PNS) sesuai data kepegawaian 23 Nov 2026.</span>
       </div>
     </div>
@@ -6616,12 +6375,12 @@ function parseIndonesianDateToYMD(str) {
   if (!str) return '2028-11-20';
   const clean = String(str).trim();
   if (/^\d{4}-\d{2}-\d{2}$/.test(clean)) return clean;
-  
+
   const months = {
     januari: '01', februari: '02', maret: '03', april: '04', mei: '05', juni: '06',
     juli: '07', agustus: '08', september: '09', oktober: '10', november: '11', desember: '12'
   };
-  
+
   const m = clean.match(/(\d{1,2})\s+([a-zA-Z]+)\s+(\d{4})/);
   if (m) {
     const d = m[1].padStart(2, '0');
@@ -6780,7 +6539,7 @@ function onCvAreaKlinisChange(areaVal) {
 function getActiveCvMasterData() {
   const getElVal = id => document.getElementById(id)?.value?.trim() || '';
   const stored = state.cvData || (window.KOMITE_DATA?.sampleCv?.perawat || {});
-  
+
   const nama = getElVal('cvNama') || stored.nama || '';
   const nip = getElVal('cvNip') || stored.nip || '';
   const ttl = getElVal('cvTtl') || stored.ttl || '';
@@ -7993,7 +7752,7 @@ function load10ActionsForRumpun(rumpunKey) {
 function renderRowQuickSelectOptions(currentVal) {
   const currentRumpun = document.getElementById('selectRumpunWhiteBook')?.value;
   let html = '';
-  
+
   if (currentRumpun && WHITE_BOOK_RUMPUN_10_ACTIONS[currentRumpun]) {
     const rumpunObj = WHITE_BOOK_RUMPUN_10_ACTIONS[currentRumpun];
     html += `<optgroup label="Tindakan Rumpun Aktif: ${escapeHtml(rumpunObj.title)}">`;
@@ -8563,10 +8322,10 @@ function renderWhiteBookCatalog(cat = 'all', query = '') {
       if (catLower === 'bidan') return itemCat.includes('bidan') || itemCat.includes('maternitas') || itemCat.includes('kebidanan') || itemCat.includes('vk');
       if (catLower === 'lainnya') {
         return !itemCat.includes('generalis') && !itemCat.includes('dasar') &&
-               !itemCat.includes('kmb') && !itemCat.includes('bedah') &&
-               !itemCat.includes('igd') && !itemCat.includes('icu') &&
-               !itemCat.includes('kardio') && !itemCat.includes('anak') &&
-               !itemCat.includes('bidan');
+          !itemCat.includes('kmb') && !itemCat.includes('bedah') &&
+          !itemCat.includes('igd') && !itemCat.includes('icu') &&
+          !itemCat.includes('kardio') && !itemCat.includes('anak') &&
+          !itemCat.includes('bidan');
       }
       return itemCat.includes(catLower);
     });
@@ -8584,10 +8343,10 @@ function renderWhiteBookCatalog(cat = 'all', query = '') {
 
   if (matches.length === 0) {
     const wasSearchFocused = document.activeElement && document.activeElement.id === 'pkInfogSearchInput';
-  const searchSelStart = wasSearchFocused ? document.activeElement.selectionStart : null;
-  const searchSelEnd = wasSearchFocused ? document.activeElement.selectionEnd : null;
+    const searchSelStart = wasSearchFocused ? document.activeElement.selectionStart : null;
+    const searchSelEnd = wasSearchFocused ? document.activeElement.selectionEnd : null;
 
-  container.innerHTML = `
+    container.innerHTML = `
       <div style="grid-column: 1 / -1; padding: 2.5rem 1rem; text-align: center; color: var(--text-muted);">
         <i class="fa-solid fa-magnifying-glass" style="font-size: 2rem; color: #cbd5e1; margin-bottom: 0.75rem; display: block;"></i>
         <div style="font-size: 0.95rem; font-weight: 600; color: var(--text-main);">Tidak ada tindakan yang sesuai dengan kriteria</div>
@@ -9358,13 +9117,13 @@ function handleSuratPermohonanSubmit(e) {
 
   updateAlurStepStatus();
   closeModal('modalSuratPermohonan');
-  
+
   // Buka pratinjau surat hasil isian
   previewSuratKredensialHVS('filled');
 
   // Rekam notifikasi administrasi ke komitekeperawatanrsds2023@gmail.com & komitekeperawatanrsds2023@gmail.com
   const adminSubject = `[PERMOHONAN KREDENSIAL] ${nama} (${jenjang} - ${unit})`;
-  const adminBody = 
+  const adminBody =
     `Kepada Yth.\n` +
     `1. Sekretariat Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n\n` +
     `Dengan hormat,\n` +
@@ -9373,7 +9132,7 @@ function handleSuratPermohonanSubmit(e) {
     `• NIP / NIK       : ${jenisNip !== 'NIP' ? jenisNip + '. ' : ''}${nip}\n` +
     `• Unit Kerja      : ${unit}\n` +
     `• Jenjang Klinis  : ${jenjang}\n` +
-    `• Tanggal         : ${new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'})}\n` +
+    `• Tanggal         : ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}\n` +
     `• Status Berkas   : Lembar Surat Permohonan 3 Halaman telah siap untuk diunduh dan ditandatangani mandiri.\n\n` +
     `Saluran Notifikasi Terhubung:\n` +
     `Tujuan Email Resmi: komitekeperawatanrsds2023@gmail.com\n\n` +
@@ -10069,8 +9828,8 @@ function simpanUploadSurat(e) {
 
   // Masukkan permohonan ke riwayat usulan kredensialing
   const regNumber = `KRED/RSUD-DS/2026/${String(Math.floor(100 + Math.random() * 900))}`;
-  const nowFormatted = new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}) + ', ' + new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'}) + ' WIB';
-  
+  const nowFormatted = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
+
   let appItem = (state.credentialApplications || []).find(a => a.nip === nip || a.nama === pemohon);
   if (!appItem) {
     appItem = {
@@ -10139,7 +9898,7 @@ function simpanUploadSurat(e) {
 
   // Rekam dan kirim notifikasi resmi ke email Komite & Sekretaris
   const adminSubject = `[PERMOHONAN KREDENSIALING RESMI TERKIRIM] ${pemohon} (${jenjang} - ${unit}) - 6 Tahap Lengkap`;
-  const adminBody = 
+  const adminBody =
     `Kepada Yth.\n` +
     `1. Sekretariat Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n\n` +
     `PEMBERITAHUAN PENGAJUAN KREDENSIALING LENGKAP (6 TAHAP SELESAI):\n\n` +
@@ -10170,7 +9929,7 @@ function simpanUploadSurat(e) {
     `E. DISPOSISI TINDAK LANJUT:\n` +
     `   • Status Berkas      : Menunggu Verifikasi Berkas Subkomite & Telaah Mitra Bestari\n` +
     `   • Reviewer Asesor    : Tim Mitra Bestari Subkomite Kredensial\n` +
-    `   • Tanggal Pengiriman : ${new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'})} ${new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'})} WIB\n\n` +
+    `   • Tanggal Pengiriman : ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })} ${new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' })} WIB\n\n` +
     `Seluruh proses permohonan telah selesai dengan terkirimnya permohonan kredensialing beserta kelengkapannya melalui sistem dan email resmi Komite Keperawatan RSUD dr. Soedarso.\n\n` +
     `Portal Komite Keperawatan RSUD dr. Soedarso Pontianak\n` +
     `https://yadhie28.github.io/komite-keperawatan-soedarso/`;
@@ -10281,10 +10040,10 @@ function renderKredensialTrackerVisual(query) {
   // 1. Jika Belum Login atau Mode Guest / Publik
   if (!state.currentUser || state.currentUser.role === 'guest') {
     const wasSearchFocused = document.activeElement && document.activeElement.id === 'pkInfogSearchInput';
-  const searchSelStart = wasSearchFocused ? document.activeElement.selectionStart : null;
-  const searchSelEnd = wasSearchFocused ? document.activeElement.selectionEnd : null;
+    const searchSelStart = wasSearchFocused ? document.activeElement.selectionStart : null;
+    const searchSelEnd = wasSearchFocused ? document.activeElement.selectionEnd : null;
 
-  container.innerHTML = `
+    container.innerHTML = `
       <div style="background: var(--bg-card); border: 1.5px dashed #cbd5e1; border-radius: var(--radius-lg); padding: 2.25rem 1.5rem; text-align: center; margin-top: 1rem;">
         <div style="width: 54px; height: 54px; border-radius: 50%; background: rgba(220, 38, 38, 0.1); color: #dc2626; display: flex; align-items: center; justify-content: center; font-size: 1.5rem; margin: 0 auto 0.75rem;">
           <i class="fa-solid fa-user-lock"></i>
@@ -10339,8 +10098,8 @@ function renderKredensialTrackerVisual(query) {
   } else {
     // 3. Jika Admin Komite
     if (query) {
-      nurse = state.nurses.find(n => 
-        n.name.toLowerCase().includes(query.toLowerCase()) || 
+      nurse = state.nurses.find(n =>
+        n.name.toLowerCase().includes(query.toLowerCase()) ||
         n.nip.toLowerCase().includes(query.toLowerCase())
       );
     }
@@ -10633,7 +10392,7 @@ function viewNurseDetail(nurseId) {
   const avatar = nurse.avatar || 'https://images.unsplash.com/photo-1594824813589-4a0b271d50c1?w=150&auto=format&fit=crop&q=80';
 
   const canSeeFull = canViewFullData(nurse) || state.privacyModeRevealed;
-  const nipDisplay = canSeeFull ? nurse.nip : maskNip(nurse.nip);
+  const nipDisplay = (!canSeeFull || isNikIdentifier(nurse)) ? maskNip(nurse.nip) : nurse.nip;
   const strDisplay = canSeeFull ? nurse.strNumber : maskStr(nurse.strNumber);
 
   if (modalBody) {
@@ -10953,7 +10712,7 @@ function viewAdminNotifDetail(notifId) {
  */
 function testSendAdminEmailPing() {
   const testSubject = `[UJI KONEKSI SISTEM] Notifikasi Administrasi Komite Keperawatan RSUD dr. Soedarso`;
-  const testBody = 
+  const testBody =
     `Kepada Yth.\n` +
     `1. Sekretariat Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n\n` +
     `UJI KONEKSI SISTEM NOTIFIKASI ADMINISTRASI:\n\n` +
@@ -11003,7 +10762,7 @@ function openQuickAdminEmailDispatch(type) {
   };
 
   const subject = `[PERMOHONAN KREDENSIAL] ${applicant.nama} (${applicant.jenjang} - ${applicant.unit})`;
-  const bodyText = 
+  const bodyText =
     `Kepada Yth.\n` +
     `1. Sekretariat Komite Keperawatan RSUD dr. Soedarso (komitekeperawatanrsds2023@gmail.com)\n\n` +
     `Dengan hormat,\n` +
@@ -11012,7 +10771,7 @@ function openQuickAdminEmailDispatch(type) {
     `• NIP / NIK       : ${applicant.nip}\n` +
     `• Unit Kerja      : ${applicant.unit}\n` +
     `• Jenjang PK      : ${applicant.jenjang}\n` +
-    `• Tanggal Pengajuan: ${new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'})}\n` +
+    `• Tanggal Pengajuan: ${new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' })}\n` +
     `• Status Berkas   : Surat Permohonan 3 Halaman telah diterbitkan dan siap ditandatangani mandiri.\n\n` +
     `Mohon untuk dicatat pada buku register administrasi Sekretariat Komite Keperawatan.\n\n` +
     `Salam hormat,\n` +
@@ -11081,7 +10840,7 @@ function getWorkflowNotificationsForUser(user = state.currentUser) {
     return all.filter(n => n.category === 'kredensial');
   }
 
-  return all.filter(n => 
+  return all.filter(n =>
     n.category === 'pemilihan' ||
     (n.targetAccounts && n.targetAccounts.includes(uName)) ||
     (n.applicantName && n.applicantName.toLowerCase().includes((user.name || '').toLowerCase()))
@@ -11438,7 +11197,7 @@ function navigateToWorkflowDoc(category, docId) {
     }, 350);
     return;
   }
-  
+
   switchTab(category);
 
   setTimeout(() => {
@@ -11498,8 +11257,8 @@ function openVerifikasiBerkasSubkomite(appId = 'KRED-2026-001') {
     elStatus.textContent = app.status;
     elStatus.className = 'badge-app-status ' + (
       app.status === 'Proses Telaah Mitra Bestari' ? 'status-mitra-bestari' :
-      app.status === 'Disetujui Penuh' || app.status.includes('Selesai') ? 'status-selesai' :
-      app.status === 'Perlu Revisi' || app.status.includes('Perbaikan') ? 'status-revisi' : 'status-subkomite'
+        app.status === 'Disetujui Penuh' || app.status.includes('Selesai') ? 'status-selesai' :
+          app.status === 'Perlu Revisi' || app.status.includes('Perbaikan') ? 'status-revisi' : 'status-subkomite'
     );
   }
   if (elNip) elNip.textContent = app.nip || '-';
@@ -11594,7 +11353,7 @@ function simpanTanggapanVerifikasiSubkomite(event) {
   const catatanTelaah = elCatatan ? elCatatan.value.trim() : 'Berkas memenuhi syarat verifikasi subkomite.';
   const verifNama = elVerifNama ? elVerifNama.value : (state.currentUser?.name || 'Verifikator Subkomite');
   const verifNip = elVerifNip ? elVerifNip.value : (state.currentUser?.nip || '-');
-  const nowFormatted = new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}) + ', ' + new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'}) + ' WIB';
+  const nowFormatted = new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }) + ', ' + new Date().toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' }) + ' WIB';
 
   // 1. Update data permohonan kredensialing di state
   app.status = selectedStatus;
@@ -11721,7 +11480,7 @@ function demoWorkflowLogin(username) {
 function openPreviewRkkModal() {
   const applicantBadge = document.getElementById('previewRkkApplicantBadge');
   const banner = document.getElementById('previewRkkSuccessBanner');
-  
+
   const nama = document.getElementById('formNama')?.value.trim() || state.currentApplicant?.nama || '';
   if (applicantBadge) applicantBadge.textContent = nama;
   if (banner) banner.style.display = 'block';
@@ -11759,14 +11518,14 @@ function togglePreviewRkkMode() {
 
 function generateRkkHVS(mode) {
   const isBlank = (mode === 'blank');
-  
+
   const nama = isBlank ? '....................................................................' : (document.getElementById('formNama')?.value.trim() || state.currentApplicant?.nama || '');
   const nip = isBlank ? '....................................................................' : (document.getElementById('formNip')?.value.trim() || state.currentApplicant?.nip || '-');
   const jenjang = isBlank ? '....................................................................' : (document.getElementById('formJenjang')?.value || state.currentApplicant?.jenjang || '-');
   const unit = isBlank ? '....................................................................' : (document.getElementById('formUnit')?.value || state.currentApplicant?.unit || '-');
   const str = isBlank ? '....................................................................' : (document.getElementById('formStr')?.value.trim() || state.currentApplicant?.str || '-');
   const strExp = isBlank ? '........................' : (document.getElementById('formStrExpiry')?.value || '-');
-  
+
   const areaSelect = document.getElementById('formAreaKlinis');
   const areaKey = areaSelect?.value || 'kmb_medikal_pk3';
   const areaName = isBlank ? '....................................................................' : (areaSelect?.options[areaSelect.selectedIndex]?.text || getAreaDisplayName(areaKey, jenjang));
@@ -11782,7 +11541,7 @@ function generateRkkHVS(mode) {
   const tier3Actions = allActions.filter(a => a.jenjangLevel === 'PK III');
   const tier4Actions = allActions.filter(a => a.jenjangLevel === 'PK IV');
   const tier5Actions = allActions.filter(a => a.jenjangLevel === 'PK V');
-  const pmbActions   = allActions.filter(a => a.jenjangLevel === 'PMB');
+  const pmbActions = allActions.filter(a => a.jenjangLevel === 'PMB');
 
   // Hitung total halaman dokumen
   let totalPages = 3;
@@ -12214,7 +11973,7 @@ function syncPsvFromApplicant() {
   const nama = applicant.nama || cv.nama || document.getElementById('suratNama')?.value || document.getElementById('formNama')?.value || samplePsv.nama;
   const nip = applicant.nip || cv.nip || document.getElementById('suratNip')?.value || document.getElementById('formNip')?.value || samplePsv.nip;
   const unit = applicant.unit || cv.unit || document.getElementById('suratUnit')?.value || document.getElementById('formUnit')?.value || samplePsv.unit;
-  
+
   let pendidikan = samplePsv.pendidikan;
   if (cv.pendidikan && cv.pendidikan.length > 0) {
     const lastEdu = cv.pendidikan.filter(e => e.institusi).pop();
@@ -13374,8 +13133,8 @@ function renderKakapStaffGrid(filterQuery = '') {
     const isKaRu = s.kategori === 'KaRu';
     const isKaTim = s.kategori === 'KaTim';
     const badgeColor = isKaRu ? 'background: rgba(245, 158, 11, 0.25); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.4);' :
-                       isKaTim ? 'background: rgba(56, 189, 248, 0.25); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);' :
-                       'background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);';
+      isKaTim ? 'background: rgba(56, 189, 248, 0.25); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.4);' :
+        'background: rgba(16, 185, 129, 0.2); color: #6ee7b7; border: 1px solid rgba(16, 185, 129, 0.35);';
 
     html += `
       <div class="kakap-staff-card" onclick="selectKakapStaff('${s.cleanNip}', '${s.username}', this)" data-nip="${s.cleanNip}">
@@ -13464,9 +13223,9 @@ async function handleUnifiedPortalLogin(e) {
           if (typeof syncApplicantToCvMaster === 'function') {
             syncApplicantToCvMaster(state.currentUser);
           }
-        } catch (_) {}
-        try { renderAllViews(); } catch (_) {}
-        try { updateWorkflowNotificationUI(); } catch (_) {}
+        } catch (_) { }
+        try { renderAllViews(); } catch (_) { }
+        try { updateWorkflowNotificationUI(); } catch (_) { }
 
         const curHash = (window.location.hash || '').replace('#', '').trim().toLowerCase();
         if (curHash === 'evoting' || curHash === 'pemilihan') {
@@ -13551,7 +13310,7 @@ function handleGatewayLogin(e, roleType) {
 
 function loginAsGuest() {
   state.currentUser = null;
-  try { localStorage.removeItem('komite_auth_user'); } catch (_) {}
+  try { localStorage.removeItem('komite_auth_user'); } catch (_) { }
   showPortalGateway();
   showToast('Silakan masuk menggunakan NIP / NIPPPK / NIK (tanpa spasi) & kata sandi Anda.', 'info');
 }
@@ -13566,7 +13325,7 @@ async function logoutToPortal(customMessage = '') {
   localStorage.removeItem('komite_auth_user');
   updateAuthUI();
   showPortalGateway();
-  try { renderAllViews(); } catch (_) {}
+  try { renderAllViews(); } catch (_) { }
   if (customMessage) {
     showToast(customMessage, 'error');
   } else {
@@ -14047,7 +13806,7 @@ function getMergedPegawaiDataset() {
     if (cleanId && cleanId !== '-' && seenIds.has(cleanId)) return;
     const cname = normalizeCariName(n.name);
     const isBidan = String(n.profession || n.jenjangKlinis || n.pkLevel || '').toLowerCase().includes('bidan') ||
-                    String(n.pkLevel || '').toUpperCase().startsWith('BP');
+      String(n.pkLevel || '').toUpperCase().startsWith('BP');
     merged.push({
       id: String(n.nip || '-'),
       cleanId,
@@ -14530,7 +14289,7 @@ function syncDynamicPortalCounts() {
         el.textContent = String(map[key]);
       }
     });
-  } catch (_) {}
+  } catch (_) { }
 }
 document.addEventListener('DOMContentLoaded', () => {
   syncDynamicPortalCounts();
@@ -14586,7 +14345,7 @@ function runLocalStorageSchemaMigration() {
           const cleaned = arr.filter(item => !isDummyRecord(item));
           localStorage.setItem(k, JSON.stringify(cleaned));
         }
-      } catch (_) {}
+      } catch (_) { }
     });
 
     ['komite_cv_data', 'komite_applicant_data'].forEach((k) => {
@@ -14595,7 +14354,7 @@ function runLocalStorageSchemaMigration() {
       try {
         const obj = JSON.parse(raw);
         if (isDummyRecord(obj)) localStorage.removeItem(k);
-      } catch (_) {}
+      } catch (_) { }
     });
 
     // Bersihkan kunci simulasi E-Voting lokal bila pemilihan resmi belum aktif
@@ -14606,6 +14365,6 @@ function runLocalStorageSchemaMigration() {
     }
 
     localStorage.setItem(SCHEMA_KEY, TARGET_VER);
-  } catch (_) {}
+  } catch (_) { }
 }
 runLocalStorageSchemaMigration();

@@ -154,6 +154,20 @@ test('11. Handler notifikasi alur kerja dan kontrol pemilihan tersedia di window
   assert.ok(/resetAllVotes\s*:/.test(pemCode), 'resetAllVotes tidak ditemukan di pemilihan.js');
 });
 
-console.log(`\nTotal passed: ${passed}/11`);
+test('12. Nama tenaga pada Proyeksi Pensiun dibatasi khusus akun Pengurus Komite (isKomiteAdminUser)', () => {
+  const appCode = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+  const matches = appCode.match(/function renderRetirementProjectionChart\s*\(/g) || [];
+  assert.strictEqual(matches.length, 1, 'renderRetirementProjectionChart tidak boleh terduplikasi');
+  assert.ok(appCode.includes('const canSeeRetNames = isKomiteAdminUser()'), 'Guard isKomiteAdminUser() tidak ditemukan di renderRetirementProjectionChart');
+});
+
+test('13. NIK selalu disamarkan pada Registry E-Kredensialing & detail tenaga', () => {
+  const appCode = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+  assert.ok(/function isNikIdentifier\s*\(/.test(appCode), 'Helper isNikIdentifier() tidak ditemukan di app.js');
+  const guardMatches = appCode.match(/\(!canSeeFull \|\| isNikIdentifier\(nurse\)\) \? maskNip\(nurse\.nip\)/g) || [];
+  assert.strictEqual(guardMatches.length, 2, 'Guard penyamaran NIK harus terpasang di tabel Registry dan modal Detail');
+});
+
+console.log(`\nTotal passed: ${passed}/13`);
 process.exit(process.exitCode || 0);
 
