@@ -134,6 +134,26 @@ test('9. Regulasi Perdir 01/16/11 Tahun 2026 dan database pedomanPemilihan2026 t
   assert.strictEqual(ped.ketentuanEvoting.kuorumPersenDpt, 50, 'Kuorum DPT harus 50%');
 });
 
-console.log(`\nTotal passed: ${passed}/9`);
+test('10. Tidak ada NIP dummy (00000000000000...) maupun persona fiktif tersisa di skrip inti', () => {
+  const coreFiles = ['app.js', 'data.js', 'elogbook.js', 'pemilihan.js'];
+  const badRx = /00000000000000\d{4}|Hendra Kurniawan|Hendra Wijaya|Siti Nurhaliza|140152123-2893812|503\/412\/Dinkes-PP\/SIPP\/2023/;
+  for (const f of coreFiles) {
+    const txt = fs.readFileSync(path.join(ROOT, f), 'utf8');
+    const m = txt.match(badRx);
+    assert.ok(!m, `Ditemukan sisa data dummy "${m ? m[0] : ''}" di ${f}`);
+  }
+});
+
+test('11. Handler notifikasi alur kerja dan kontrol pemilihan tersedia di window/JS', () => {
+  const appCode = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+  const pemCode = fs.readFileSync(path.join(ROOT, 'pemilihan.js'), 'utf8');
+  assert.ok(/function openWorkflowNotifModal\b/.test(appCode), 'openWorkflowNotifModal tidak ditemukan di app.js');
+  assert.ok(/function filterWorkflowNotifModal\b/.test(appCode), 'filterWorkflowNotifModal tidak ditemukan di app.js');
+  assert.ok(/function toggleWfUnreadFilter\b/.test(appCode), 'toggleWfUnreadFilter tidak ditemukan di app.js');
+  assert.ok(/exportLogVotesCsv\s*:/.test(pemCode), 'exportLogVotesCsv tidak ditemukan di pemilihan.js');
+  assert.ok(/resetAllVotes\s*:/.test(pemCode), 'resetAllVotes tidak ditemukan di pemilihan.js');
+});
+
+console.log(`\nTotal passed: ${passed}/11`);
 process.exit(process.exitCode || 0);
 

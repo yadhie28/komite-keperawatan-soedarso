@@ -6359,7 +6359,7 @@ function fillCvPreset(type) {
   if (preset) {
     fillCvFormWithData(preset);
     syncAllDownstreamFormsFromCv();
-    showToast(`Data profil ${type === 'bidan' ? 'Bdn. Siti Nurhaliza (BK III)' : 'Ns. Hendra Kurniawan (PK III)'} berhasil dimuat! Seluruh formulir alur otomatis terbarui.`, 'info');
+    showToast(`Data format ${type === 'bidan' ? 'Bidan' : 'Perawat'} berhasil dimuat! Silakan lengkapi identitas dan riwayat Anda.`, 'info');
   }
 }
 
@@ -6782,7 +6782,7 @@ function getActiveCvMasterData() {
   const stored = state.cvData || (window.KOMITE_DATA?.sampleCv?.perawat || {});
   
   const nama = getElVal('cvNama') || stored.nama || '';
-  const nip = getElVal('cvNip') || stored.nip || '000000000000000001';
+  const nip = getElVal('cvNip') || stored.nip || '';
   const ttl = getElVal('cvTtl') || stored.ttl || '';
   const jabatan = getElVal('cvJabatan') || stored.jabatan || 'Perawat Pelaksana / Ketua Tim';
   const unit = getElVal('cvUnit') || stored.unit || '';
@@ -7666,7 +7666,7 @@ function fillLogbookPreset(type) {
     fillLogbookFormWithData(preset);
     // Prioritaskan identitas master dari CV
     syncAllDownstreamFormsFromCv();
-    showToast(`Data logbook contoh untuk ${type === 'bidan' ? 'Bdn. Siti Nurhaliza (BK III - VK)' : 'Ns. Hendra Kurniawan (PK III - Bedah)'} dimuat! Identitas pemohon tetap terkunci dari Langkah 1 (CV).`, 'info');
+    showToast(`Template logbook ${type === 'bidan' ? 'Kebidanan' : 'Keperawatan'} dimuat! Identitas pemohon tetap mengikuti data Langkah 1 (CV).`, 'info');
   }
 }
 
@@ -9308,7 +9308,7 @@ function openSuratPermohonanModal() {
   syncAllDownstreamFormsFromCv();
   if (state.currentUser && !state.currentUser.isSuperAdmin) {
     const namaInput = document.getElementById('suratNama');
-    if (namaInput && (!namaInput.value || namaInput.value.includes('Hendra'))) {
+    if (namaInput && !namaInput.value) {
       namaInput.value = state.currentUser.name;
     }
   }
@@ -9420,25 +9420,25 @@ function generateSuratKredensialHVS(mode) {
   // Bagian I: Identitas Personal
   const nama = isBlank ? '' : getVal('suratNama', '');
   const jenisNip = isBlank ? '' : getVal('suratJenisNip', 'NIP');
-  const rawNip = isBlank ? '' : getVal('suratNip', '000000000000000001');
+  const rawNip = isBlank ? '' : getVal('suratNip', '');
   const nipFull = isBlank ? '' : (rawNip ? `${jenisNip !== 'NIP' ? jenisNip + '. ' : ''}${rawNip}` : '');
   const ttl = isBlank ? '' : getVal('suratTtl', '');
-  const kelamin = isBlank ? '' : getVal('suratKelamin', 'Laki-laki');
-  const alamat = isBlank ? '' : getVal('suratAlamat', 'Jl. Danau Sentarum No. 42, Kota Pontianak');
+  const kelamin = isBlank ? '' : getVal('suratKelamin', '');
+  const alamat = isBlank ? '' : getVal('suratAlamat', '');
   const hp = isBlank ? '' : getVal('suratHp', '');
   const email = isBlank ? '' : getVal('suratEmail', '');
   const unit = isBlank ? '' : getVal('suratUnit', '');
-  const jabatan = isBlank ? '' : getVal('suratJabatanFungsional', 'Perawat Ahli Pertama');
-  const pkSaatIni = isBlank ? '' : getVal('suratPkSaatIni', 'PK II');
-  const pkDiusulkan = isBlank ? '' : getVal('suratJenjang', 'PK III');
+  const jabatan = isBlank ? '' : getVal('suratJabatanFungsional', '');
+  const pkSaatIni = isBlank ? '' : getVal('suratPkSaatIni', '');
+  const pkDiusulkan = isBlank ? '' : getVal('suratJenjang', '');
 
   // Bagian II: Data Legalitas Formal & Kualifikasi
-  const pendidikan = isBlank ? '' : getVal('suratPendidikan', 'S1+Profesi Ners');
-  const institusi = isBlank ? '' : getVal('suratInstitusi', 'Universitas Tanjungpura');
-  const tahunLulus = isBlank ? '' : getVal('suratTahunLulus', '2018');
-  const str = isBlank ? '' : getVal('suratStr', '140152123-2893812');
+  const pendidikan = isBlank ? '' : getVal('suratPendidikan', '');
+  const institusi = isBlank ? '' : getVal('suratInstitusi', '');
+  const tahunLulus = isBlank ? '' : getVal('suratTahunLulus', '');
+  const str = isBlank ? '' : getVal('suratStr', '');
   const strExp = isBlank ? '' : getVal('suratStrExpiry', '');
-  const sipp = isBlank ? '' : getVal('suratSipp', '503/412/Dinkes-PP/SIPP/2023');
+  const sipp = isBlank ? '' : getVal('suratSipp', '');
   const sippExp = isBlank ? '' : getVal('suratSippExpiry', '');
 
   // Bagian III: Checklist 8 Berkas
@@ -9476,9 +9476,9 @@ function generateSuratKredensialHVS(mode) {
   const r8 = renderChk(chk8);
 
   // Bagian IV: Pernyataan & Tanggal
-  const tglSurat = isBlank ? '' : getVal('suratTanggal', '21 Oktober 2026');
+  const tglSurat = isBlank ? '' : getVal('suratTanggal', new Date().toLocaleDateString('id-ID', { day: 'numeric', month: 'long', year: 'numeric' }));
   const pemeriksaNama = isBlank ? '' : getVal('suratPemeriksaNama', 'Ns. Yohanes Rindo Ari Wijoyo, S.Kep');
-  const pemeriksaNip = isBlank ? '' : getVal('suratPemeriksaNip', '000000000000001002');
+  const pemeriksaNip = isBlank ? '' : getVal('suratPemeriksaNip', '');
 
   // Logo base64 jika ada agar Word & cetak offline selalu tampil jernih
   const logoSrc = (typeof window !== 'undefined' && window.LOGO_KALBAR_BASE64) ? window.LOGO_KALBAR_BASE64 : 'logo_kalbar.png';
@@ -10013,11 +10013,11 @@ function simpanUploadSurat(e) {
 
   const master = getActiveCvMasterData();
   const pemohon = document.getElementById('uploadNamaPemohon')?.value?.trim() || state.currentApplicant?.nama || master.nama || '-';
-  const nip = master.nip || state.currentApplicant?.nip || '000000000000000001';
-  const str = master.str || state.currentApplicant?.str || '140152119-3284910';
-  const strExp = master.strExpiry || state.currentApplicant?.strExpiry || '2028-11-20';
-  const jenjang = master.jenjangKlinis || state.currentApplicant?.jenjang || document.getElementById('formJenjang')?.value || 'PK III';
-  const unit = master.unitKerja || state.currentApplicant?.unit || document.getElementById('formUnit')?.value || 'Kakap';
+  const nip = master.nip || state.currentApplicant?.nip || '';
+  const str = master.str || state.currentApplicant?.str || '';
+  const strExp = master.strExpiry || state.currentApplicant?.strExpiry || '';
+  const jenjang = master.jenjangKlinis || state.currentApplicant?.jenjang || document.getElementById('formJenjang')?.value || '';
+  const unit = master.unitKerja || state.currentApplicant?.unit || document.getElementById('formUnit')?.value || '';
   const areaKey = master.areaKlinis || state.currentApplicant?.areaKlinis || document.getElementById('formAreaKlinis')?.value || 'kmb_bedah_pk3';
   const areaName = getAreaDisplayName(areaKey, jenjang);
   const totalCount = (state.currentWizardRkkList && state.currentWizardRkkList.length) || state.currentApplicant?.totalCompetencies || 40;
@@ -10372,10 +10372,10 @@ function renderKredensialTrackerVisual(query) {
   }
 
   const nName = nurse ? nurse.name : '-';
-  const nPk = nurse ? nurse.pkLevel : 'PK III';
-  const nNip = nurse ? nurse.nip : '000000000000000001';
-  const nUnit = nurse ? nurse.unit : 'Ruang Kakap';
-  const nStr = nurse ? nurse.strNumber : '140152123-2893812';
+  const nPk = nurse ? nurse.pkLevel : '-';
+  const nNip = nurse ? nurse.nip : '-';
+  const nUnit = nurse ? nurse.unit : '-';
+  const nStr = nurse ? nurse.strNumber : '-';
   const isApproved = nurse && nurse.credentialStatus === 'Disetujui';
 
   const wasSearchFocused = document.activeElement && document.activeElement.id === 'pkInfogSearchInput';
@@ -10997,9 +10997,9 @@ function testSendAdminEmailPing() {
 function openQuickAdminEmailDispatch(type) {
   const applicant = state.currentApplicant || {
     nama: state.currentUser?.name || '-',
-    nip: '000000000000000001',
-    unit: 'Ruang Kakap (Bedah)',
-    jenjang: 'PK III'
+    nip: state.currentUser?.nip || '-',
+    unit: state.currentUser?.unit || '-',
+    jenjang: '-'
   };
 
   const subject = `[PERMOHONAN KREDENSIAL] ${applicant.nama} (${applicant.jenjang} - ${applicant.unit})`;
@@ -11198,9 +11198,30 @@ function updateWorkflowNotificationUI() {
 
 function openWorkflowNotifModal(filterCategory = 'all') {
   currentWfFilterCategory = filterCategory;
+  document.querySelectorAll('.wf-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === currentWfFilterCategory);
+  });
+  const text = document.getElementById('textToggleWfUnread');
+  if (text) text.textContent = isWfUnreadOnly ? 'Semua Status' : 'Belum Dibaca';
   renderWorkflowAuthorityBanner();
   renderWorkflowNotifList(currentWfFilterCategory, isWfUnreadOnly);
+  openModal('modalWorkflowNotifications');
+}
+
+function filterWorkflowNotifModal(filterCategory = 'all') {
+  currentWfFilterCategory = filterCategory;
+  document.querySelectorAll('.wf-tab-btn').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.cat === currentWfFilterCategory);
+  });
+  renderWorkflowNotifList(currentWfFilterCategory, isWfUnreadOnly);
+}
+
+function toggleWfUnreadFilter() {
+  isWfUnreadOnly = !isWfUnreadOnly;
+  const text = document.getElementById('textToggleWfUnread');
   if (text) text.textContent = isWfUnreadOnly ? 'Semua Status' : 'Belum Dibaca';
+  const btn = document.getElementById('btnToggleWfUnread');
+  if (btn) btn.classList.toggle('active', isWfUnreadOnly);
   renderWorkflowNotifList(currentWfFilterCategory, isWfUnreadOnly);
 }
 
@@ -11309,11 +11330,7 @@ function renderWorkflowNotifList(filterCategory = 'all', unreadOnly = false) {
   }
 
   if (displayList.length === 0) {
-    const wasSearchFocused = document.activeElement && document.activeElement.id === 'pkInfogSearchInput';
-  const searchSelStart = wasSearchFocused ? document.activeElement.selectionStart : null;
-  const searchSelEnd = wasSearchFocused ? document.activeElement.selectionEnd : null;
-
-  container.innerHTML = `
+    container.innerHTML = `
       <div class="wf-empty-state">
         <i class="fa-regular fa-bell-slash wf-empty-icon"></i>
         <div style="font-weight: 700; font-size: 0.95rem; margin-bottom: 4px;">Tidak Ada Notifikasi Alur Kerja</div>
@@ -11485,20 +11502,20 @@ function openVerifikasiBerkasSubkomite(appId = 'KRED-2026-001') {
       app.status === 'Perlu Revisi' || app.status.includes('Perbaikan') ? 'status-revisi' : 'status-subkomite'
     );
   }
-  if (elNip) elNip.textContent = app.nip || '000000000000000001';
-  if (elUnit) elUnit.textContent = app.unit || 'Ruang Kakap';
-  if (elJenjang) elJenjang.textContent = app.jenjang ? `${app.jenjang} (${app.jenjang === 'PK III' ? 'Perawat Klinis III' : app.jenjang})` : 'Perawat Klinis III (PK III)';
-  if (elArea) elArea.textContent = app.areaName || 'Keperawatan Bedah Dewasa Lanjut (PK III)';
-  if (elStr) elStr.textContent = `${app.strNumber || '140152123-2893812'} (Berlaku s.d. ${app.strExpiry || '2028-08-17'})`;
-  if (elSipp) elSipp.textContent = app.sippNumber || '503/412/Dinkes-PP/SIPP/2023';
-  if (elTgl) elTgl.textContent = app.tanggalPengajuan || '28 Oktober 2026, 08:30 WIB';
-  if (elPendidikan) elPendidikan.textContent = app.pendidikan || 'S1 Keperawatan & Profesi Ners (Universitas Tanjungpura)';
-  if (elTotalTindakan) elTotalTindakan.textContent = `${app.totalTindakan || 40} Rincian Tindakan Mandiri (PK III)`;
+  if (elNip) elNip.textContent = app.nip || '-';
+  if (elUnit) elUnit.textContent = app.unit || '-';
+  if (elJenjang) elJenjang.textContent = app.jenjang || '-';
+  if (elArea) elArea.textContent = app.areaName || '-';
+  if (elStr) elStr.textContent = app.strNumber ? `${app.strNumber}${app.strExpiry ? ` (Berlaku s.d. ${app.strExpiry})` : ''}` : '-';
+  if (elSipp) elSipp.textContent = app.sippNumber || '-';
+  if (elTgl) elTgl.textContent = app.tanggalPengajuan || '-';
+  if (elPendidikan) elPendidikan.textContent = app.pendidikan || '-';
+  if (elTotalTindakan) elTotalTindakan.textContent = app.totalTindakan ? `${app.totalTindakan} Rincian Tindakan Mandiri` : '-';
 
   // Tentukan verifikator berdasarkan sesi pengguna login
   const curUser = state.currentUser;
-  let verifNama = 'Ns. Laila Istiqomah, S.Kep (Ketua Subkomite Mutu)';
-  let verifNip = '000000000000001006';
+  let verifNama = 'Verifikator Subkomite';
+  let verifNip = '-';
 
   if (curUser) {
     const uName = (curUser.username || '').toLowerCase().replace(/\s+/g, '');
@@ -11507,19 +11524,19 @@ function openVerifikasiBerkasSubkomite(appId = 'KRED-2026-001') {
 
     if (uName === 'yohanes' || uAlias === 'kredensial' || uRole.includes('kredensial')) {
       verifNama = (curUser.name || 'Ns. Yohanes Rindo Ari Wijoyo, S.Kep') + ' (Ketua Subkomite Kredensial)';
-      verifNip = curUser.nip || '000000000000001007';
+      verifNip = curUser.nip || '-';
     } else if (uName === 'rusmulyadi' || uAlias === 'sekretaris' || uRole.includes('sekretaris')) {
       verifNama = (curUser.name || 'Ns. Rusmulyadi, S.Kep., MARS') + ' (Sekretaris Komite Keperawatan)';
-      verifNip = curUser.nip || '000000000000001008';
+      verifNip = curUser.nip || '-';
     } else if (uName === 'separia' || uRole.includes('ketua komite')) {
-      verifNama = (curUser.name || 'Ns. Separia, S.Kep') + ' (Ketua Komite Keperawatan)';
-      verifNip = curUser.nip || '000000000000001009';
+      verifNama = (curUser.name || 'M. Separia Russanto, S.Kep., Ners') + ' (Ketua Komite Keperawatan)';
+      verifNip = curUser.nip || '-';
     } else if (uName === 'alfonsus' || uRole.includes('etik')) {
-      verifNama = (curUser.name || 'Ns. Alfonsus, S.Kep') + ' (Ketua Subkomite Etik & Disiplin)';
-      verifNip = curUser.nip || '000000000000001010';
+      verifNama = (curUser.name || 'Alfonsus Agus Ainaro Simamora, S.Kep., Ners, M.H.') + ' (Ketua Subkomite Etik & Disiplin)';
+      verifNip = curUser.nip || '-';
     } else if (uName === 'laila' || uAlias === 'mutu' || uRole.includes('mutu')) {
       verifNama = (curUser.name || 'Ns. Laila Istiqomah, S.Kep') + ' (Ketua Subkomite Mutu)';
-      verifNip = curUser.nip || '000000000000001006';
+      verifNip = curUser.nip || '-';
     } else {
       verifNama = (curUser.name || 'Verifikator Subkomite') + ' (' + (curUser.role || 'Komite Keperawatan') + ')';
       verifNip = curUser.nip || '-';
@@ -11575,8 +11592,8 @@ function simpanTanggapanVerifikasiSubkomite(event) {
 
   const selectedStatus = elSelect ? elSelect.value : 'Proses Telaah Mitra Bestari';
   const catatanTelaah = elCatatan ? elCatatan.value.trim() : 'Berkas memenuhi syarat verifikasi subkomite.';
-  const verifNama = elVerifNama ? elVerifNama.value : 'Ns. Laila Istiqomah, S.Kep (Ketua Subkomite Mutu)';
-  const verifNip = elVerifNip ? elVerifNip.value : '000000000000001006';
+  const verifNama = elVerifNama ? elVerifNama.value : (state.currentUser?.name || 'Verifikator Subkomite');
+  const verifNip = elVerifNip ? elVerifNip.value : (state.currentUser?.nip || '-');
   const nowFormatted = new Date().toLocaleDateString('id-ID', {day:'numeric', month:'long', year:'numeric'}) + ', ' + new Date().toLocaleTimeString('id-ID', {hour:'2-digit', minute:'2-digit'}) + ' WIB';
 
   // 1. Update data permohonan kredensialing di state
@@ -11663,10 +11680,10 @@ function simpanTanggapanVerifikasiSubkomite(event) {
 
 // Pratinjau Dokumen 6 Tahap Pengusul pada Modal Verifikasi
 function bukaPratinjauSuratVerifikasi() {
-  document.getElementById('suratNama') && (document.getElementById('suratNama').value = state.currentUser?.name || '');
-  document.getElementById('suratNip') && (document.getElementById('suratNip').value = '000000000000000001');
-  document.getElementById('suratUnit') && (document.getElementById('suratUnit').value = 'Ruang Kakap');
-  document.getElementById('suratJenjang') && (document.getElementById('suratJenjang').value = 'PK III');
+  document.getElementById('suratNama') && (document.getElementById('suratNama').value = state.currentApplicant?.nama || state.currentUser?.name || '');
+  document.getElementById('suratNip') && (document.getElementById('suratNip').value = state.currentApplicant?.nip || state.currentUser?.nip || '');
+  document.getElementById('suratUnit') && (document.getElementById('suratUnit').value = state.currentApplicant?.unit || state.currentUser?.unit || '');
+  document.getElementById('suratJenjang') && (document.getElementById('suratJenjang').value = state.currentApplicant?.jenjang || '');
   previewSuratKredensialHVS('filled');
 }
 
@@ -11744,11 +11761,11 @@ function generateRkkHVS(mode) {
   const isBlank = (mode === 'blank');
   
   const nama = isBlank ? '....................................................................' : (document.getElementById('formNama')?.value.trim() || state.currentApplicant?.nama || '');
-  const nip = isBlank ? '....................................................................' : (document.getElementById('formNip')?.value.trim() || state.currentApplicant?.nip || '000000000000000001');
-  const jenjang = isBlank ? '....................................................................' : (document.getElementById('formJenjang')?.value || state.currentApplicant?.jenjang || 'PK III');
-  const unit = isBlank ? '....................................................................' : (document.getElementById('formUnit')?.value || state.currentApplicant?.unit || 'Kakap');
-  const str = isBlank ? '....................................................................' : (document.getElementById('formStr')?.value.trim() || state.currentApplicant?.str || '140152119-3284910');
-  const strExp = isBlank ? '........................' : (document.getElementById('formStrExpiry')?.value || '2028-11-20');
+  const nip = isBlank ? '....................................................................' : (document.getElementById('formNip')?.value.trim() || state.currentApplicant?.nip || '-');
+  const jenjang = isBlank ? '....................................................................' : (document.getElementById('formJenjang')?.value || state.currentApplicant?.jenjang || '-');
+  const unit = isBlank ? '....................................................................' : (document.getElementById('formUnit')?.value || state.currentApplicant?.unit || '-');
+  const str = isBlank ? '....................................................................' : (document.getElementById('formStr')?.value.trim() || state.currentApplicant?.str || '-');
+  const strExp = isBlank ? '........................' : (document.getElementById('formStrExpiry')?.value || '-');
   
   const areaSelect = document.getElementById('formAreaKlinis');
   const areaKey = areaSelect?.value || 'kmb_medikal_pk3';
@@ -12047,7 +12064,7 @@ function generateRkkHVS(mode) {
             <div>Ketua Sub Komite Kredensial,</div>
             <div style="height: 60px;"></div>
             <div style="font-weight: bold; text-decoration: underline;">Ns. Yohanes Rindo Ari Wijoyo, S.Kep</div>
-            <div>NIP. 000000000000001007</div>
+            <div>Ketua Sub Komite Kredensial</div>
           </td>
           <td style="width: 50%; vertical-align: top; padding: 4px 10px;">
             <div>Mengetahui,<br>Ketua Komite Keperawatan RSUD dr. Soedarso,</div>
@@ -12325,27 +12342,27 @@ function handlePsvSubmit(e) {
 
   state.psvData = {
     nama: getVal('psvNama', ''),
-    nip: getVal('psvNip', '000000000000000001'),
-    pendidikan: getVal('psvPendidikan', 'S1 Keperawatan & Profesi Ners / Universitas Tanjungpura'),
-    unit: getVal('psvUnit', 'Kakap'),
-    ijazahInstitusi: getVal('psvIjazahInstitusi', 'Universitas Tanjungpura'),
-    ijazahNomor: getVal('psvIjazahNomor', '1401/UNTAN/NERS/2018'),
-    ijazahTahun: getVal('psvIjazahTahun', '2018'),
+    nip: getVal('psvNip', ''),
+    pendidikan: getVal('psvPendidikan', ''),
+    unit: getVal('psvUnit', ''),
+    ijazahInstitusi: getVal('psvIjazahInstitusi', ''),
+    ijazahNomor: getVal('psvIjazahNomor', ''),
+    ijazahTahun: getVal('psvIjazahTahun', ''),
     ijazahMetode: getVal('psvIjazahMetode', 'online'),
     ijazahHasil: '',
     strInstitusi: getVal('psvStrInstitusi', 'Majelis Tenaga Kesehatan / KTKI / KKI Kemenkes RI'),
-    strNomor: getVal('psvStrNomor', '140152123-2893812'),
+    strNomor: getVal('psvStrNomor', ''),
     strBerlaku: getVal('psvStrBerlaku', ''),
     strMetode: getVal('psvStrMetode', 'qr_scan'),
     strHasil: '',
     sippInstitusi: getVal('psvSippInstitusi', 'Dinas Kesehatan / DPMPTSP Asal'),
-    sippNomor: getVal('psvSippNomor', '503/412/Dinkes-PP/SIPP/2023'),
+    sippNomor: getVal('psvSippNomor', ''),
     sippBerlaku: getVal('psvSippBerlaku', ''),
     sippMetode: getVal('psvSippMetode', 'sicantik'),
     sippHasil: '',
-    pelatihanInstitusi: getVal('psvPelatihanInstitusi', 'Pusdiklat Kemenkes / Organisasi Profesi (PPNI)'),
-    pelatihanNama: getVal('psvPelatihanNama', 'Basic Trauma Cardiac Life Support (BTCLS) & KMB Terpadu'),
-    pelatihanTanggal: getVal('psvPelatihanTanggal', '14 - 18 Mei 2024'),
+    pelatihanInstitusi: getVal('psvPelatihanInstitusi', 'Pusdiklat Kemenkes / Organisasi Profesi'),
+    pelatihanNama: getVal('psvPelatihanNama', ''),
+    pelatihanTanggal: getVal('psvPelatihanTanggal', ''),
     buktiPddikti: false,
     buktiStr: false,
     buktiSipp: false,
@@ -12355,7 +12372,7 @@ function handlePsvSubmit(e) {
     verifikatorNip: '',
     tanggalPsv: getVal('psvTanggal', '__________________ 2026'),
     ketuaSubkomiteNama: 'Ns. Yohanes Rindo Ari Wijoyo, S.Kep',
-    ketuaSubkomiteNip: '000000000000001007'
+    ketuaSubkomiteNip: ''
   };
 
   state.kredensialPsvGenerated = true;
@@ -12411,25 +12428,25 @@ function generatePsvHVS(mode) {
   const d = state.psvData || {};
 
   const nama = isBlank ? '[ Nama dan Gelar Lengkap ]' : (d.nama || document.getElementById('psvNama')?.value.trim() || state.currentApplicant?.nama || '');
-  const nip = isBlank ? '[ NIP / NIPPPK / NIK ]' : (d.nip || document.getElementById('psvNip')?.value.trim() || state.currentApplicant?.nip || '000000000000000001');
-  const pendidikan = isBlank ? '[ Universitas / Poltekkes / Sekolah Tinggi Asal ]' : (d.pendidikan || document.getElementById('psvPendidikan')?.value.trim() || 'S1 Keperawatan & Profesi Ners / Universitas Tanjungpura');
-  const unit = isBlank ? '[ Misal: Instalasi Gawat Darurat / ICU / Rawat Inap ]' : (d.unit || document.getElementById('psvUnit')?.value.trim() || state.currentApplicant?.unit || 'Kakap');
+  const nip = isBlank ? '[ NIP / NIPPPK / NIK ]' : (d.nip || document.getElementById('psvNip')?.value.trim() || state.currentApplicant?.nip || '-');
+  const pendidikan = isBlank ? '[ Universitas / Poltekkes / Sekolah Tinggi Asal ]' : (d.pendidikan || document.getElementById('psvPendidikan')?.value.trim() || '-');
+  const unit = isBlank ? '[ Misal: Instalasi Gawat Darurat / ICU / Rawat Inap ]' : (d.unit || document.getElementById('psvUnit')?.value.trim() || state.currentApplicant?.unit || '-');
 
-  const ijazahInst = isBlank ? '[ Tulis Perguruan Tinggi Asal / Universitas ]' : (d.ijazahInstitusi || document.getElementById('psvIjazahInstitusi')?.value.trim() || 'Universitas Tanjungpura');
-  const ijazahNo = isBlank ? '____________' : (d.ijazahNomor || document.getElementById('psvIjazahNomor')?.value.trim() || '1401/UNTAN/NERS/2018');
-  const ijazahThn = isBlank ? '____' : (d.ijazahTahun || document.getElementById('psvIjazahTahun')?.value.trim() || '2018');
+  const ijazahInst = isBlank ? '[ Tulis Perguruan Tinggi Asal / Universitas ]' : (d.ijazahInstitusi || document.getElementById('psvIjazahInstitusi')?.value.trim() || '-');
+  const ijazahNo = isBlank ? '____________' : (d.ijazahNomor || document.getElementById('psvIjazahNomor')?.value.trim() || '-');
+  const ijazahThn = isBlank ? '____' : (d.ijazahTahun || document.getElementById('psvIjazahTahun')?.value.trim() || '-');
 
   const strInst = isBlank ? 'Majelis Tenaga Kesehatan / KTKI / KKI Kemenkes RI' : (d.strInstitusi || document.getElementById('psvStrInstitusi')?.value.trim() || 'Majelis Tenaga Kesehatan / KTKI / KKI Kemenkes RI');
-  const strNo = isBlank ? '____________' : (d.strNomor || document.getElementById('psvStrNomor')?.value.trim() || '140152123-2893812');
+  const strNo = isBlank ? '____________' : (d.strNomor || document.getElementById('psvStrNomor')?.value.trim() || '-');
   const strExp = isBlank ? '____' : (d.strBerlaku || document.getElementById('psvStrBerlaku')?.value.trim() || '-');
 
   const sippInst = isBlank ? 'Dinas Kesehatan / DPMPTSP Asal' : (d.sippInstitusi || document.getElementById('psvSippInstitusi')?.value.trim() || 'Dinas Kesehatan / DPMPTSP Asal');
-  const sippNo = isBlank ? '____________' : (d.sippNomor || document.getElementById('psvSippNomor')?.value.trim() || '503/412/Dinkes-PP/SIPP/2023');
+  const sippNo = isBlank ? '____________' : (d.sippNomor || document.getElementById('psvSippNomor')?.value.trim() || '-');
   const sippExp = isBlank ? '____' : (d.sippBerlaku || document.getElementById('psvSippBerlaku')?.value.trim() || '-');
 
-  const trainInst = isBlank ? 'Pusdiklat Kemenkes / Organisasi Profesi (PPNI)' : (d.pelatihanInstitusi || document.getElementById('psvPelatihanInstitusi')?.value.trim() || 'Pusdiklat Kemenkes / Organisasi Profesi (PPNI)');
-  const trainName = isBlank ? '____________' : (d.pelatihanNama || document.getElementById('psvPelatihanNama')?.value.trim() || 'Basic Trauma Cardiac Life Support (BTCLS)');
-  const trainDate = isBlank ? '______' : (d.pelatihanTanggal || document.getElementById('psvPelatihanTanggal')?.value.trim() || '14 - 18 Mei 2024');
+  const trainInst = isBlank ? 'Pusdiklat Kemenkes / Organisasi Profesi (PPNI)' : (d.pelatihanInstitusi || document.getElementById('psvPelatihanInstitusi')?.value.trim() || 'Pusdiklat Kemenkes / Organisasi Profesi');
+  const trainName = isBlank ? '____________' : (d.pelatihanNama || document.getElementById('psvPelatihanNama')?.value.trim() || '-');
+  const trainDate = isBlank ? '______' : (d.pelatihanTanggal || document.getElementById('psvPelatihanTanggal')?.value.trim() || '-');
 
   const getBox = (checked) => (!isBlank && checked) ? '[ &#10003; ]' : '[ &nbsp; ]';
 
@@ -12478,7 +12495,7 @@ function generatePsvHVS(mode) {
   const verifikatorNip = '..................................................';
   const tanggalPsv = isBlank ? '__________________ 2026' : (d.tanggalPsv || '__________________ 2026');
   const ketuaNama = isBlank ? '( ___________________________ )' : (d.ketuaSubkomiteNama || 'Ns. Yohanes Rindo Ari Wijoyo, S.Kep');
-  const ketuaNip = isBlank ? 'NIP. ..................................................' : (d.ketuaSubkomiteNip ? (d.ketuaSubkomiteNip.startsWith('NIP') ? d.ketuaSubkomiteNip : `NIP. ${d.ketuaSubkomiteNip}`) : 'NIP. 000000000000001007');
+  const ketuaNip = isBlank ? 'NIP. ..................................................' : (d.ketuaSubkomiteNip ? (d.ketuaSubkomiteNip.startsWith('NIP') ? d.ketuaSubkomiteNip : `NIP. ${d.ketuaSubkomiteNip}`) : 'NIP. ..................................................');
 
   const logoSrc = (window.KOMITE_DATA && window.KOMITE_DATA.logoKalbar) ? window.KOMITE_DATA.logoKalbar : 'logo_kalbar.png';
 
@@ -13740,8 +13757,8 @@ window.getAllAdminAccounts = getAllAdminAccounts;
 
 // Workflow Notifications Exports (PMK 49/2013)
 window.openWorkflowNotifModal = openWorkflowNotifModal;
-if (typeof filterWorkflowNotifModal === 'function') window.filterWorkflowNotifModal = filterWorkflowNotifModal;
-if (typeof toggleWfUnreadFilter === 'function') window.toggleWfUnreadFilter = toggleWfUnreadFilter;
+window.filterWorkflowNotifModal = filterWorkflowNotifModal;
+window.toggleWfUnreadFilter = toggleWfUnreadFilter;
 window.markWorkflowNotifRead = markWorkflowNotifRead;
 window.markAllWorkflowNotifsRead = markAllWorkflowNotifsRead;
 window.navigateToWorkflowDoc = navigateToWorkflowDoc;

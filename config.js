@@ -25,14 +25,15 @@
     // Setel TAMPILKAN_CALON: true untuk menampilkan daftar 6 calon & video visi misi (Click-to-Play / Lazy Embed)
     TAMPILKAN_CALON: true,
 
-    // Daftar 6 Calon Ketua Komite Keperawatan yang bersedia (isi visi, misi, dan videoUrl YouTube/Google Drive/MP4 saat tersedia)
+    // Daftar 6 Calon Ketua Komite Keperawatan yang bersedia
+    // Catatan: number masih null karena nomor urut belum ditetapkan panitia (isi angka 1..6 setelah pengundian).
     CALON_RESMI: [
-      { id: 'calon-01', number: 1, name: 'Alfonsus Agus Ainaro Simamora, S.Kep., Ners, M.H.', nip: '199308012020121021', unit: 'HCU Umum', pengalaman: '', visi: '', misi: '', videoUrl: '', videoThumbnail: '', videoDuration: '' },
-      { id: 'calon-02', number: 2, name: 'Ns. Febianty Dwi Kozanti, S.Kep.', nip: '198902112014022002', unit: 'Kerapu', pengalaman: '', visi: '', misi: '', videoUrl: '', videoThumbnail: '', videoDuration: '' },
-      { id: 'calon-03', number: 3, name: 'Ns. Nurmila Sari, S.Kep., M.Kep.', nip: '198004012006042025', unit: 'Poli Perawatan Luka dan Stoma', pengalaman: '', visi: '', misi: '', videoUrl: '', videoThumbnail: '', videoDuration: '' },
-      { id: 'calon-04', number: 4, name: 'Randy Pratama, S.Kep., Ners', nip: '199301292023211007', unit: 'HCU Umum', pengalaman: '', visi: '', misi: '', videoUrl: '', videoThumbnail: '', videoDuration: '' },
-      { id: 'calon-05', number: 5, name: 'Sugi Ujiana, S.Kep., Ners, M.Kep.', nip: '197306161996032003', unit: 'MPP / Instalasi Rawat Inap', pengalaman: '', visi: '', misi: '', videoUrl: '', videoThumbnail: '', videoDuration: '' },
-      { id: 'calon-06', number: 6, name: 'Wisnu Kartika Sari, S.Kep., Ners', nip: '198206282015022001', unit: 'ICU', pengalaman: '', visi: '', misi: '', videoUrl: '', videoThumbnail: '', videoDuration: '' }
+      { id: 'calon-01', number: null, name: 'Alfonsus Agus Ainaro Simamora, S.Kep., Ners, M.H.', nip: '199308012020121021', unit: 'HCU Umum', pengalaman: '', visi: '', misi: '', videoUrl: '', videoThumbnail: '', videoDuration: '' },
+      { id: 'calon-02', number: null, name: 'Ns. Febianty Dwi Kozanti, S.Kep.', nip: '198902112014022002', unit: 'Kerapu', pengalaman: '', visi: '', misi: '', videoUrl: '', videoThumbnail: '', videoDuration: '' },
+      { id: 'calon-03', number: null, name: 'Ns. Nurmila Sari, S.Kep., M.Kep.', nip: '198004012006042025', unit: 'Poli Perawatan Luka dan Stoma', pengalaman: '', visi: '', misi: '', videoUrl: '', videoThumbnail: '', videoDuration: '' },
+      { id: 'calon-04', number: null, name: 'Randy Pratama, S.Kep., Ners', nip: '199301292023211007', unit: 'HCU Umum', pengalaman: '', visi: '', misi: '', videoUrl: '', videoThumbnail: '', videoDuration: '' },
+      { id: 'calon-05', number: null, name: 'Sugi Ujiana, S.Kep., Ners, M.Kep.', nip: '197306161996032003', unit: 'MPP / Instalasi Rawat Inap', pengalaman: '', visi: '', misi: '', videoUrl: '', videoThumbnail: '', videoDuration: '' },
+      { id: 'calon-06', number: null, name: 'Wisnu Kartika Sari, S.Kep., Ners', nip: '198206282015022001', unit: 'ICU', pengalaman: '', visi: '', misi: '', videoUrl: '', videoThumbnail: '', videoDuration: '' }
     ]
   };
 })(window);

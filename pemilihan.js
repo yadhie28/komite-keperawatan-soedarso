@@ -38,6 +38,22 @@
     return String(num || 0).padStart(2, '0');
   }
 
+  function hasBallotNumber(c) {
+    const n = Number(c && c.number);
+    return Number.isFinite(n) && n > 0;
+  }
+
+  function getCandidateInitials(name) {
+    const clean = String(name || '')
+      .replace(/\b(Ns|dr|Dr|H|Hj)\.?\s+/gi, '')
+      .split(',')[0]
+      .trim();
+    const parts = clean.split(/\s+/).filter(Boolean);
+    if (parts.length === 0) return 'C';
+    if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+    return (parts[0][0] + parts[1][0]).toUpperCase();
+  }
+
   function getConfiguredCandidates() {
     const cfg = window.KOMKEP_CONFIG || {};
     const shouldShow = Boolean(cfg.TAMPILKAN_CALON || cfg.PEMILIHAN_AKTIF);
@@ -45,12 +61,13 @@
     return cfg.CALON_RESMI
       .filter(c => c && (String(c.name || '').trim() !== '' || cfg.TAMPILKAN_CALON))
       .map((c, idx) => {
-        const num = Number(c.number) || (idx + 1);
+        const rawNum = Number(c.number);
+        const num = (Number.isFinite(rawNum) && rawNum > 0) ? rawNum : null;
         return {
           ...c,
-          id: c.id || `calon-${formatNum(num)}`,
+          id: c.id || `calon-${formatNum(idx + 1)}`,
           number: num,
-          name: String(c.name || '').trim() || `Calon Ketua Komite No. ${formatNum(num)}`,
+          name: String(c.name || '').trim() || `Calon Ketua Komite ${formatNum(idx + 1)}`,
           unit: String(c.unit || '').trim() || 'RSUD dr. Soedarso',
           pengalaman: String(c.pengalaman || '').trim() || '-',
           visi: String(c.visi || '').trim() || 'Visi akan disampaikan pada paparan resmi.',
@@ -393,12 +410,14 @@
     }
 
     container.innerHTML = state.candidates.map(c => {
-      const noStr = formatNum(c.number);
+      const hasNum = hasBallotNumber(c);
+      const noStr = hasNum ? formatNum(c.number) : '';
+      const badgeLabel = hasNum ? `NOMOR URUT ${noStr}` : 'NO. URUT BELUM DITETAPKAN';
       let btnHtml = '';
       if (canVoteNow) {
         btnHtml = `
           <button type="button" class="btn-primary" onclick="window.PemilihanKomkep.openVoteModal('${c.id}')" style="width: 100%; justify-content: center; padding: 0.72rem; font-size: 0.85rem; font-weight: 800; border-radius: 10px; background: #0d5f5b; border: none; cursor: pointer;">
-            <i class="fa-solid fa-check-to-slot"></i> PILIH NOMOR URUT ${noStr}
+            <i class="fa-solid fa-check-to-slot"></i> ${hasNum ? `PILIH NOMOR URUT ${noStr}` : 'PILIH CALON INI'}
           </button>
         `;
       } else {
@@ -422,10 +441,10 @@
         <div style="background: var(--bg-surface); border: 2px solid ${canVoteNow ? '#cbd5e1' : '#e2e8f0'}; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; opacity: ${canVoteNow ? '1' : '0.85'};">
           <div style="background: ${c.photoGradient}; padding: 1.5rem 1rem; text-align: center; color: #ffffff; position: relative;">
             <div style="position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 900; font-size: 0.74rem; padding: 3px 10px; border-radius: 20px;">
-              NOMOR URUT ${noStr}
+              ${badgeLabel}
             </div>
-            <div style="width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: rgba(255,255,255,0.2); border: 3px solid rgba(255,255,255,0.6); display: flex; align-items: center; justify-content: center; font-size: 1.8rem; font-weight: 900;">
-              ${c.isAbstain ? '<i class="fa-solid fa-ban fa-sm"></i>' : escapeHtml(c.name.charAt(4) || c.name.charAt(0) || 'C')}
+            <div style="width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: rgba(255,255,255,0.2); border: 3px solid rgba(255,255,255,0.6); display: flex; align-items: center; justify-content: center; font-size: 1.65rem; font-weight: 900;">
+              ${c.isAbstain ? '<i class="fa-solid fa-ban fa-sm"></i>' : escapeHtml(getCandidateInitials(c.name))}
             </div>
             <h3 style="font-size: 1rem; font-weight: 800; margin-top: 0.75rem; line-height: 1.3;">${escapeHtml(c.name)}</h3>
             <div style="font-size: 0.8rem; opacity: 0.9; margin-top: 2px;">${escapeHtml(c.unit)}</div>
@@ -467,7 +486,7 @@
     const numEl = document.getElementById('modalVoteCandNum');
     const nameEl = document.getElementById('modalVoteCandName');
     const unitEl = document.getElementById('modalVoteCandUnit');
-    if (numEl) numEl.textContent = `NOMOR URUT ${formatNum(cand.number)}`;
+    if (numEl) numEl.textContent = hasBallotNumber(cand) ? `NOMOR URUT ${formatNum(cand.number)}` : 'NOMOR URUT BELUM DITETAPKAN';
     if (nameEl) nameEl.textContent = cand.name;
     if (unitEl) unitEl.textContent = cand.unit;
 
@@ -607,7 +626,7 @@
       return `
         <div style="margin-bottom: 1rem;">
           <div style="display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 0.3rem;">
-            <span>${formatNum(c.number)}. ${escapeHtml(c.name)}</span>
+            <span>${hasBallotNumber(c) ? `${formatNum(c.number)}. ` : ''}${escapeHtml(c.name)}</span>
             <span>${v} suara (${p}%)</span>
           </div>
           <div style="height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
@@ -669,7 +688,8 @@
     }
 
     function renderLazyVideoCard(c) {
-      const noStr = formatNum(c.number);
+      const hasNum = hasBallotNumber(c);
+      const noStr = hasNum ? formatNum(c.number) : '';
       const src = parseVideoSource(c.videoUrl || c.youtubeId);
       if (!src) {
         return `
@@ -681,7 +701,10 @@
       }
       const thumb = c.videoThumbnail || src.thumbUrl;
       const durBadge = c.videoDuration ? ` &bull; ${escapeHtml(c.videoDuration)}` : ' &bull; 2–3 Menit';
-      const titleText = `Video Paparan Visi & Misi Calon No. ${noStr} - ${c.name}`;
+      const titleText = hasNum
+        ? `Video Paparan Visi & Misi Calon No. ${noStr} - ${c.name}`
+        : `Video Paparan Visi & Misi - ${c.name}`;
+      const metaPrefix = hasNum ? `Calon No. ${noStr}` : 'Calon Ketua Komite';
       return `
         <div class="komkep-lazy-video"
              role="button"
@@ -698,17 +721,18 @@
               <i class="fa-solid fa-play" style="margin-left: 3px;"></i>
             </div>
             <div class="komkep-lazy-video-label">Tonton Video Visi &amp; Misi</div>
-            <div class="komkep-lazy-video-meta">Calon No. ${noStr}${durBadge} &bull; Klik untuk memutar</div>
+            <div class="komkep-lazy-video-meta">${metaPrefix}${durBadge} &bull; Klik untuk memutar</div>
           </div>
         </div>
       `;
     }
 
+    const allHaveNumbers = state.candidates.every(hasBallotNumber);
     const headerHtml = `
       <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 0.9rem 1.15rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
         <div style="font-size: 0.84rem; color: #115e59;">
           <i class="fa-solid fa-circle-play" style="color: #0d5f5b;"></i>
-          <strong>Video Visi &amp; Misi (Click-to-Play):</strong> Klik tombol putar pada kartu calon untuk memuat video. Halaman tetap ringan dan hemat kuota.
+          <strong>Video Visi &amp; Misi (Click-to-Play):</strong> Klik tombol putar pada kartu calon untuk memuat video. Halaman tetap ringan dan hemat kuota.${allHaveNumbers ? '' : ' <em>(Nomor urut resmi belum ditetapkan panitia; daftar ditampilkan sesuai abjad.)</em>'}
         </div>
         <span style="background: #0d5f5b; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;">
           ${state.candidates.length} Calon Ketua Komite
@@ -717,13 +741,14 @@
     `;
 
     const cardsHtml = state.candidates.map(c => {
-      const noStr = formatNum(c.number);
+      const hasNum = hasBallotNumber(c);
+      const badgeText = hasNum ? formatNum(c.number) : getCandidateInitials(c.name);
       return `
         <div id="calon-card-${escapeHtml(c.id)}" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.35rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
           <div>
             <div style="display: flex; gap: 0.85rem; align-items: center; margin-bottom: 0.75rem;">
-              <div style="width: 46px; height: 46px; border-radius: 50%; background: ${c.badgeColor || '#0d5f5b'}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: 1.1rem; font-weight: 800; flex-shrink: 0;">
-                ${noStr}
+              <div style="width: 46px; height: 46px; border-radius: 50%; background: ${c.badgeColor || '#0d5f5b'}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: ${hasNum ? '1.1rem' : '0.95rem'}; font-weight: 800; flex-shrink: 0;">
+                ${escapeHtml(badgeText)}
               </div>
               <div>
                 <h3 style="font-size: 1.02rem; font-weight: 800; margin: 0; color: var(--text-main);">${escapeHtml(c.name)}</h3>
@@ -784,13 +809,17 @@
       const list = (window.KOMKEP_PEGAWAI_717 || []).slice(0, 150);
       tbody.innerHTML = list.map((p, idx) => {
         const cleanNip = String(p.id || '').replace(/\s+/g, '');
+        const isNik = String(p.jenis || '').toUpperCase() === 'NIK' || /^\d{16}$/.test(cleanNip);
+        const displayId = isNik && cleanNip.length >= 10
+          ? `${cleanNip.slice(0, 6)}******${cleanNip.slice(-4)}`
+          : cleanNip;
         const voted = Boolean(votersMap[cleanNip]);
         return `
           <tr style="border-bottom: 1px solid #e2e8f0;">
             <td style="padding: 0.65rem 0.75rem; color: #64748b;">${idx + 1}</td>
             <td style="padding: 0.65rem 0.75rem; font-weight: 700; color: #0f172a;">${escapeHtml(p.nama)}</td>
             <td style="padding: 0.65rem 0.75rem; color: #334155;">${escapeHtml(p.unit || '-')}</td>
-            <td style="padding: 0.65rem 0.75rem; font-family: monospace; color: #475569;">${escapeHtml(cleanNip)}</td>
+            <td style="padding: 0.65rem 0.75rem; font-family: monospace; color: #475569;">${escapeHtml(displayId)}</td>
             <td style="padding: 0.65rem 0.75rem; text-align: center;">
               <span style="font-size: 0.75rem; font-weight: 700; padding: 3px 8px; border-radius: 6px; background: ${voted ? '#dcfce7' : '#f1f5f9'}; color: ${voted ? '#166534' : '#64748b'};">
                 ${voted ? 'Sudah Memilih' : 'Belum Memilih'}
@@ -826,7 +855,7 @@
         const ket = c.isAbstain ? 'Abstain Sah' : 'Sah';
         return `
           <tr>
-            <td style="border:1px solid #334155;padding:8px;text-align:center;">${formatNum(c.number)}</td>
+            <td style="border:1px solid #334155;padding:8px;text-align:center;">${hasBallotNumber(c) ? formatNum(c.number) : '-'}</td>
             <td style="border:1px solid #334155;padding:8px;">${escapeHtml(c.name)}</td>
             <td style="border:1px solid #334155;padding:8px;font-family:monospace;">${escapeHtml(String(c.nip || '-').replace(/\s+/g, ''))}</td>
             <td style="border:1px solid #334155;padding:8px;">${escapeHtml(c.unit)}</td>
@@ -882,7 +911,7 @@
     const voteMap = {};
     (rekap.rekap_kandidat || []).forEach(r => { voteMap[r.candidate_id] = r.votes; });
     const rows = [['No Urut', 'Nama Calon', 'Unit', 'Jumlah Suara']];
-    state.candidates.forEach(c => rows.push([formatNum(c.number), c.name, c.unit, voteMap[c.id] || 0]));
+    state.candidates.forEach(c => rows.push([hasBallotNumber(c) ? formatNum(c.number) : 'Belum ditetapkan', c.name, c.unit, voteMap[c.id] || 0]));
     const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
     const a = document.createElement('a');
