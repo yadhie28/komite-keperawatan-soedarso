@@ -1911,6 +1911,12 @@ function isNikIdentifier(nurse) {
   return /^\d{16}$/.test(clean);
 }
 
+function maskNikCompletely() {
+  return `<span class="masked-data-tag" title="NIK KTP Dilindungi Sepenuhnya (UU PDP)">` +
+    `<i class="fa-solid fa-shield-halved" style="font-size: 0.62rem; color: #059669;"></i> ` +
+    `NIK Terlindungi</span>`;
+}
+
 function maskNip(nip) {
   if (!nip) return '-';
   const clean = String(nip).trim();
@@ -2596,7 +2602,7 @@ function renderNursesTable() {
     filtered = filtered.filter(n => {
       const matchQ = !q ||
         n.name.toLowerCase().includes(q) ||
-        n.nip.toLowerCase().includes(q) ||
+        (!isNikIdentifier(n) && n.nip.toLowerCase().includes(q)) ||
         n.strNumber.toLowerCase().includes(q);
       const matchUnit = !unitFilter ||
         n.unit.toLowerCase().includes(unitFilter.toLowerCase()) ||
@@ -2632,9 +2638,9 @@ function renderNursesTable() {
     const statusBadgeClass = getStatusBadgeClass(nurse.credentialStatus);
     const avatar = nurse.avatar || 'https://images.unsplash.com/photo-1594824813589-4a0b271d50c1?w=150&auto=format&fit=crop&q=80';
 
-    // Privacy & Security Evaluation (NIK KTP selalu disamarkan di tabel Registry)
+    // Privacy & Security Evaluation (NIK KTP selalu disamarkan penuh di tabel Registry)
     const canSeeFull = canViewFullData(nurse) || state.privacyModeRevealed;
-    const nipDisplay = (!canSeeFull || isNikIdentifier(nurse)) ? maskNip(nurse.nip) : nurse.nip;
+    const nipDisplay = isNikIdentifier(nurse) ? maskNikCompletely() : (canSeeFull ? nurse.nip : maskNip(nurse.nip));
     const strDisplay = canSeeFull ? nurse.strNumber : maskStr(nurse.strNumber);
 
     let statusContent = `
@@ -10392,7 +10398,7 @@ function viewNurseDetail(nurseId) {
   const avatar = nurse.avatar || 'https://images.unsplash.com/photo-1594824813589-4a0b271d50c1?w=150&auto=format&fit=crop&q=80';
 
   const canSeeFull = canViewFullData(nurse) || state.privacyModeRevealed;
-  const nipDisplay = (!canSeeFull || isNikIdentifier(nurse)) ? maskNip(nurse.nip) : nurse.nip;
+  const nipDisplay = isNikIdentifier(nurse) ? maskNikCompletely() : (canSeeFull ? nurse.nip : maskNip(nurse.nip));
   const strDisplay = canSeeFull ? nurse.strNumber : maskStr(nurse.strNumber);
 
   if (modalBody) {
@@ -14200,7 +14206,7 @@ function openCariPegawaiDetail(resultIndex) {
     <div class="cari-detail-grid">
       <div class="cari-detail-item">
         <div class="cari-detail-item-label">${escapeHtml(item.jenis)}</div>
-        <div class="cari-detail-item-val cari-id-code">${escapeHtml(item.id)}</div>
+        <div class="cari-detail-item-val cari-id-code">${(String(item.jenis || '').toUpperCase() === 'NIK' || /^\d{16}$/.test(String(item.id || '').replace(/\s+/g, ''))) ? maskNikCompletely() : escapeHtml(item.id)}</div>
       </div>
       <div class="cari-detail-item">
         <div class="cari-detail-item-label">ID Pegawai RSUD</div>

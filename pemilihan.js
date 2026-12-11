@@ -412,7 +412,9 @@
     container.innerHTML = state.candidates.map(c => {
       const hasNum = hasBallotNumber(c);
       const noStr = hasNum ? formatNum(c.number) : '';
-      const badgeLabel = hasNum ? `NOMOR URUT ${noStr}` : 'NO. URUT BELUM DITETAPKAN';
+      const badgeHtml = hasNum
+        ? `<div style="position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 900; font-size: 0.74rem; padding: 3px 10px; border-radius: 20px;">NOMOR URUT ${noStr}</div>`
+        : '';
       let btnHtml = '';
       if (canVoteNow) {
         btnHtml = `
@@ -440,9 +442,7 @@
       return `
         <div style="background: var(--bg-surface); border: 2px solid ${canVoteNow ? '#cbd5e1' : '#e2e8f0'}; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; opacity: ${canVoteNow ? '1' : '0.85'};">
           <div style="background: ${c.photoGradient}; padding: 1.5rem 1rem; text-align: center; color: #ffffff; position: relative;">
-            <div style="position: absolute; top: 12px; left: 12px; background: rgba(255,255,255,0.25); border: 1px solid rgba(255,255,255,0.3); color: #fff; font-weight: 900; font-size: 0.74rem; padding: 3px 10px; border-radius: 20px;">
-              ${badgeLabel}
-            </div>
+            ${badgeHtml}
             <div style="width: 72px; height: 72px; margin: 0 auto; border-radius: 50%; background: rgba(255,255,255,0.2); border: 3px solid rgba(255,255,255,0.6); display: flex; align-items: center; justify-content: center; font-size: 1.65rem; font-weight: 900;">
               ${c.isAbstain ? '<i class="fa-solid fa-ban fa-sm"></i>' : escapeHtml(getCandidateInitials(c.name))}
             </div>
@@ -486,7 +486,15 @@
     const numEl = document.getElementById('modalVoteCandNum');
     const nameEl = document.getElementById('modalVoteCandName');
     const unitEl = document.getElementById('modalVoteCandUnit');
-    if (numEl) numEl.textContent = hasBallotNumber(cand) ? `NOMOR URUT ${formatNum(cand.number)}` : 'NOMOR URUT BELUM DITETAPKAN';
+    if (numEl) {
+      if (hasBallotNumber(cand)) {
+        numEl.textContent = `NOMOR URUT ${formatNum(cand.number)}`;
+        numEl.style.display = 'inline-block';
+      } else {
+        numEl.textContent = '';
+        numEl.style.display = 'none';
+      }
+    }
     if (nameEl) nameEl.textContent = cand.name;
     if (unitEl) unitEl.textContent = cand.unit;
 
@@ -732,7 +740,7 @@
       <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 0.9rem 1.15rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
         <div style="font-size: 0.84rem; color: #115e59;">
           <i class="fa-solid fa-circle-play" style="color: #0d5f5b;"></i>
-          <strong>Video Visi &amp; Misi (Click-to-Play):</strong> Klik tombol putar pada kartu calon untuk memuat video. Halaman tetap ringan dan hemat kuota.${allHaveNumbers ? '' : ' <em>(Nomor urut resmi belum ditetapkan panitia; daftar ditampilkan sesuai abjad.)</em>'}
+          <strong>Video Visi &amp; Misi (Click-to-Play):</strong> Klik tombol putar pada kartu calon untuk memuat video. Halaman tetap ringan dan hemat kuota.${allHaveNumbers ? '' : ' <em>(Daftar calon ditampilkan sesuai abjad.)</em>'}
         </div>
         <span style="background: #0d5f5b; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;">
           ${state.candidates.length} Calon Ketua Komite

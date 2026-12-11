@@ -161,11 +161,12 @@ test('12. Nama tenaga pada Proyeksi Pensiun dibatasi khusus akun Pengurus Komite
   assert.ok(appCode.includes('const canSeeRetNames = isKomiteAdminUser()'), 'Guard isKomiteAdminUser() tidak ditemukan di renderRetirementProjectionChart');
 });
 
-test('13. NIK selalu disamarkan pada Registry E-Kredensialing & detail tenaga', () => {
+test('13. NIK selalu disamarkan penuh pada Registry E-Kredensialing & detail tenaga', () => {
   const appCode = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
   assert.ok(/function isNikIdentifier\s*\(/.test(appCode), 'Helper isNikIdentifier() tidak ditemukan di app.js');
-  const guardMatches = appCode.match(/\(!canSeeFull \|\| isNikIdentifier\(nurse\)\) \? maskNip\(nurse\.nip\)/g) || [];
-  assert.strictEqual(guardMatches.length, 2, 'Guard penyamaran NIK harus terpasang di tabel Registry dan modal Detail');
+  assert.ok(/function maskNikCompletely\s*\(/.test(appCode), 'Helper maskNikCompletely() tidak ditemukan di app.js');
+  const guardMatches = appCode.match(/isNikIdentifier\(nurse\) \? maskNikCompletely\(\)/g) || [];
+  assert.strictEqual(guardMatches.length, 2, 'Guard penyamaran penuh NIK harus terpasang di tabel Registry dan modal Detail');
 });
 
 console.log(`\nTotal passed: ${passed}/13`);
