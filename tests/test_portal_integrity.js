@@ -169,6 +169,42 @@ test('13. NIK selalu disamarkan penuh pada Registry E-Kredensialing & detail ten
   assert.strictEqual(guardMatches.length, 2, 'Guard penyamaran penuh NIK harus terpasang di tabel Registry dan modal Detail');
 });
 
-console.log(`\nTotal passed: ${passed}/13`);
+test('14. Sanitasi XSS escapeHtml() pada app.js berfungsi akurat dan dipakai di katalog White Book', () => {
+  const appCode = fs.readFileSync(path.join(ROOT, 'app.js'), 'utf8');
+  const fnMatch = appCode.match(/function escapeHtml\s*\([^)]*\)\s*\{[\s\S]*?\n\}/);
+  assert.ok(fnMatch, 'Definisi function escapeHtml() tidak ditemukan di app.js');
+  const sandbox = {};
+  vm.createContext(sandbox);
+  vm.runInContext(fnMatch[0], sandbox);
+  assert.strictEqual(sandbox.escapeHtml('<img src=x onerror="alert(\'1\')">&'), '&lt;img src=x onerror=&quot;alert(&#39;1&#39;)&quot;&gt;&amp;');
+  assert.strictEqual(sandbox.escapeHtml(null), '');
+  assert.strictEqual(sandbox.escapeHtml(undefined), '');
+  assert.strictEqual(sandbox.escapeHtml(0), '0');
+  assert.ok(appCode.includes('(Kategori: ${escapeHtml(cat)})'), 'Parameter cat pada countInfo.innerHTML wajib di-escape dengan escapeHtml(cat)');
+  assert.ok(appCode.includes('(Pencarian: "${escapeHtml(query)}")'), 'Parameter query pada countInfo.innerHTML wajib di-escape dengan escapeHtml(query)');
+});
+
+test('15. Sanitasi CSV exportCsv() pada elogbook.js menahan formula injection & tanda kutip ganda', () => {
+  const elogCode = fs.readFileSync(path.join(ROOT, 'elogbook.js'), 'utf8');
+  const exportMatch = elogCode.match(/function exportCsv\s*\(\)\s*\{[\s\S]*?const blob = new Blob/);
+  assert.ok(exportMatch, 'Fungsi exportCsv() tidak ditemukan di elogbook.js');
+  const sanitizeMatch = exportMatch[0].match(/const sanitize = \(str\) => \{[\s\S]*?\};/);
+  assert.ok(sanitizeMatch, 'Helper sanitize() di exportCsv() tidak ditemukan');
+  const sandbox = {};
+  vm.createContext(sandbox);
+  vm.runInContext(`${sanitizeMatch[0]}\nthis.sanitize = sanitize;`, sandbox);
+  assert.strictEqual(sandbox.sanitize('=CMD()'), `"'=CMD()"`);
+  assert.strictEqual(sandbox.sanitize(' +SUM(A1:A2)'), `"' +SUM(A1:A2)"`);
+  assert.strictEqual(sandbox.sanitize('-2+3'), `"'-2+3"`);
+  assert.strictEqual(sandbox.sanitize('@HYPERLINK("x")'), `"'@HYPERLINK(""x"")"`);
+  assert.strictEqual(sandbox.sanitize('Normal "teks", aman'), '"Normal ""teks"", aman"');
+  assert.strictEqual(sandbox.sanitize(null), '""');
+  assert.strictEqual(sandbox.sanitize(0), '"0"');
+  // Pastikan semua 12 kolom di-sanitize
+  const sanitizeCalls = exportMatch[0].match(/sanitize\(/g) || [];
+  assert.ok(sanitizeCalls.length >= 12, `Semua 12 kolom CSV harus melalui sanitize() (ditemukan ${sanitizeCalls.length})`);
+});
+
+console.log(`\nTotal passed: ${passed}/15`);
 process.exit(process.exitCode || 0);
 

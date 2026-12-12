@@ -7185,3 +7185,23 @@ button,
     animation: none !important;
   }
 }
+
+/* ==========================================================================
+   FRONTEND DESIGN TYPOGRAPHIC & NUMERICAL PRECISION POLISH
+   ========================================================================== */
+h1, h2, h3, .section-title, .hero-title {
+  text-wrap: balance;
+}
+
+p, .section-subtitle, .hero-subtitle {
+  text-wrap: pretty;
+}
+
+table td,
+table th,
+.stat-num,
+.stat-value,
+.kpi-value,
+.cari-id-code {
+  font-variant-numeric: tabular-nums;
+}

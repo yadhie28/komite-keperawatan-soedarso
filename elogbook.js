@@ -5522,19 +5522,23 @@
     const records = getRecords();
     let csv = "ID,Tanggal,Shift,No.RM,Perawat,Unit,Diagnosis_SDKI,Intervensi_SIKI,Luaran_SLKI,Kategori,Status_Verifikasi,Catatan\n";
     records.forEach(r => {
-      const sanitize = (str) => '"' + (str || '').replace(/"/g, '""') + '"';
+      const sanitize = (str) => {
+        const raw = String(str ?? '');
+        const safe = /^\s*[=+\-@\t\r]/.test(raw) ? "'" + raw : raw;
+        return '"' + safe.replace(/"/g, '""') + '"';
+      };
       csv += [
-        r.id,
-        r.date,
-        r.shift,
-        r.patientMrn,
+        sanitize(r.id),
+        sanitize(r.date),
+        sanitize(r.shift),
+        sanitize(r.patientMrn),
         sanitize(r.nurseName),
         sanitize(r.workUnit),
         sanitize(r.sdkiDiagnosis),
         sanitize(r.sikiIntervention),
         sanitize(r.slkiOutcome),
-        r.actionCategory,
-        r.verifiedByHeadNurse ? 'Disetujui' : 'Menunggu Review',
+        sanitize(r.actionCategory),
+        sanitize(r.verifiedByHeadNurse ? 'Disetujui' : 'Menunggu Review'),
         sanitize(r.notes)
       ].join(',') + "\n";
     });

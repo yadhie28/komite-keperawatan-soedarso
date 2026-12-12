@@ -8344,7 +8344,7 @@ function renderWhiteBookCatalog(cat = 'all', query = '') {
   }
 
   if (countInfo) {
-    countInfo.innerHTML = `Menampilkan <strong>${matches.length}</strong> tindakan White Book ${catLower !== 'all' ? `(Kategori: ${cat})` : ''} ${qLower ? `(Pencarian: "${escapeHtml(query)}")` : ''}`;
+    countInfo.innerHTML = `Menampilkan <strong>${matches.length}</strong> tindakan White Book ${catLower !== 'all' ? `(Kategori: ${escapeHtml(cat)})` : ''} ${qLower ? `(Pencarian: "${escapeHtml(query)}")` : ''}`;
   }
 
   if (matches.length === 0) {
