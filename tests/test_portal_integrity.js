@@ -205,6 +205,29 @@ test('15. Sanitasi CSV exportCsv() pada elogbook.js menahan formula injection & 
   assert.ok(sanitizeCalls.length >= 12, `Semua 12 kolom CSV harus melalui sanitize() (ditemukan ${sanitizeCalls.length})`);
 });
 
-console.log(`\nTotal passed: ${passed}/15`);
+test('16. Privasi Proyeksi Pensiun: tidak ada nama/NIP di KOMKEP_PROYEKSI_PENSIUN_ANON & tidak ada tanggal pensiun di KOMKEP_PEGAWAI_717', () => {
+  const sandbox = { window: {} };
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'data_pegawai_manifest.js'), 'utf8'), sandbox);
+  const pegawai = sandbox.window.KOMKEP_PEGAWAI_717;
+  const anonRet = sandbox.window.KOMKEP_PROYEKSI_PENSIUN_ANON;
+  assert.ok(Array.isArray(pegawai) && pegawai.length > 0, 'KOMKEP_PEGAWAI_717 harus berupa array non-kosong');
+  assert.ok(Array.isArray(anonRet) && anonRet.length > 0, 'KOMKEP_PROYEKSI_PENSIUN_ANON harus berupa array non-kosong');
+  for (const p of pegawai) {
+    assert.ok(!('pensiun' in p) && !('pensiunIso' in p) && !('tmt' in p) && !('tmtIso' in p) && !('bup' in p),
+      'KOMKEP_PEGAWAI_717 publik tidak boleh menyimpan field tmt/bup/pensiun');
+  }
+  for (const r of anonRet) {
+    assert.ok(!('nama' in r) && !('id' in r) && !('peg' in r),
+      'KOMKEP_PROYEKSI_PENSIUN_ANON publik tidak boleh menyimpan nama, id/NIP/NIK, atau peg');
+    assert.ok(typeof r.retKey === 'string' && r.retKey.startsWith('RET-'), 'Setiap baris anonim wajib memiliki retKey');
+  }
+  // Validasi sintaks skrip Google Apps Script khusus pengurus
+  const gasPath = path.join(ROOT, 'google_apps_script_pensiun_pengurus.js');
+  assert.ok(fs.existsSync(gasPath), 'File google_apps_script_pensiun_pengurus.js tidak ditemukan');
+  new vm.Script(fs.readFileSync(gasPath, 'utf8'), { filename: 'google_apps_script_pensiun_pengurus.js' });
+});
+
+console.log(`\nTotal passed: ${passed}/16`);
 process.exit(process.exitCode || 0);
 

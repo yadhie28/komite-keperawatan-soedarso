@@ -4528,11 +4528,80 @@ window.retSetSearch = function (q) {
   renderRetirementProjectionChart();
 };
 
+window._retPrivateNamesMap = window._retPrivateNamesMap || null;
+window._retPrivateNamesLoading = false;
+
+window.retLockPrivateNames = function () {
+  window._retPrivateNamesMap = null;
+  try { sessionStorage.removeItem('komkep_pensiun_admin_key'); } catch (e) {}
+  renderRetirementProjectionChart();
+  if (typeof showToast === 'function') {
+    showToast('Daftar nama calon pensiun dikunci kembali dari memori sesi.', 'info');
+  }
+};
+
+window.retUnlockPrivateNames = async function (silentKey) {
+  if (!isKomiteAdminUser()) {
+    if (typeof showToast === 'function') {
+      showToast('Akses ditolak: hanya akun Pengurus Komite yang dapat membuka nama calon pensiun.', 'warning');
+    }
+    return;
+  }
+  const gasUrl = (window.KOMKEP_CONFIG && window.KOMKEP_CONFIG.GAS_PENSIUN_URL || '').trim();
+  if (!gasUrl) {
+    if (typeof showToast === 'function') {
+      showToast('Endpoint GAS_PENSIUN_URL di config.js belum diisi. Deploy google_apps_script_pensiun_pengurus.js terlebih dahulu.', 'warning');
+    }
+    return;
+  }
+
+  let pin = silentKey || '';
+  if (!pin) {
+    try { pin = sessionStorage.getItem('komkep_pensiun_admin_key') || ''; } catch (e) {}
+  }
+  if (!pin) {
+    pin = window.prompt('Masukkan Kunci Akses Pengurus Komite (PENSIUN_ADMIN_KEY) untuk memuat nama calon pensiun dari server privat:');
+    if (!pin) return;
+  }
+
+  window._retPrivateNamesLoading = true;
+  renderRetirementProjectionChart();
+  try {
+    const resp = await fetch(gasUrl, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ action: 'getRetireeNames', key: pin.trim() })
+    });
+    const data = await resp.json();
+    if (!data || !data.ok || !data.map) {
+      try { sessionStorage.removeItem('komkep_pensiun_admin_key'); } catch (e) {}
+      throw new Error((data && data.error) || 'Gagal memuat data dari server Apps Script.');
+    }
+    window._retPrivateNamesMap = data.map;
+    try { sessionStorage.setItem('komkep_pensiun_admin_key', pin.trim()); } catch (e) {}
+    if (typeof showToast === 'function') {
+      showToast(`Berhasil memuat ${data.count || Object.keys(data.map).length} nama calon pensiun dari server privat pengurus.`, 'success');
+    }
+  } catch (err) {
+    if (typeof showToast === 'function') {
+      showToast('Gagal membuka nama calon pensiun: ' + (err && err.message ? err.message : String(err)), 'error');
+    }
+  } finally {
+    window._retPrivateNamesLoading = false;
+    renderRetirementProjectionChart();
+  }
+};
+
 function renderRetirementProjectionChart() {
   const container = document.getElementById('chartRetirementProjection');
   if (!container) return;
 
-  const roster = Array.isArray(window.KOMKEP_PEGAWAI_717) ? window.KOMKEP_PEGAWAI_717 : [];
+  const roster = Array.isArray(window.KOMKEP_PROYEKSI_PENSIUN_ANON) ? window.KOMKEP_PROYEKSI_PENSIUN_ANON : [];
+  const canSeeRetNames = isKomiteAdminUser();
+  const privMap = (canSeeRetNames && window._retPrivateNamesMap && typeof window._retPrivateNamesMap === 'object')
+    ? window._retPrivateNamesMap
+    : null;
+  const hasUnlockedNames = !!(canSeeRetNames && privMap);
   const st = window._retState;
   const now = new Date();
   const baseYear = Math.max(2026, now.getFullYear());
@@ -4569,7 +4638,9 @@ function renderRetirementProjectionChart() {
     const remM = Math.max(0, remMonths) % 12;
     const sisaStr = remMonths <= 0 ? 'Jatuh Tempo' : (remY > 0 ? `${remY} thn ${remM} bln` : `${remM} bln`);
 
-    return { ...p, pYear, remMonths, masaKerjaStr, sisaStr };
+    const privRec = (privMap && p.retKey) ? privMap[p.retKey] : null;
+    const resolvedNama = privRec && privRec.nama ? privRec.nama : '';
+    return { ...p, nama: resolvedNama, pYear, remMonths, masaKerjaStr, sisaStr };
   });
 
   const avgMasaKerja = asnCount ? (totalMasaKerjaYrs / asnCount).toFixed(1) : '0.0';
@@ -4612,8 +4683,7 @@ function renderRetirementProjectionChart() {
     `;
   }).join('');
 
-  // Filter table rows (nama tenaga pensiun hanya dapat dicari & dilihat oleh akun Pengurus Komite)
-  const canSeeRetNames = isKomiteAdminUser();
+  // Filter table rows (nama tenaga pensiun hanya dapat dicari & dilihat oleh akun Pengurus Komite via server privat GAS)
   const q = String(st.search || '').trim().toLowerCase();
   let list = enriched.filter(x => {
     if (st.selectedYear) {
@@ -4623,14 +4693,14 @@ function renderRetirementProjectionChart() {
       if (x.pYear > maxY) return false;
     }
     if (q) {
-      const hay = (canSeeRetNames
+      const hay = (hasUnlockedNames
         ? `${x.nama} ${x.unit} ${x.pend} ${x.status} ${x.pensiun}`
         : `${x.unit} ${x.pend} ${x.status} ${x.pensiun}`
       ).toLowerCase();
       if (!hay.includes(q)) return false;
     }
     return true;
-  }).sort((a, b) => (a.pensiunIso || '9999').localeCompare(b.pensiunIso || '9999') || a.nama.localeCompare(b.nama));
+  }).sort((a, b) => (a.pensiunIso || '9999').localeCompare(b.pensiunIso || '9999') || (a.nama || a.unit || '').localeCompare(b.nama || b.unit || ''));
 
   const displayLimit = 60;
   const shown = list.slice(0, displayLimit);
@@ -4696,7 +4766,13 @@ function renderRetirementProjectionChart() {
             <button type="button" class="pk-chip ${!st.selectedYear && st.horizon === '10' ? 'active' : ''}" onclick="retSetHorizon('10')">≤ 10 Tahun (2026–2036)</button>
             <button type="button" class="pk-chip ${!st.selectedYear && st.horizon === 'all' ? 'active' : ''}" onclick="retSetHorizon('all')">Semua (${roster.length})</button>
           </div>
-          <input type="text" id="retSearchInput" class="pk-infog-input" style="max-width:280px;" placeholder="${canSeeRetNames ? 'Cari nama, unit, pendidikan...' : 'Cari unit, pendidikan, status...'}" value="${escapeInfogHtml(st.search)}" oninput="retSetSearch(this.value)" />
+          <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+            <input type="text" id="retSearchInput" class="pk-infog-input" style="max-width:280px;" placeholder="${hasUnlockedNames ? 'Cari nama, unit, pendidikan...' : 'Cari unit, pendidikan, status...'}" value="${escapeInfogHtml(st.search)}" oninput="retSetSearch(this.value)" />
+            ${canSeeRetNames ? (hasUnlockedNames
+              ? `<button type="button" class="pk-chip" onclick="retLockPrivateNames()" title="Kunci kembali nama calon pensiun dari memori sesi"><i class="fa-solid fa-lock"></i> Kunci Nama</button>`
+              : `<button type="button" class="pk-chip active" onclick="retUnlockPrivateNames()" ${window._retPrivateNamesLoading ? 'disabled' : ''} title="Muat nama calon pensiun dari server privat Google Apps Script khusus Pengurus Komite"><i class="fa-solid fa-key"></i> ${window._retPrivateNamesLoading ? 'Memuat...' : 'Buka Nama (Server Pengurus)'}</button>`
+            ) : ''}
+          </div>
         </div>
       </div>
 
@@ -4721,7 +4797,7 @@ function renderRetirementProjectionChart() {
                 <tr>
                   <td style="font-family:var(--font-mono); color:var(--text-muted);">${idx + 1}</td>
                   <td>
-                    <div style="font-weight:700; color:${canSeeRetNames ? 'var(--text-main)' : 'var(--text-muted)'};">${canSeeRetNames ? escapeInfogHtml(p.nama) : '<i class="fa-solid fa-lock" style="font-size:0.72rem; margin-right:5px;"></i>Terlindungi (Khusus Pengurus Komite)'}</div>
+                    <div style="font-weight:700; color:${hasUnlockedNames ? 'var(--text-main)' : 'var(--text-muted)'};">${hasUnlockedNames && p.nama ? escapeInfogHtml(p.nama) : (canSeeRetNames ? '<i class="fa-solid fa-key" style="font-size:0.72rem; margin-right:5px;"></i>Terkunci di Server Pengurus' : '<i class="fa-solid fa-lock" style="font-size:0.72rem; margin-right:5px;"></i>Terlindungi (Khusus Pengurus Komite)')}</div>
                     <div style="font-size:0.72rem; color:var(--text-muted);">${escapeInfogHtml(p.kat)} · ${escapeInfogHtml(p.jk || '-')}</div>
                   </td>
                   <td style="font-size:0.78rem; font-weight:600;">${escapeInfogHtml(p.unit)}</td>
@@ -4746,7 +4822,7 @@ function renderRetirementProjectionChart() {
       </div>
 
       <div class="pk-infog-footer">
-        <span>Menampilkan <strong>${shown.length}</strong>${list.length > displayLimit ? ` dari ${list.length}` : ''} pegawai${st.selectedYear ? ` pensiun tahun ${st.selectedYear}` : ''}.${canSeeRetNames ? '' : ' <em>(Nama tenaga yang akan pensiun hanya terlihat oleh akun Pengurus Komite Keperawatan.)</em>'}</span>
+        <span>Menampilkan <strong>${shown.length}</strong>${list.length > displayLimit ? ` dari ${list.length}` : ''} pegawai${st.selectedYear ? ` pensiun tahun ${st.selectedYear}` : ''}.${hasUnlockedNames ? ' <em>(Nama dimuat dari server privat Pengurus Komite.)</em>' : ' <em>(Nama tenaga yang akan pensiun disimpan di server privat dan hanya dapat dibuka oleh Pengurus Komite Keperawatan.)</em>'}</span>
         <span>BUP 58 tahun (Terampil/Ahli Pertama–Muda/BLUD) &amp; BUP 60 tahun (Ahli Madya / Gol. IV · 32 PNS) sesuai data kepegawaian 23 Nov 2026.</span>
       </div>
     </div>
