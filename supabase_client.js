@@ -111,6 +111,78 @@
   const KEY_PASS_HASHES = 'komkep_sim2_password_hashes';
   const KEY_PASS_CHANGED = 'komkep_sim2_passwords_changed';
   const KEY_LOGIN_ATTEMPTS = 'komkep_sim2_login_attempts';
+  const NON_PENGURUS_PASS_RESET_EPOCH = '2026-12-12-reset-non-pengurus';
+  const KEY_NON_PENGURUS_RESET_EPOCH = 'komkep_non_pengurus_pass_reset_epoch';
+
+  function getPengurusNipSet() {
+    const adminList = (window.KOMITE_DATA && Array.isArray(window.KOMITE_DATA.adminUsers))
+      ? window.KOMITE_DATA.adminUsers
+      : [];
+    const set = new Set();
+    adminList.forEach(a => {
+      if (a && a.nip) set.add(normalizeId(a.nip));
+    });
+    return set;
+  }
+
+  function hasPasswordChangedInCurrentEpoch(idLogin) {
+    try {
+      const changedList = JSON.parse(localStorage.getItem(KEY_PASS_CHANGED) || '[]');
+      return Array.isArray(changedList) && changedList.includes(normalizeId(idLogin));
+    } catch (_) {
+      return false;
+    }
+  }
+
+  function enforceNonPengurusPasswordResetEpoch() {
+    try {
+      const pengurusSet = getPengurusNipSet();
+      if (pengurusSet.size === 0) return false;
+      if (localStorage.getItem(KEY_NON_PENGURUS_RESET_EPOCH) === NON_PENGURUS_PASS_RESET_EPOCH) {
+        return false;
+      }
+
+      // 1. Bersihkan hash password kustom milik non-pengurus (pertahankan akun pengurus)
+      const hashMap = JSON.parse(localStorage.getItem(KEY_PASS_HASHES) || '{}');
+      const nextHashes = {};
+      Object.keys(hashMap).forEach(k => {
+        if (pengurusSet.has(normalizeId(k))) nextHashes[k] = hashMap[k];
+      });
+      localStorage.setItem(KEY_PASS_HASHES, JSON.stringify(nextHashes));
+
+      // 2. Bersihkan penanda ganti password milik non-pengurus
+      const changedList = JSON.parse(localStorage.getItem(KEY_PASS_CHANGED) || '[]');
+      const nextChanged = Array.isArray(changedList)
+        ? changedList.filter(k => pengurusSet.has(normalizeId(k)))
+        : [];
+      localStorage.setItem(KEY_PASS_CHANGED, JSON.stringify(nextChanged));
+
+      // 3. Bersihkan kunci gagal login non-pengurus
+      const attemptsMap = JSON.parse(localStorage.getItem(KEY_LOGIN_ATTEMPTS) || '{}');
+      const nextAttempts = {};
+      Object.keys(attemptsMap).forEach(k => {
+        if (pengurusSet.has(normalizeId(k))) nextAttempts[k] = attemptsMap[k];
+      });
+      localStorage.setItem(KEY_LOGIN_ATTEMPTS, JSON.stringify(nextAttempts));
+
+      // 4. Jika sesi aktif saat ini bukan pengurus, hapus agar login ulang dengan password standar
+      const activeRaw = localStorage.getItem('komite_auth_user');
+      if (activeRaw) {
+        try {
+          const activeUser = JSON.parse(activeRaw);
+          const activeNip = normalizeId(activeUser && (activeUser.nip || activeUser.id_login || activeUser.username));
+          if (!activeUser || (!activeUser.isPengurus && !pengurusSet.has(activeNip))) {
+            localStorage.removeItem('komite_auth_user');
+          }
+        } catch (_) {}
+      }
+
+      localStorage.setItem(KEY_NON_PENGURUS_RESET_EPOCH, NON_PENGURUS_PASS_RESET_EPOCH);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
 
   function getCustomPasswordHash(idLogin) {
     try {
@@ -192,6 +264,7 @@
      1. LOGIN DENGAN NIP/NIPPPK/NIK TANPA SPASI & PASSWORD AWAL 'soedarso2026'
      ========================================================================== */
   async function login(usernameOrId, password) {
+    enforceNonPengurusPasswordResetEpoch();
     const cleanId = normalizeId(usernameOrId);
     const cleanPass = String(password || '').trim();
 
@@ -218,10 +291,9 @@
         const resp = await fetch('data_pegawai_manifest.js?v=20261124f');
         if (resp.ok) {
           const txt = await resp.text();
-          const sIdx = txt.indexOf('[');
-          const eIdx = txt.lastIndexOf(']');
-          if (sIdx !== -1 && eIdx > sIdx) {
-            pegawaiList = JSON.parse(txt.slice(sIdx, eIdx + 1));
+          const arrMatch = txt.match(/window\.KOMKEP_PEGAWAI_717\s*=\s*(\[[\s\S]*?\]);/);
+          if (arrMatch && arrMatch[1]) {
+            pegawaiList = JSON.parse(arrMatch[1]);
             window.KOMKEP_PEGAWAI_717 = pegawaiList;
           }
         }
@@ -253,11 +325,12 @@
       try {
         const accRes = await callCentralApi('cek_akun', { nip: lookupId });
         if (accRes && accRes.ok) {
-          if (accRes.ditemukan && accRes.hash_sandi) {
+          const allowRemoteHash = Boolean(matchedAdmin) || hasPasswordChangedInCurrentEpoch(lookupId);
+          if (allowRemoteHash && accRes.ditemukan && accRes.hash_sandi) {
             remoteHash = accRes.hash_sandi;
             setCustomPasswordHash(lookupId, remoteHash);
           } else {
-            // Jika belum ada / sudah direset di server pusat, bersihkan sisa hash lokal agar kembali ke sandi awal
+            // Non-pengurus yang belum ganti sandi pada epoch ini dikembalikan ke sandi standar 'soedarso2026'
             clearCustomPasswordHash(lookupId);
           }
           if (accRes.ditemukan && accRes.gmail) {
@@ -797,7 +870,8 @@
   }
 
   window.SupabaseKomkep = {
-    init: function () {},
+    init: function () { enforceNonPengurusPasswordResetEpoch(); },
+    enforceNonPengurusPasswordResetEpoch,
     escapeHtml,
     normalizeId,
     maskId,

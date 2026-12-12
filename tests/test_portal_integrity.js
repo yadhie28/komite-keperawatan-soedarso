@@ -228,6 +228,39 @@ test('16. Privasi Proyeksi Pensiun: tidak ada nama/NIP di KOMKEP_PROYEKSI_PENSIU
   new vm.Script(fs.readFileSync(gasPath, 'utf8'), { filename: 'google_apps_script_pensiun_pengurus.js' });
 });
 
-console.log(`\nTotal passed: ${passed}/16`);
+test('17. Reset password standar (soedarso2026) membersihkan hash non-pengurus dan mempertahankan hash Pengurus Komite', () => {
+  const store = {
+    komkep_sim2_password_hashes: JSON.stringify({
+      '198001012005011001': 'hash_pengurus_tetap',
+      '199505052020122002': 'hash_perawat_lama'
+    }),
+    komkep_sim2_passwords_changed: JSON.stringify(['198001012005011001', '199505052020122002'])
+  };
+  const localStorageMock = {
+    getItem: (k) => (k in store ? store[k] : null),
+    setItem: (k, v) => { store[k] = String(v); },
+    removeItem: (k) => { delete store[k]; }
+  };
+  const sandbox = {
+    window: {
+      KOMITE_DATA: { adminUsers: [{ nip: '198001012005011001', name: 'Pengurus Uji', role: 'Ketua Komite' }] },
+      KOMKEP_CONFIG: {}
+    },
+    localStorage: localStorageMock,
+    console
+  };
+  sandbox.globalThis = sandbox;
+  vm.createContext(sandbox);
+  vm.runInContext(fs.readFileSync(path.join(ROOT, 'supabase_client.js'), 'utf8'), sandbox);
+  const changed = sandbox.window.SupabaseKomkep.enforceNonPengurusPasswordResetEpoch();
+  assert.strictEqual(changed, true, 'Epoch reset harus berjalan pada kali pertama');
+  const hashesAfter = JSON.parse(store.komkep_sim2_password_hashes);
+  assert.strictEqual(hashesAfter['198001012005011001'], 'hash_pengurus_tetap', 'Password kustom Pengurus Komite wajib dipertahankan');
+  assert.strictEqual(hashesAfter['199505052020122002'], undefined, 'Password kustom akun non-pengurus wajib dihapus agar kembali ke soedarso2026');
+  const changedAfter = JSON.parse(store.komkep_sim2_passwords_changed);
+  assert.deepStrictEqual(changedAfter, ['198001012005011001'], 'Daftar changed hanya boleh menyisakan akun Pengurus Komite');
+});
+
+console.log(`\nTotal passed: ${passed}/17`);
 process.exit(process.exitCode || 0);
 
