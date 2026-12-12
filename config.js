@@ -16,7 +16,7 @@
 
     // URL Web App Google Apps Script khusus Pengurus Komite untuk memuat nama calon pensiun secara privat.
     // Isi dengan URL /exec hasil deploy google_apps_script_pensiun_pengurus.js (kosongkan jika belum dideploy).
-    GAS_PENSIUN_URL: '',
+    GAS_PENSIUN_URL: 'https://script.google.com/macros/s/AKfycbzrSGdPp_OsAyL5-p2VlhkPea88JpTTlkHPXrwOA6e32HOpBqDCdRsiuCnoRwgaASi3/exec',
 
     // Satu sumber kebenaran jadwal pemilihan resmi (Zona Waktu Asia/Jakarta, UTC+7)
     // Setel PEMILIHAN_AKTIF: true dan isi WAKTU_BUKA_DEFAULT & WAKTU_TUTUP_DEFAULT saat pemilihan resmi dibuka.
