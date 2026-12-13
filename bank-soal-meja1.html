@@ -879,6 +879,7 @@
         </div>
 
         <button type="button" class="btn btn-primary" id="btnSubmit">Kirim Skor ke Google Sheet</button>
+        <div id="submitFeedback" style="display:none; font-size:11.5px; padding:8px 10px; border-radius:4px; border:1px solid #bdbdbd; background:#f5f5f5; color:#111111;"></div>
         <div style="font-size:11px; color:#666666; text-align:center;">
           Kolom M &amp; N dihitung otomatis oleh rumus sheet (≥13 Sangat Baik, 9–12 Baik, &lt;9 Kurang).
         </div>
@@ -1994,7 +1995,31 @@
         await syncFromSheet();
       });
 
-      // Sync GET from Sheet (all 30 participants across Meja 1, 2, 3)
+      async function parseGasResponse_(res) {
+        const text = await res.text();
+        const trimmed = (text || '').trim();
+        if (trimmed.startsWith('<')) {
+          throw new Error('Apps Script mengembalikan halaman HTML/Login Google. Pastikan Deployment Web App disetel ke "Yang memiliki akses: Siapa saja (Anyone)".');
+        }
+        try {
+          return JSON.parse(trimmed);
+        } catch (e) {
+          throw new Error('Respons server bukan JSON valid: ' + trimmed.slice(0, 120));
+        }
+      }
+
+      function setSubmitFeedback(msg, isError) {
+        const el = document.getElementById('submitFeedback');
+        if (!el) return;
+        if (!msg) { el.style.display = 'none'; return; }
+        el.style.display = 'block';
+        el.style.background = isError ? '#262626' : '#efefef';
+        el.style.color = isError ? '#ffffff' : '#111111';
+        el.style.borderColor = isError ? '#000000' : '#9e9e9e';
+        el.textContent = msg;
+      }
+
+      // Sync from Sheet (POST action=list terlebih dahulu seperti supabase_client.js, fallback GET)
       async function syncFromSheet(silent) {
         if (!gasUrl) {
           if (!silent) openModal();
@@ -2002,15 +2027,27 @@
         }
         updateConnBadge(false, 'Menghubungkan ke Sheet...');
         try {
-          const res = await fetch(gasUrl, { method: 'GET', redirect: 'follow' });
-          const json = await res.json();
-          if (!json.ok) throw new Error(json.error || 'Respons tidak valid');
+          let json = null;
+          try {
+            const resPost = await fetch(gasUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ action: 'list' }),
+              redirect: 'follow'
+            });
+            json = await parseGasResponse_(resPost);
+          } catch (postErr) {
+            const resGet = await fetch(gasUrl, { method: 'GET', redirect: 'follow' });
+            json = await parseGasResponse_(resGet);
+          }
+          if (!json || !json.ok) throw new Error((json && json.error) || 'Respons tidak valid');
 
           (json.data || []).forEach(row => {
-            const pObj = PARTICIPANTS.find(x => x.nik === row.nik);
+            const cleanNik = String(row.nik || '').replace(/\D+/g, '');
+            const pObj = PARTICIPANTS.find(x => x.nik === cleanNik || x.nama.toLowerCase() === String(row.nama || '').toLowerCase());
             if (!pObj) return;
             if (row.catatan) pObj.catatanAwal = row.catatan;
-            const d = getDraft(row.nik);
+            const d = getDraft(pObj.nik);
             if (row.unit && !d.unit) d.unit = row.unit;
             if (row.minat && !d.minat) d.minat = row.minat;
             if (row.portofolio) d.portofolio = Number(row.portofolio);
@@ -2032,8 +2069,8 @@
           const msg = err && err.message ? err.message : String(err);
           updateConnBadge(false, 'Gagal terhubung ke Sheet');
           const stEl = document.getElementById('connStatus');
-          if (stEl) stEl.title = 'Detail galat: ' + msg + ' | Pastikan Web App Apps Script dideploy dengan akses: Siapa saja (Anyone).';
-          if (!silent) showToast('Gagal tarik data Sheet: ' + msg + ' (Cek deployment Apps Script: Akses = Siapa saja / Anyone)', 6000);
+          if (stEl) stEl.title = 'Detail galat: ' + msg;
+          if (!silent) showToast('Gagal tarik data Sheet: ' + msg, 6500);
         }
       }
 
@@ -2061,9 +2098,12 @@
         const btn = document.getElementById('btnSubmit');
         btn.disabled = true;
         btn.textContent = 'Mengirim ke Google Sheet...';
+        setSubmitFeedback('', false);
 
         const payload = {
+          action: 'save',
           nik: p.nik,
+          nama: p.nama,
           unit: d.unit,
           berkas: d.berkas,
           portofolio: d.portofolio,
@@ -2083,8 +2123,8 @@
             body: JSON.stringify(payload),
             redirect: 'follow'
           });
-          const json = await res.json();
-          if (!json.ok) throw new Error(json.error || 'Gagal menyimpan ke sheet');
+          const json = await parseGasResponse_(res);
+          if (!json || !json.ok) throw new Error((json && json.error) || 'Gagal menyimpan ke sheet');
 
           d.synced = true;
           d.sheetScore = json.score;
@@ -2092,9 +2132,14 @@
           saveDrafts();
           renderParticipantList();
           updateConnBadge(true, 'Terhubung ke Google Sheet');
-          showToast(`Tersimpan di baris ${json.row}: ${p.nama} | Score ${json.score} (${json.grade}) — ${json.rekomendasi}`, 4500);
+          const okMsg = `Tersimpan di baris ${json.row}: ${p.nama} | Score ${json.score} (${json.grade}) — ${json.rekomendasi}`;
+          setSubmitFeedback(okMsg, false);
+          showToast(okMsg, 4500);
         } catch (err) {
-          showToast('Gagal mengirim ke Sheet: ' + err.message, 5000);
+          const msg = err && err.message ? err.message : String(err);
+          const helpMsg = 'Gagal mengirim ke Sheet: ' + msg + ' | Cek Apps Script: jalankan testKoneksi(), lalu Kelola Deployment -> Versi baru -> Yang memiliki akses: Siapa saja (Anyone).';
+          setSubmitFeedback(helpMsg, true);
+          showToast('Gagal mengirim ke Sheet: ' + msg, 6500);
         } finally {
           btn.disabled = false;
           btn.textContent = 'Kirim Skor ke Google Sheet';
