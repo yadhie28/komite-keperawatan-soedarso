@@ -710,15 +710,15 @@
       <h1 id="topbarTitle">TOOL SOAL &amp; ASESMEN MITRA BESTARI — MEJA 1, 2 &amp; 3</h1>
       <p>Komite Keperawatan RSUD dr. Soedarso | Kredensial Tenaga Keperawatan BLUD (14 Desember 2026 • 30 Peserta)</p>
     </div>
-    <div class="topbar-actions">
+    <div class="topbar-actions" id="topbarActions" style="display:none;">
       <div class="status-pill" id="connStatus">
         <span class="status-dot" id="connDot"></span>
         <span id="connText">URL Web App belum diatur</span>
       </div>
-      <button class="btn btn-dark" id="btnConfig" style="display:none;">Pengaturan Koneksi Sheet</button>
+      <button class="btn btn-dark" id="btnConfig">Pengaturan Koneksi Sheet</button>
       <button class="btn btn-dark" id="btnSync">Tarik Data Sheet</button>
       <button class="btn btn-dark" id="btnExportCsv">Backup CSV</button>
-      <a class="btn btn-dark" id="btnOpenGsheet" style="display:none;" href="https://docs.google.com/spreadsheets/d/12psPyPsaE3wSr_mvQSn2JFjzaVz6KLHVlRRoqjttT2M/edit?gid=743215264#gid=743215264" target="_blank" rel="noopener">Buka Google Sheet</a>
+      <a class="btn btn-dark" id="btnOpenGsheet" href="https://docs.google.com/spreadsheets/d/12psPyPsaE3wSr_mvQSn2JFjzaVz6KLHVlRRoqjttT2M/edit?gid=743215264#gid=743215264" target="_blank" rel="noopener">Buka Google Sheet</a>
     </div>
   </header>
 
@@ -1656,7 +1656,10 @@
       let activeMeja = 1;
       let selectedIndex = 0;
       let drafts = loadDrafts();
-      let gasUrl = localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_GAS_URL;
+      const storedUrl = (localStorage.getItem(STORAGE_URL_KEY) || '').trim();
+      let gasUrl = (storedUrl && storedUrl.startsWith('https://script.google.com/macros/s/') && storedUrl.endsWith('/exec'))
+        ? storedUrl
+        : DEFAULT_GAS_URL;
 
       function getVisibleParticipants() {
         return PARTICIPANTS.filter(p => p.meja === activeMeja);
@@ -1992,9 +1995,9 @@
       });
 
       // Sync GET from Sheet (all 30 participants across Meja 1, 2, 3)
-      async function syncFromSheet() {
+      async function syncFromSheet(silent) {
         if (!gasUrl) {
-          openModal();
+          if (!silent) openModal();
           return;
         }
         updateConnBadge(false, 'Menghubungkan ke Sheet...');
@@ -2024,14 +2027,17 @@
           saveDrafts();
           renderAll();
           updateConnBadge(true, `Terhubung (${json.count} peserta Meja 1–3)`);
-          showToast('Sinkronisasi data Meja 1, 2, dan 3 dari Google Sheet berhasil.');
+          if (!silent) showToast('Sinkronisasi data Meja 1, 2, dan 3 dari Google Sheet berhasil.');
         } catch (err) {
+          const msg = err && err.message ? err.message : String(err);
           updateConnBadge(false, 'Gagal terhubung ke Sheet');
-          showToast('Gagal tarik data Sheet: ' + err.message, 5000);
+          const stEl = document.getElementById('connStatus');
+          if (stEl) stEl.title = 'Detail galat: ' + msg + ' | Pastikan Web App Apps Script dideploy dengan akses: Siapa saja (Anyone).';
+          if (!silent) showToast('Gagal tarik data Sheet: ' + msg + ' (Cek deployment Apps Script: Akses = Siapa saja / Anyone)', 6000);
         }
       }
 
-      document.getElementById('btnSync').addEventListener('click', syncFromSheet);
+      document.getElementById('btnSync').addEventListener('click', () => syncFromSheet(false));
 
       // Submit POST to Sheet (using text/plain to bypass CORS preflight on Apps Script)
       document.getElementById('btnSubmit').addEventListener('click', async () => {
@@ -2124,12 +2130,11 @@
       if (!access.allowed) {
         document.getElementById('mainWorkspace').style.display = 'none';
         document.querySelector('.meja-switcher').style.display = 'none';
-        document.querySelector('.topbar-actions').style.display = 'none';
+        document.getElementById('topbarActions').style.display = 'none';
         document.getElementById('accessLock').style.display = 'block';
       } else {
         if (access.isOwner) {
-          document.getElementById('btnConfig').style.display = 'inline-flex';
-          document.getElementById('btnOpenGsheet').style.display = 'inline-flex';
+          document.getElementById('topbarActions').style.display = 'flex';
         } else {
           // Kunci tampilan ke meja tugas masing-masing Mitra Bestari
           activeMeja = access.meja;
@@ -2141,7 +2146,7 @@
         }
         renderAll();
         if (gasUrl) {
-          syncFromSheet();
+          syncFromSheet(!access.isOwner);
         }
       }
     })();
