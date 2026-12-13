@@ -1,0 +1,1608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool Bank Soal &amp; Asesmen Mitra Bestari Meja 1 — Komite Keperawatan RSUD dr. Soedarso</title>
+  <style>
+    :root {
+      --bg: #f4f4f4;
+      --surface: #ffffff;
+      --surface-alt: #f9f9f9;
+      --border: #d4d4d4;
+      --border-strong: #9e9e9e;
+      --ink: #111111;
+      --ink-secondary: #444444;
+      --ink-muted: #6e6e6e;
+      --accent: #1f1f1f;
+      --accent-hover: #000000;
+      --badge-bg: #e8e8e8;
+      --alert-bg: #efefef;
+      --danger-bg: #262626;
+      --danger-ink: #ffffff;
+      --radius: 6px;
+      --font: Arial, Helvetica, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: var(--accent);
+      color: #ffffff;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      border-bottom: 3px solid #000000;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .topbar-brand h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+
+    .topbar-brand p {
+      margin: 2px 0 0;
+      font-size: 11.5px;
+      color: #cccccc;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      background: #333333;
+      color: #e5e5e5;
+      border: 1px solid #555555;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #999999;
+    }
+
+    .status-dot.connected { background: #ffffff; box-shadow: 0 0 0 2px rgba(255,255,255,0.3); }
+
+    .btn {
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn:hover { background: #eaeaea; border-color: #333333; }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-dark {
+      background: #333333;
+      color: #ffffff;
+      border-color: #555555;
+    }
+    .btn-dark:hover { background: #4a4a4a; border-color: #777777; }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: #000000;
+      width: 100%;
+      justify-content: center;
+      padding: 10px 14px;
+      font-size: 13px;
+    }
+    .btn-primary:hover { background: #000000; }
+
+    /* Main 3-column Layout */
+    .layout {
+      display: grid;
+      grid-template-columns: 270px minmax(0, 1fr) 360px;
+      gap: 16px;
+      padding: 16px 20px 32px;
+      max-width: 1600px;
+      margin: 0 auto;
+      align-items: start;
+    }
+
+    @media (max-width: 1180px) {
+      .layout {
+        grid-template-columns: 240px minmax(0, 1fr);
+      }
+      .scoring-panel {
+        grid-column: 1 / -1;
+        position: static !important;
+      }
+    }
+
+    @media (max-width: 820px) {
+      .layout {
+        grid-template-columns: 1fr;
+        padding: 12px;
+      }
+    }
+
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+    }
+
+    .panel-header {
+      background: #262626;
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .panel-header small {
+      font-weight: 400;
+      color: #cccccc;
+      font-size: 11px;
+    }
+
+    /* Participant List */
+    .participant-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .participant-item {
+      padding: 10px 12px;
+      border-bottom: 1px solid #e5e5e5;
+      cursor: pointer;
+      transition: background 0.1s ease;
+    }
+
+    .participant-item:last-child { border-bottom: none; }
+    .participant-item:hover { background: #f2f2f2; }
+
+    .participant-item.active {
+      background: #e6e6e6;
+      border-left: 4px solid #111111;
+      padding-left: 8px;
+    }
+
+    .p-name {
+      font-weight: 700;
+      font-size: 12.5px;
+      color: var(--ink);
+      margin-bottom: 3px;
+    }
+
+    .p-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+
+    .tag {
+      display: inline-block;
+      padding: 2px 6px;
+      border-radius: 3px;
+      font-size: 10.5px;
+      font-weight: 700;
+      background: var(--badge-bg);
+      color: #222222;
+      border: 1px solid #cccccc;
+    }
+
+    .tag-done {
+      background: #1f1f1f;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    /* Center Content: Profile & Questions */
+    .profile-card {
+      padding: 14px 16px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-alt);
+    }
+
+    .profile-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .profile-top h2 {
+      margin: 0;
+      font-size: 16px;
+      color: #000000;
+    }
+
+    .profile-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px 14px;
+      margin-top: 10px;
+      font-size: 12px;
+    }
+
+    .profile-field span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--ink-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .profile-field strong {
+      color: var(--ink);
+      font-size: 12.5px;
+    }
+
+    .critical-box {
+      margin-top: 12px;
+      padding: 10px 12px;
+      background: var(--alert-bg);
+      border: 1px solid #bdbdbd;
+      border-left: 4px solid #1f1f1f;
+      border-radius: 4px;
+      font-size: 12px;
+    }
+
+    .critical-box strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: 11.5px;
+      text-transform: uppercase;
+    }
+
+    .questions-toolbar {
+      padding: 10px 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #ffffff;
+    }
+
+    .questions-wrap {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .q-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .q-head {
+      background: #e5e5e5;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .q-title {
+      font-weight: 700;
+      font-size: 12.5px;
+      color: #000000;
+    }
+
+    .q-domain {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      background: #262626;
+      color: #ffffff;
+      border-radius: 3px;
+    }
+
+    .q-body {
+      padding: 11px 13px;
+    }
+
+    .q-prompt {
+      margin: 0 0 10px;
+      font-size: 13px;
+      color: #111111;
+    }
+
+    .q-toggle {
+      font-family: var(--font);
+      font-size: 11.5px;
+      font-weight: 700;
+      background: #f2f2f2;
+      color: #111111;
+      border: 1px solid #bdbdbd;
+      padding: 5px 10px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+
+    .q-toggle:hover { background: #e2e2e2; }
+
+    .q-answer {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      background: #fafafa;
+      border: 1px solid #dcdcdc;
+      border-radius: 4px;
+      font-size: 12.5px;
+    }
+
+    .q-answer.open { display: block; }
+
+    .q-answer p {
+      margin: 0 0 8px;
+      color: #222222;
+    }
+
+    .q-answer p:last-child { margin-bottom: 0; }
+
+    .q-rubric {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed #bdbdbd;
+      font-size: 11.5px;
+      color: #444444;
+    }
+
+    /* Right Panel: Scoring Form */
+    .scoring-panel {
+      position: sticky;
+      top: 70px;
+    }
+
+    .form-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #111111;
+    }
+
+    .field-group input[type="text"],
+    .field-group textarea {
+      width: 100%;
+      font-family: var(--font);
+      font-size: 12.5px;
+      padding: 7px 9px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: #ffffff;
+      color: #111111;
+    }
+
+    .field-group textarea { resize: vertical; min-height: 68px; }
+
+    .seg-group {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 5px;
+    }
+
+    .seg-group-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .seg-btn {
+      font-family: var(--font);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 7px 4px;
+      border: 1px solid var(--border-strong);
+      background: #ffffff;
+      color: #222222;
+      border-radius: 4px;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .seg-btn:hover { background: #eeeeee; }
+    .seg-btn.selected {
+      background: #1f1f1f;
+      color: #ffffff;
+      border-color: #000000;
+    }
+    .seg-btn:disabled {
+      opacity: 0.35;
+      cursor: not-allowed;
+      text-decoration: line-through;
+    }
+
+    .domain-row {
+      padding: 8px 10px;
+      background: #f7f7f7;
+      border: 1px solid #e0e0e0;
+      border-radius: 4px;
+    }
+
+    .domain-row-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 5px;
+      font-size: 11.5px;
+    }
+
+    .domain-row-head strong { color: #000000; }
+    .domain-row-head span { color: var(--ink-muted); font-size: 10.5px; }
+
+    .score-summary {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      padding: 10px;
+      background: #222222;
+      color: #ffffff;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .score-summary small {
+      display: block;
+      font-size: 10px;
+      color: #cccccc;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+    }
+
+    .score-summary strong {
+      font-size: 18px;
+      display: block;
+      margin-top: 2px;
+    }
+
+    .veto-warning {
+      display: none;
+      padding: 9px 10px;
+      background: var(--danger-bg);
+      color: var(--danger-ink);
+      border-radius: 4px;
+      font-size: 11.5px;
+      border-left: 4px solid #888888;
+    }
+
+    .veto-warning.show { display: block; }
+
+    .existing-note {
+      font-size: 11px;
+      color: var(--ink-secondary);
+      background: #f0f0f0;
+      padding: 6px 8px;
+      border-radius: 4px;
+      border: 1px solid #d9d9d9;
+      margin-bottom: 6px;
+    }
+
+    .checkbox-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11.5px;
+      color: var(--ink-secondary);
+      margin-top: 5px;
+      cursor: pointer;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      background: #ffffff;
+      border: 1px solid #333333;
+      border-radius: var(--radius);
+      max-width: 560px;
+      width: 100%;
+      overflow: hidden;
+    }
+
+    .modal-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .modal-footer {
+      padding: 12px 16px;
+      background: #f4f4f4;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #111111;
+      color: #ffffff;
+      padding: 11px 16px;
+      border-radius: var(--radius);
+      font-size: 12.5px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+      z-index: 200;
+      display: none;
+      max-width: 420px;
+    }
+
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-brand">
+      <h1>TOOL BANK SOAL &amp; ASESMEN MITRA BESTARI — MEJA 1</h1>
+      <p>Komite Keperawatan RSUD dr. Soedarso | Kredensial Tenaga Keperawatan BLUD (14 Desember 2026)</p>
+    </div>
+    <div class="topbar-actions">
+      <div class="status-pill" id="connStatus">
+        <span class="status-dot" id="connDot"></span>
+        <span id="connText">URL Web App belum diatur</span>
+      </div>
+      <button class="btn btn-dark" id="btnConfig">Pengaturan Koneksi Sheet</button>
+      <button class="btn btn-dark" id="btnSync">Tarik Data Sheet</button>
+      <button class="btn btn-dark" id="btnExportCsv">Backup CSV</button>
+      <a class="btn btn-dark" href="https://docs.google.com/spreadsheets/d/12psPyPsaE3wSr_mvQSn2JFjzaVz6KLHVlRRoqjttT2M/edit?gid=743215264#gid=743215264" target="_blank" rel="noopener">Buka Google Sheet</a>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: 10 PESERTA MEJA 1 -->
+    <aside class="panel">
+      <div class="panel-header">
+        <span>Peserta Meja 1 (10 Orang)</span>
+        <small id="progressCounter">0/10 selesai</small>
+      </div>
+      <ul class="participant-list" id="participantList"></ul>
+    </aside>
+
+    <!-- CENTER: PROFIL & BANK SOAL -->
+    <section class="panel">
+      <div class="panel-header">
+        <span id="centerHeaderTitle">Profil Peserta &amp; Bank Soal</span>
+        <small id="centerPackageBadge"></small>
+      </div>
+
+      <div class="profile-card" id="profileCard"></div>
+
+      <div class="questions-toolbar">
+        <strong style="font-size:12.5px;">Daftar Pertanyaan &amp; Kunci Jawaban Sesuai Jenjang</strong>
+        <div style="display:flex; gap:6px;">
+          <button class="btn" id="btnExpandAll">Buka Semua Kunci</button>
+          <button class="btn" id="btnCollapseAll">Tutup Semua Kunci</button>
+        </div>
+      </div>
+
+      <div class="questions-wrap" id="questionsWrap"></div>
+    </section>
+
+    <!-- RIGHT: PANEL PENILAIAN & KIRIM -->
+    <aside class="panel scoring-panel">
+      <div class="panel-header">
+        <span>Input Skor &amp; Kirim ke Sheet</span>
+        <small>Tab: HASIL ASESMEN</small>
+      </div>
+      <div class="form-body">
+        <div class="field-group">
+          <label for="inputUnit">Unit / Ruang Kerja (Kolom C)</label>
+          <input type="text" id="inputUnit" placeholder="Contoh: OK Bedah Sentral / Ruang Kakap" />
+        </div>
+
+        <div class="field-group">
+          <label>Status Berkas Administrasi (Kolom F–H)</label>
+          <div class="seg-group" id="berkasGroup">
+            <button type="button" class="seg-btn" data-val="SETUJU_PENUH">Setuju Penuh</button>
+            <button type="button" class="seg-btn" data-val="DGN_SYARAT">Dgn Syarat</button>
+            <button type="button" class="seg-btn" data-val="DITOLAK">Ditolak</button>
+          </div>
+        </div>
+
+        <div class="domain-row">
+          <div class="domain-row-head">
+            <strong>1. PORTOFOLIO (Kolom I)</strong>
+            <span>1 Kurang — 4 Sangat Baik</span>
+          </div>
+          <div class="seg-group-4" data-domain="portofolio">
+            <button type="button" class="seg-btn" data-val="1">1</button>
+            <button type="button" class="seg-btn" data-val="2">2</button>
+            <button type="button" class="seg-btn" data-val="3">3</button>
+            <button type="button" class="seg-btn" data-val="4">4</button>
+          </div>
+        </div>
+
+        <div class="domain-row">
+          <div class="domain-row-head">
+            <strong>2. KNOWLEDGE (Kolom J)</strong>
+            <span>Wawancara Klinis &amp; SPO</span>
+          </div>
+          <div class="seg-group-4" data-domain="knowledge">
+            <button type="button" class="seg-btn" data-val="1">1</button>
+            <button type="button" class="seg-btn" data-val="2">2</button>
+            <button type="button" class="seg-btn" data-val="3">3</button>
+            <button type="button" class="seg-btn" data-val="4">4</button>
+          </div>
+        </div>
+
+        <div class="domain-row">
+          <div class="domain-row-head">
+            <strong>3. SKILL (Kolom K)</strong>
+            <span>Psikomotor &amp; Patient Safety</span>
+          </div>
+          <div class="seg-group-4" data-domain="skill">
+            <button type="button" class="seg-btn" data-val="1">1</button>
+            <button type="button" class="seg-btn" data-val="2">2</button>
+            <button type="button" class="seg-btn" data-val="3">3</button>
+            <button type="button" class="seg-btn" data-val="4">4</button>
+          </div>
+        </div>
+
+        <div class="domain-row">
+          <div class="domain-row-head">
+            <strong>4. ATTITUDE (Kolom L)</strong>
+            <span>Etika, SBAR/TBaK &amp; Speak Up</span>
+          </div>
+          <div class="seg-group-4" data-domain="attitude">
+            <button type="button" class="seg-btn" data-val="1">1</button>
+            <button type="button" class="seg-btn" data-val="2">2</button>
+            <button type="button" class="seg-btn" data-val="3">3</button>
+            <button type="button" class="seg-btn" data-val="4">4</button>
+          </div>
+        </div>
+
+        <div class="score-summary">
+          <div>
+            <small>Total Score (Kolom M)</small>
+            <strong id="previewScore">-</strong>
+          </div>
+          <div>
+            <small>Grade Sheet (Kolom N)</small>
+            <strong id="previewGrade">-</strong>
+          </div>
+        </div>
+
+        <div class="veto-warning" id="vetoWarning">
+          <strong>Veto Keselamatan Pasien Aktif:</strong> Skor 1 pada SKILL atau ATTITUDE mencegah Rekomendasi PENUH. Pilih BERSYARAT atau TUNDA.
+        </div>
+
+        <div class="field-group">
+          <label>Rekomendasi Akhir Mitra Bestari (Kolom Q–S)</label>
+          <div class="seg-group" id="rekomGroup">
+            <button type="button" class="seg-btn" data-val="PENUH">Penuh</button>
+            <button type="button" class="seg-btn" data-val="BERSYARAT">Bersyarat</button>
+            <button type="button" class="seg-btn" data-val="TUNDA">Tunda</button>
+          </div>
+        </div>
+
+        <div class="field-group">
+          <label for="inputMinat">Minat Penempatan (Kolom U)</label>
+          <input type="text" id="inputMinat" placeholder="Contoh: Rawat Inap KMB / OK Bedah Sentral" />
+        </div>
+
+        <div class="field-group">
+          <label for="inputCatatan">Catatan Spesifik Mitra Bestari (Kolom T)</label>
+          <div class="existing-note" id="existingNoteBox" style="display:none;"></div>
+          <textarea id="inputCatatan" placeholder="Tulis catatan klinis, syarat BTCLS, atau rekomendasi supervisi..."></textarea>
+          <label class="checkbox-inline">
+            <input type="checkbox" id="chkReplaceNote" />
+            <span>Timpa catatan awal di sheet (jika tidak dicentang, catatan baru akan digabungkan)</span>
+          </label>
+        </div>
+
+        <button type="button" class="btn btn-primary" id="btnSubmit">Kirim Skor ke Google Sheet</button>
+        <div style="font-size:11px; color:#666666; text-align:center;">
+          Kolom M &amp; N dihitung otomatis oleh rumus sheet (≥13 Sangat Baik, 9–12 Baik, &lt;9 Kurang).
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <!-- MODAL PENGATURAN WEB APP URL -->
+  <div class="modal-backdrop" id="configModal">
+    <div class="modal">
+      <div class="panel-header">
+        <span>Pengaturan Koneksi Google Apps Script</span>
+        <button class="btn btn-dark" id="btnCloseModal" style="padding:3px 8px;">Tutup</button>
+      </div>
+      <div class="modal-body">
+        <p style="margin:0; font-size:12.5px; color:#333333;">
+          Tempel URL Web App (<code>/exec</code>) hasil deploy berkas <code>integrasi_bank_soal_gsheet.gs</code> pada spreadsheet
+          <strong>12psPyPsaE3wSr_mvQSn2JFjzaVz6KLHVlRRoqjttT2M</strong>.
+        </p>
+        <div class="field-group">
+          <label for="inputGasUrl">URL Web App Google Apps Script (/exec)</label>
+          <input type="text" id="inputGasUrl" placeholder="https://script.google.com/macros/s/AKfycb.../exec" />
+        </div>
+        <div style="font-size:11.5px; color:#555555; background:#f5f5f5; padding:10px; border-radius:4px; border:1px solid #dddddd;">
+          <strong>Langkah singkat deploy:</strong><br/>
+          1. Buka Google Sheet → klik <strong>Ekstensi &gt; Apps Script</strong>.<br/>
+          2. Tempel isi <code>integrasi_bank_soal_gsheet.gs</code> lalu simpan.<br/>
+          3. Klik <strong>Terapkan &gt; Deployment Baru &gt; Aplikasi Web</strong> (Jalankan sebagai: Saya; Akses: Siapa saja).<br/>
+          4. Salin URL <code>/exec</code> ke kolom di atas dan klik <strong>Simpan &amp; Uji Koneksi</strong>.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" id="btnCancelModal">Batal</button>
+        <button class="btn btn-dark" id="btnSaveConfig">Simpan &amp; Uji Koneksi</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const STORAGE_URL_KEY = 'komkep_meja1_gas_url_v1';
+      const STORAGE_DRAFTS_KEY = 'komkep_meja1_drafts_v1';
+      const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxx9I1yb3TH0b3lvs3LbGCEKuofpP0HmYLaZR0vK9c-il_jQf5atBMq00oNJUciOekf/exec';
+
+      // 10 Peserta Meja 1 terverifikasi sesuai Google Sheet (gid=743215264)
+      const PARTICIPANTS = [
+        {
+          no: 1,
+          nama: 'Ns. Rendie Rianto, S.Kep.',
+          nik: '6112012704920003',
+          pkUsulan: 'PK III (DB) / KMB & Basic OK',
+          pengalaman: '12 th RS Anugerah Bunda Khatulistiwa',
+          paket: 'D',
+          catatanAwal: '',
+          titikKritis: 'Verifikasi sertifikat Basic Kamar Operasi, kedalaman logbook kasus bedah kompleks selama 12 tahun, serta peran kepemimpinan mutu perioperatif dan analisis efisiensi layanan.'
+        },
+        {
+          no: 2,
+          nama: 'Ns. Restu Andani Hikmawati, S.Tr.Kep.',
+          nik: '6102084807960003',
+          pkUsulan: 'PK II (DB) / Basic Kamar Operasi',
+          pengalaman: '5 th OK RSIA Anugrah',
+          paket: 'D',
+          catatanAwal: 'Cek sertifikat BTCLS',
+          titikKritis: 'Wajib cek sertifikat BTCLS aktif. Evaluasi kesiapan transisi dari bedah obstetri/RSIA ke bedah umum dan multi-spesialis RS tipe B.'
+        },
+        {
+          no: 3,
+          nama: 'Ns. Wanda Heryana Rukmana, S.Kep.',
+          nik: '6103211707980002',
+          pkUsulan: 'PK II (DB) | Lampiran: PK I KMB',
+          pengalaman: '4 th Klinik Kitamura dr. Suriadi',
+          paket: 'C',
+          catatanAwal: 'Cek sertifikat BTCLS; lampiran PK I, PK Final DB PK II',
+          titikKritis: 'Wajib cek sertifikat BTCLS dan klarifikasi perbedaan PK I (lampiran) vs PK II (DB). Uji kesiapan asuhan rawat inap akut KMB di luar keahlian perawatan luka rawat jalan.'
+        },
+        {
+          no: 4,
+          nama: 'Ns. Ardi, S.Kep.',
+          nik: '6101042311930005',
+          pkUsulan: 'PK II (DB) / KMB',
+          pengalaman: '± 4–5 th (RSU Harapan Bersama, RSUD Pemangkat)',
+          paket: 'C',
+          catatanAwal: '',
+          titikKritis: 'Validasi logbook rawat inap KMB dan ketajaman clinical judgment pada pasien komorbiditas ganda di rumah sakit rujukan provinsi.'
+        },
+        {
+          no: 5,
+          nama: "Ns. Rabi'atul Adawiyah, S.Tr.Kep.",
+          nik: '6101154710000001',
+          pkUsulan: 'PK I supervisi (DB) | Lampiran: PK I KMB',
+          pengalaman: 'Belum bekerja (0 th)',
+          paket: 'A',
+          catatanAwal: '',
+          titikKritis: 'Konfirmasi penetapan PK I supervisi (Pra-PK). Fokus pada keselamatan pasien dasar, pengenalan dini sepsis/EWS, dan kepatuhan supervisi.'
+        },
+        {
+          no: 6,
+          nama: 'Ns. Yuda Permana, S.Tr.Kep.',
+          nik: '6104012002010001',
+          pkUsulan: 'PK I (DB) / KMB',
+          pengalaman: '2 th (instansi belum diisi)',
+          paket: 'B',
+          catatanAwal: '',
+          titikKritis: 'Wajib verifikasi surat pengalaman kerja 2 tahun dan nama fasilitas kesehatan asalnya sebelum menyetujui PK I mandiri.'
+        },
+        {
+          no: 7,
+          nama: 'Ns. Ratih Diyan Kumala Sari, S.Kep.',
+          nik: '6103206801960003',
+          pkUsulan: 'PK I supervisi (DB) | Lampiran: PK I KMB',
+          pengalaman: '5 th Klinik Naavagreen',
+          paket: 'A',
+          catatanAwal: '',
+          titikKritis: 'Pengalaman 5 tahun di klinik estetika tidak setara asuhan KMB rawat inap. Uji ulang dasar kegawatdaruratan, terapi IV, dan kepatuhan supervisi.'
+        },
+        {
+          no: 8,
+          nama: 'Ns. Nurhidayanti, S.Tr.Kep.',
+          nik: '6101116003020002',
+          pkUsulan: 'PK I supervisi (DB) | Lampiran: Pra PK KMB',
+          pengalaman: 'Belum bekerja (0 th)',
+          paket: 'A',
+          catatanAwal: '',
+          titikKritis: 'Lulusan baru tanpa pengalaman kerja klinis. Tekankan asesmen awal, pencegahan kesalahan obat LASA, dan komunikasi SBAR/TBaK.'
+        },
+        {
+          no: 9,
+          nama: 'Ns. Viola Pricillia, S.Kep.',
+          nik: '6172025304020002',
+          pkUsulan: 'PK I supervisi (DB) | Lampiran: Pra PK KMB',
+          pengalaman: 'Belum bekerja (lulus 2025)',
+          paket: 'A',
+          catatanAwal: '',
+          titikKritis: 'Lulusan baru 2025. Evaluasi kesiapan psikomotor dasar (akses IV/aseptik) dan pengenalan tanda bahaya klinis.'
+        },
+        {
+          no: 10,
+          nama: 'Ns. Rizki Munandar, S.Kep.',
+          nik: '2103062407030001',
+          pkUsulan: 'PK I supervisi (DB) | Lampiran: PK I KMB',
+          pengalaman: 'Tidak diisi',
+          paket: 'A',
+          catatanAwal: 'Cek sertifikat BTCLS',
+          titikKritis: 'Wajib cek sertifikat BTCLS dan konfirmasi riwayat pengalaman kerja yang kosong. Tetapkan supervisi ketat bila belum memiliki pengalaman rawat inap.'
+        }
+      ];
+
+      // Bank Soal 4 Paket (sinkron 1-to-1 dengan Dokumen Word)
+      const QUESTION_BANK = {
+        A: {
+          label: 'Paket A — Pra-PK & PK I Supervisi (KMB)',
+          items: [
+            {
+              code: 'A-01',
+              domain: 'PORTOFOLIO (Kolom I)',
+              title: 'Verifikasi Kesiapan Transisi dan Validitas Bukti Kompetensi',
+              prompt: 'Minta peserta menunjukkan STR aktif, ijazah Ners, sertifikat BTCLS (khususnya Rizki Munandar), serta logbook praktik profesi atau surat pengalaman kerja (khususnya Ratih Diyan dari klinik estetika). Tanyakan: kompetensi klinis rawat inap apa yang paling belum Anda kuasai saat ini, dan mekanisme supervisi apa yang Anda perlukan pada tiga bulan pertama?',
+              answers: [
+                'Kandidat yang layak mendapat skor baik mampu membedakan pengalaman di layanan estetika atau praktik mahasiswa dengan tanggung jawab legal sebagai perawat penanggung jawab shift di RS tipe B. Mereka jujur memetakan celah keterampilan, misalnya pengelolaan syringe pump, titrasi cairan pada pasien gagal ginjal, atau pemantauan pasca-operasi mayor.',
+                'Kejujuran terhadap celah kompetensi memudahkan kepala ruangan dan preceptor menyusun target logbook masa orientasi (FPPE awal). Peserta yang mengklaim siap menangani semua kasus tanpa supervisi padahal belum pernah bekerja di rawat inap membawa risiko keselamatan pasien.'
+              ],
+              rubric: '4: Berkas lengkap, refleksi realistis, paham alur supervisi. 3: Berkas lengkap, refleksi umum. 2: Berkas kurang (mis. BTCLS) atau kurang sadar batas kompetensi. 1: Data tidak valid atau menolak supervisi.'
+            },
+            {
+              code: 'A-02',
+              domain: 'KNOWLEDGE (Kolom J)',
+              title: 'Pengenalan Dini Sepsis dan Eskalasi Early Warning Score (EWS)',
+              prompt: 'Pasien laki-laki 62 tahun dirawat hari kedua dengan ulkus diabetikum. Saat dinas sore: suhu 38,6 °C, nadi 116x/menit, napas 24x/menit, TD 94/58 mmHg, SpO2 95% udara ruang, pasien mulai gelisah dan bingung. Rekan kerja menyarankan cukup memberi antipiretik oral dan menunggu visite pagi. Bagaimana penilaian klinis dan langkah Anda?',
+              answers: [
+                'Pasien menunjukkan tanda peringatan dini ke arah sepsis dengan gangguan perfusi (skor EWS tinggi: takikardia, takipnea, hipotensi relatif, demam, dan perubahan status mental akut). Menunda respons hingga visite pagi meningkatkan risiko syok septik dan kematian.',
+                'Prioritas PK I Supervisi: segera lapor PPJA/Katim dan hubungi dokter jaga memakai format SBAR. Pantau tanda vital setiap 15 menit, cek kepatenan akses vena, nilai produksi urin, dan siapkan pemberian oksigen, kultur darah sebelum antibiotik, serta resusitasi cairan kristaloid sesuai instruksi.'
+              ],
+              rubric: '4: Mengenali sepsis/EWS, menolak penundaan, langkah eskalasi dan pemantauan runtut. 3: Lapor dokter/senior tetapi stabilisasi belum runtut. 2: Hanya fokus menurunkan demam. 1: Menunggu visite pagi.'
+            },
+            {
+              code: 'A-03',
+              domain: 'KNOWLEDGE (Kolom J)',
+              title: 'Pencegahan Kesalahan Obat LASA dan Prinsip Benar Pemberian Obat',
+              prompt: 'Saat menyiapkan obat injeksi jam 18.00 untuk delapan pasien sekaligus, tampak dua vial mirip di troli tanpa label nama pasien: Cefotaxime 1 g dan Ceftriaxone 1 g, sementara resep menulis Ceftriaxone. Apa risiko sistemik dan tindakan korektif segera?',
+              answers: [
+                'Menggabungkan dua bahaya SKP 3: obat Look-Alike Sound-Alike (LASA) dan penyiapan obat massal tanpa pelabelan individu.',
+                'Hentikan persiapan, jangan menebak isi spuit/vial tanpa label. Verifikasi ulang resep asli, siapkan satu per satu per pasien, tempel label dua identitas pasien plus nama obat, dosis, dan waktu rekonstitusi. Buang obat tanpa label jelas sesuai prosedur dan usulkan stiker Tall Man Lettering serta pemisahan kompartemen LASA.'
+              ],
+              rubric: '4: Mengaitkan SKP/LASA, melarang obat tak berlabel, verifikasi 2 identitas & perbaikan sistem. 3: Prinsip benar obat tepat tanpa bahasan LASA/sistem. 2: Ragu soal spuit tak berlabel. 1: Menebak obat.'
+            },
+            {
+              code: 'A-04',
+              domain: 'SKILL (Kolom K)',
+              title: 'Pemasangan Akses Vena Perifer, Pencegahan Flebitis, dan Hand Hygiene',
+              prompt: 'Simulasi/observasi: uraikan urutan pemasangan infus baru pada pasien dewasa mulai dari verifikasi identitas, pemilihan vena, titik Five Moments cuci tangan, desinfeksi kulit, hingga fiksasi dan pelabelan. Apa tanda dini yang mewajibkan pelepasan kanula segera?',
+              answers: [
+                'Verifikasi dua identitas dan cek alergi, cuci tangan momen 1 dan 2, pilih vena distal lurus menjauhi sendi, desinfeksi alkohol 70% atau klorheksidin dan tunggu kering sempurna.',
+                'Fiksasi memakai transparan dressing agar titik insersi mudah diinspeksi, cantumkan tanggal, jam, ukuran kateter, dan inisial pemasang. Cuci tangan momen 3 dan 4 setelah melepas sarung tangan.',
+                'Lepas segera bila ada nyeri tekan, eritema, bengkak, indurasi/korda vena, infiltrasi, atau pus.'
+              ],
+              rubric: '4: Aseptik presisi, tunggu antiseptik kering, label lengkap, tanda flebitis tepat. 3: Lupa detail minor (mis. ukuran kateter). 2: Menyentuh area tusukan setelah desinfeksi. 1: Gagal identifikasi atau pelanggaran aseptik berat (red flag).'
+            },
+            {
+              code: 'A-05',
+              domain: 'ATTITUDE (Kolom L)',
+              title: 'Batas Kewenangan PK I Supervisi dan Komunikasi SBAR/TBaK',
+              prompt: 'Pada shift malam sibuk, perawat senior meminta Anda memasang NGT sendiri pada pasien penurunan kesadaran padahal RKK Anda masih di bawah supervisi. Bersamaan, dokter jaga memberi instruksi injeksi obat baru via telepon. Bagaimana sikap profesional Anda?',
+              answers: [
+                'Tolak pemasangan NGT tanpa supervisi secara asertif dan santun dengan merujuk batas RKK dan risiko aspirasi/malposisi, sambil menawarkan menyiapkan alat dan posisi pasien agar senior bisa langsung mendampingi.',
+                'Jalankan TBaK (Tulis, Baca ulang, Konfirmasi) sesuai SKP 2: tulis di CPPT, baca ulang nama obat (eja fonetik bila LASA), dosis, rute, frekuensi, minta konfirmasi lisan dokter, dan pastikan tanda tangan verifikasi dalam 1x24 jam.'
+              ],
+              rubric: '4: Asertif menolak di luar RKK secara solutif dan menguasai TBaK utuh. 3: Paham batas & TBaK tapi pasif. 2: Cenderung menuruti senior karena sungkan. 1: Melakukan tindakan tanpa supervisi atau tanpa TBaK (red flag).'
+            }
+          ]
+        },
+        B: {
+          label: 'Paket B — PK I Mandiri (KMB)',
+          items: [
+            {
+              code: 'B-01',
+              domain: 'PORTOFOLIO (Kolom I)',
+              title: 'Validasi Pengalaman 2 Tahun dan Bukti Kemandirian Asuhan',
+              prompt: 'Pengalaman kerja 2 tahun Anda belum mencantumkan nama instansi dan unit tugas. Jelaskan fasilitas kesehatan sebelumnya, rasio perawat-pasien, kasus KMB terbanyak, serta tunjukkan surat keterangan kerja atau logbook bertanda tangan atasan.',
+              answers: [
+                'Verifikasi menentukan apakah PK I Mandiri disetujui penuh atau Bersyarat menunggu bukti asli. Perawat PK I Mandiri harus membuktikan praktik klinis berkesinambungan di rawat inap/IGD, tanpa hanya mengandalkan tugas administratif.',
+                'Pastikan konsistensi volume kasus yang diklaim dengan kemampuan peserta menjelaskan detail asuhan kasus terakhir yang ditangani.'
+              ],
+              rubric: '4: Surat pengalaman sah & lengkap, narasi sesuai logbook. 3: Pengalaman nyata, bukti menyusul (Bersyarat). 2: Pengalaman tidak konsisten dengan KMB. 1: Tidak ada bukti terverifikasi.'
+            },
+            {
+              code: 'B-02',
+              domain: 'KNOWLEDGE (Kolom J)',
+              title: 'Tata Laksana Hipoglikemia Berat di Ruang Rawat Penyakit Dalam',
+              prompt: 'Pasien perempuan 58 tahun DM tipe 2 mendapat insulin basal malam, tetapi sejak sore hanya makan 1/4 porsi karena mual. Pukul 03.00 berkeringat dingin dan sulit dibangunkan, GDS 42 mg/dL, infus NaCl 0,9% lancar. Jelaskan urutan tindakan dan pencegahannya.',
+              answers: [
+                'GDS 42 mg/dL dengan penurunan kesadaran adalah hipoglikemia berat (level 3). Pemberian asupan manis per oral dilarang keras karena risiko aspirasi.',
+                'Amankan jalan napas, lapor dokter jaga, berikan dekstrosa IV (bolus D40% 25–50 mL IV sesuai instruksi melalui akses vena paten karena hiperosmolar dan berisiko nekrosis bila ekstravasasi). Cek ulang GDS 15 menit pasca-bolus hingga stabil >70–100 mg/dL.',
+                'Pencegahan: saat asupan makan turun sejak sore, perawat wajib mendokumentasikan kalori, memantau GDS lebih ketat, dan berkoordinasi dengan dokter sebelum menyuntikkan dosis insulin penuh.'
+              ],
+              rubric: '4: Larang oral, tepat bolus D40% IV + cek ulang 15 menit + waspada ekstravasasi + analisis pencegahan. 3: Akut benar, lupa pencegahan. 2: Lupa cek ulang 15 menit. 1: Memberi minum manis oral pada penurunan kesadaran (red flag).'
+            },
+            {
+              code: 'B-03',
+              domain: 'KNOWLEDGE (Kolom J)',
+              title: 'Pengendalian Risiko Jatuh Geriatri dan Bundle Pencegahan CAUTI',
+              prompt: 'Pasien laki-laki 74 tahun pasca-stroke hari ke-4 mengalami delirium malam (sundowning) dan dua kali mencoba turun dari tempat tidur. Kateter urin masih terpasang 4 hari sejak IGD meski hemodinamik stabil. Keluarga meminta pasien diikat. Bagaimana keputusan Anda?',
+              answers: [
+                'Restrain fisik bukan pilihan pertama. Lakukan asesmen ulang risiko jatuh (Morse Fall Scale), pasang penanda risiko jatuh, rendahkan tempat tidur, kunci roda, atur pencahayaan malam, libatkan keluarga, dan evaluasi pemicu delirium (retensi urin, nyeri, infeksi, obat) bersama dokter.',
+                'Usulkan proaktif pelepasan kateter urin ke DPJP karena sudah tidak ada indikasi medis aktif untuk mencegah CAUTI. Selama terpasang, jaga sistem tertutup, kantong urin di bawah kandung kemih tanpa menyentuh lantai, dan fiksasi selang.'
+              ],
+              rubric: '4: Menolak restrain awal, intervensi jatuh & evaluasi delirium lengkap, proaktif usul lepas kateter (CAUTI). 3: Jatuh tepat, pasif soal kateter. 2: Langsung setuju restrain. 1: Mengabaikan risiko jatuh & CAUTI.'
+            },
+            {
+              code: 'B-04',
+              domain: 'SKILL (Kolom K)',
+              title: 'Keamanan Pemberian Transfusi Darah dan Respons Reaksi Akut',
+              prompt: 'Anda menerima 1 kantong PRC untuk pasien Hb 6,4 g/dL. Uraikan verifikasi pra-transfusi, tetesan 15 menit pertama, dan tindakan cepat bila menit ke-10 pasien menggigil hebat, demam 38,8 °C, sesak, dan nyeri pinggang.',
+              answers: [
+                'Independent double check dua perawat di sisi tempat tidur: dua identitas gelang pasien vs kantong darah, ABO/Rh, nomor kantong, komponen, kedaluwarsa, inspeksi visual, catat TTV baseline, gunakan blood set dan pembilas NaCl 0,9%.',
+                'Alirkan perlahan 15 menit pertama (~2 mL/menit) dengan observasi ketat di dekat pasien.',
+                'Saat reaksi akut: hentikan transfusi segera, JANGAN bilas darah sisa di selang ke tubuh pasien, ganti infus set baru NaCl 0,9%, pantau TTV, beri oksigen bila hipoksia, lapor dokter & Bank Darah, simpan kantong+selang untuk investigasi, lapor IKP.'
+              ],
+              rubric: '4: Double check di sisi pasien, paham 15 menit pertama, stop tanpa membilas selang, simpan kantong/selang. 3: Lupa simpan kantong/selang. 2: Verifikasi sendirian di nurse station. 1: Membilas sisa darah di selang ke pasien atau tanpa verifikasi (red flag).'
+            },
+            {
+              code: 'B-05',
+              domain: 'ATTITUDE (Kolom L)',
+              title: 'Pelaporan Insiden Keselamatan Pasien (KNC) dan Komplain Keluarga',
+              prompt: '(1) Anda salah mengambil obat oral tetapi menyadarinya di pintu kamar sebelum diminum pasien. Apakah perlu dilaporkan? (2) Keluarga pasien lain marah di koridor karena DPJP belum visite sejak pagi. Bagaimana respons Anda?',
+              answers: [
+                'Kejadian pertama adalah Kejadian Nyaris Cedera (KNC) yang wajib dilaporkan lewat sistem IKP dalam 2x24 jam. Pelaporan bersifat non-punitif untuk memperbaiki sistem sebelum berubah menjadi KTD.',
+                'Pada komplain keluarga: ajak ke ruang lebih tenang, dengarkan tanpa memotong, validasi kekhawatiran, jangan menyalahkan dokter di depan keluarga. Sampaikan kondisi pasien berbasis pengkajian terkini dan konfirmasikan jadwal visite ke DPJP dengan kepastian tindak lanjut.'
+              ],
+              rubric: '4: Paham KNC non-punitif dan de-eskalasi komplain tanpa menyalahkan profesi lain. 3: Sikap baik tapi ragu melapor KNC. 2: Menyalahkan jadwal dokter di depan keluarga. 1: Menyembunyikan insiden atau berdebat emosional.'
+            }
+          ]
+        },
+        C: {
+          label: 'Paket C — PK II Keperawatan Medikal Bedah (KMB)',
+          items: [
+            {
+              code: 'C-01',
+              domain: 'PORTOFOLIO (Kolom I)',
+              title: 'Verifikasi Silang Pengalaman RS/Klinik dan Klarifikasi Jenjang PK II',
+              prompt: 'Khusus Ns. Wanda: lampiran tercatat PK I KMB sedangkan DB PK II, pengalaman 4 tahun di Klinik Kitamura. Tunjukkan BTCLS dan jelaskan pemenuhan kompetensi rawat inap akut KMB PK II. Khusus Ns. Ardi: uraikan kasus KMB paling kompleks yang Anda kelola mandiri selama 4–5 tahun terakhir.',
+              answers: [
+                'Lama kerja di klinik rawat jalan tidak otomatis menyetarakan seluruh RKK PK II rawat inap rumah sakit rujukan. Bagi Wanda, bila perawatan luka kuat tetapi pengalaman kegawatdaruratan rawat inap akut terbatas, berikan Rekomendasi BERSYARAT (orientasi/supervisi kasus akut atau penyesuaian ke PK I KMB dengan kekhususan luka).',
+                'Bagi Ardi, fokuskan pada bukti logbook, pengambilan keputusan klinis pada pasien komorbiditas ganda, dan adaptasi standar RS tipe B pendidikan.'
+              ],
+              rubric: '4: Portofolio & BTCLS lengkap, pengalaman selaras RKK PK II KMB rawat inap. 3: Kuat di satu area, perlu adaptasi terarah (Bersyarat). 2: BTCLS belum ada/kedaluwarsa atau logbook lemah. 1: Klaim tanpa bukti klinis.'
+            },
+            {
+              code: 'C-02',
+              domain: 'KNOWLEDGE (Kolom J)',
+              title: 'Penanganan Edema Paru Akut pada Pasien Gagal Jantung di Bangsal KMB',
+              prompt: 'Pasien laki-laki 66 tahun HFrEF dan PGK stadium 4 mendadak sesak berat malam hari: ortopnea, SpO2 84%, napas 32x/menit, nadi 124x/menit, TD 172/98 mmHg, ronkhi basah halus bilateral, sputum berbuih merah muda. Jelaskan prioritas intervensi sebelum transfer ke HCU/ICU.',
+              answers: [
+                'Edema paru akut kardiogenik (gawat napas mengancam jiwa). Prioritas keperawatan: posisi duduk tegak (high Fowler) dengan tungkai menggantung untuk menurunkan preload, oksigen aliran tinggi (NRM 10–15 L/menit), hentikan infus cairan rumatan yang tidak esensial, pasang monitor EKG/oksimetri kontinu, dan eskalasi SBAR segera ke dokter jaga serta tim HCU/ICU.',
+                'Kolaborasi yang disiapkan PK II: diuretik loop IV (furosemide), vasodilator (nitrat bila TD memungkinkan sesuai instruksi), persiapan AGD & foto toraks portabel, serta kateter urin untuk pantau diuresis per jam.'
+              ],
+              rubric: '4: Analisis preload/afterload tepat, posisi-O2-stop cairan berlebih akurat, siap kolaborasi diuretik/vasodilator & transfer HCU. 3: Lupa stop infus atau pantau output urin. 2: Hanya pasang nasal kanul. 1: Posisi telentang atau loading cairan (red flag).'
+            },
+            {
+              code: 'C-03',
+              domain: 'KNOWLEDGE (Kolom J)',
+              title: 'Obat High-Alert (Elektrolit Pekat KCl) dan Luka Kaki Diabetik Terinfeksi',
+              prompt: '(1) Instruksi koreksi hipokalemia (K 2,7 mEq/L): KCl 25 mEq dalam 500 mL NaCl 0,9% habis 6 jam. Apa bahaya pelanggaran pengenceran/kecepatan dan kontrol keamanannya? (2) Ulkus diabetikum Wagner III dengan eritema 4 cm, bau busuk, eksudat purulen, leukosit 19.500/uL. Bagaimana prinsip perawatan luka dan koordinasinya?',
+              answers: [
+                'KCl pekat DILARANG diberikan bolus IV langsung (memicu hiperkalemia fatal dan henti jantung). Kontrol keamanan: penyimpanan khusus High-Alert, independent double check dua perawat, wajib infusion pump (konsentrasi perifer aman <=40 mEq/L, kecepatan maks ~10 mEq/jam di vena besar), pantau nyeri/flebitis, ritme jantung, dan kadar kalium ulang.',
+                'Ulkus Wagner III terinfeksi: prioritaskan kontrol infeksi. Pengkajian luka terukur, pencucian sesuai indikasi, balutan penyerap eksudat (moist wound healing tanpa maserasi, hindari oklusif ketat saat infeksi berat). Koordinasi bedah/penyakit dalam untuk debridemen, kultur jaringan dalam alih-alih swab permukaan, kontrol glikemia, dan ahli gizi.'
+              ],
+              rubric: '4: Menguasai larangan bolus KCl, infusion pump, double check, serta manajemen luka infeksi & kultur jaringan dalam. 3: Kurang detail di batas kecepatan KCl atau teknik kultur. 2: Pakai tetesan manual untuk KCl. 1: Menganggap KCl boleh dibolus (red flag).'
+            },
+            {
+              code: 'C-04',
+              domain: 'SKILL (Kolom K)',
+              title: 'Aktivasi Code Blue dan Interpretasi Irama Ancam Jiwa Dasar (VF)',
+              prompt: 'Simulasi: pasien pasca-infark di ruang rawat mendadak tidak responsif, tidak bernapas normal, nadi karotis tidak teraba dalam 10 detik, monitor menampilkan Ventricular Fibrillation (VF). Uraikan peran Anda sebagai PK II dalam 2 menit pertama hingga tim Code Blue tiba.',
+              answers: [
+                'Pastikan keamanan lingkungan, cek respons/napas/nadi karotis <=10 detik. Konfirmasi henti jantung → aktifkan Code Blue dan minta troli emergensi + defibrilator.',
+                'Segera mulai kompresi dada berkualitas tinggi (kedalaman 5–6 cm, 100–120x/menit, recoil penuh, interupsi minimal, rasio 30:2). VF adalah irama shockable: begitu defibrilator siap, tempel pad, pastikan semua clear, beri defibrilasi sesuai protokol, lalu langsung lanjut RJP 2 menit tanpa langsung cek nadi.',
+                'Sebagai PK II, bagi peran tim shift awal (kompresor, BVM O2 100%, pencatat waktu, akses IV/epinefrin).'
+              ],
+              rubric: '4: Cek nadi <=10 detik, Code Blue cepat, parameter RJP tepat, VF shockable, membagi peran tim. 3: RJP benar tapi lupa koordinasi tim atau langsung cek nadi pasca-shock. 2: Menunda kompresi demi pasang infus. 1: Gagal kenali henti jantung/RJP salah mendasar (red flag).'
+            },
+            {
+              code: 'C-05',
+              domain: 'ATTITUDE (Kolom L)',
+              title: 'Kepemimpinan Shift, Supervisi PK I, dan Serah Terima SBAR',
+              prompt: 'Anda memergoki perawat PK I Supervisi menarik insulin kerja cepat 18 unit memakai spuit 1 cc biasa (bukan spuit insulin U-100) karena stok troli habis. Pasien belum disuntik. Bagaimana intervensi, pembinaan, dan pencegahannya?',
+              answers: [
+                'Hentikan tindakan sebelum menyentuh pasien karena spuit 1 cc biasa berisiko overdosis insulin fatal. Koreksi dengan tenang di ruang obat tanpa mempermalukan di depan pasien/keluarga.',
+                'Edukasi risiko konversi spuit, prosedur permintaan stok cito ke farmasi, dan larangan substitusi alkes berisiko. Catat sebagai pembelajaran/KNC, sampaikan status stok pada handover SBAR shift berikutnya, dan lapor kepala ruangan untuk evaluasi par-level logistik.'
+              ],
+              rubric: '4: Stop cepat & suportif, edukasi risiko klinis, tindak lanjut akar masalah logistik/par-level. 3: Stop & edukasi tapi belum sentuh sistem stok. 2: Memarahi junior di depan umum. 1: Membiarkan konversi manual spuit 1 cc (red flag).'
+            }
+          ]
+        },
+        D: {
+          label: 'Paket D — PK II & PK III KMB / Basic Kamar Operasi',
+          items: [
+            {
+              code: 'D-01',
+              domain: 'PORTOFOLIO (Kolom I)',
+              title: 'Audit Portofolio Perioperatif, Volume Kasus Bedah, dan Diferensiasi PK II vs PK III',
+              prompt: 'Tunjukkan sertifikat Basic Kamar Operasi, BTCLS aktif (khususnya Restu Andani), dan logbook scrub/circulating nurse. PK II: kesiapan adaptasi dari bedah RSIA/obstetri ke bedah umum/multi-spesialis RS tipe B. PK III: kontribusi nyata selama 12 tahun dalam penyusunan SPO, audit mutu OK, atau pembimbingan perawat bedah baru.',
+              answers: [
+                'Bedakan pengalaman berulang pada satu tindakan (mis. seksio sesarea) dengan keluasan bedah multi-spesialis. Untuk Restu (PK II), bila BTCLS belum aktif atau bedah non-obstetri terbatas, rekomendasikan PK II Bersyarat dengan kewajiban BTCLS dan orientasi instrumen bedah spesialistik.',
+                'Untuk Rendie (PK III), masa kerja 12 tahun harus tampak pada penguasaan operasi kompleks/emergensi, kendali kegagalan alat intraoperatif, serta partisipasi aktif pada indikator mutu OK (kepatuhan SSC WHO, penundaan operasi elektif, dan pencegahan IDO).'
+              ],
+              rubric: '4: Basic OK & BTCLS lengkap, logbook beragam sesuai jenjang, PK III punya rekam jejak mutu/bimbingan. 3: Kompeten tetapi butuh 1 syarat administratif/adaptasi. 2: Sertifikat wajib kurang/logbook lemah. 1: Tidak dapat membuktikan kompetensi dasar OK.'
+            },
+            {
+              code: 'D-02',
+              domain: 'KNOWLEDGE (Kolom J)',
+              title: 'Kepatuhan Surgical Safety Checklist (SSC) WHO di Bawah Tekanan Jadwal',
+              prompt: 'Operasi elektif hernia inguinalis sinistra molor 45 menit. Dokter bedah masuk tergesa dan langsung meminta pisau untuk insisi. Anda sebagai perawat sirkuler melihat Time Out belum dilakukan, site marking tertutup duk tanpa verifikasi ulang, dan antibiotik profilaksis baru selesai 5 menit lalu. Bagaimana analisis klinis, legal, dan langkah Anda?',
+              answers: [
+                'Insisi tanpa Time Out melanggar SKP 4 dan berisiko kejadian sentinel salah sisi. Antibiotik profilaksis idealnya diberikan 30–60 menit pra-insisi agar kadar bakterisidal jaringan optimal; 5 menit pra-insisi menurunkan efektivitas pencegahan IDO.',
+                'Terapkan hard stop secara tegas dan profesional sebelum insisi. Pimpin Time Out bersama tim bedah-anestesi-keperawatan: identitas pasien, sisi & prosedur, konfirmasi site marking terlihat, ketersediaan mesh/implan steril, estimasi perdarahan, dan sampaikan catatan waktu antibiotik ke operator/anestesi.',
+                'Khusus PK III: analisis fenomena normalization of deviance akibat tekanan jadwal dan evaluasi akar keterlambatan (transfer bangsal/kesiapan CSSD) agar mutu tidak dikorbankan.'
+              ],
+              rubric: '4: Hard stop Time Out tegas, paham farmakokinetik antibiotik 30–60 menit, dan (PK III) analisis akar penundaan/budaya keselamatan. 3: Time Out benar, lewatkan isu antibiotik. 2: Ragu menghentikan operator. 1: Membiarkan insisi tanpa Time Out (red flag).'
+            },
+            {
+              code: 'D-03',
+              domain: 'KNOWLEDGE (Kolom J)',
+              title: 'Diskrepansi Penghitungan Kasa (Incorrect Surgical Count) & Pengendalian IDO',
+              prompt: 'Menjelang penutupan peritoneum laparotomi eksplorasi, hitungan akhir kasa kurang 1 lembar radiopaque. Operator menyatakan rongga abdomen sudah bersih dan mendesak menjahit fascia karena suhu pasien 35,4 °C. Bagaimana alur tata laksana diskrepansi count dan hipotermia? (PK III: sertakan analisis dampak mutu dan klaim biaya RS).',
+              answers: [
+                'Kekurangan 1 kasa berisiko Retained Surgical Item (kejadian sentinel). Alur baku: (1) umumkan lantang ke operator & anestesi; (2) hitung ulang di area steril & non-steril (sampah, bawah meja, troli); (3) eksplorasi ulang rongga abdomen; (4) bila tetap hilang dan hemodinamik stabil, wajib rontgen intraoperatif (C-arm/mobile X-ray) sebelum penutupan selesai; (5) dokumentasi lengkap & lapor IKP.',
+                'Suhu 35,4 °C (hipotermia perioperatif) memicu gangguan koagulasi dan meningkatkan IDO: optimalkan pemanasan aktif (forced-air warming, cairan irigasi/infus hangat) dan minimalkan paparan.',
+                'Perspektif PK III/MARS: RSI memicu re-operasi, perpanjangan LOS, risiko hukum, dan kerugian finansial karena tarif paket INA-CBGs tidak menanggung tambahan biaya akibat kelalaian RS.'
+              ],
+              rubric: '4: Protokol rekonsiliasi hingga rontgen intraoperatif tepat, tangani hipotermia aktif, dan (PK III) analisis sentinel/medikolegal/INA-CBGs. 3: Count benar, lupa hipotermia. 2: Ikut menutup tanpa rontgen padahal stabil. 1: Manipulasi catatan count (red flag).'
+            },
+            {
+              code: 'D-04',
+              domain: 'SKILL (Kolom K)',
+              title: 'Teknik Steril Intraoperatif, Keselamatan ESU, dan Manajemen Spesimen',
+              prompt: '(1) Lengan gaun steril perawat instrumen tidak sengaja menyentuh tepi meja non-steril saat operasi berlangsung; bagaimana koreksi cepatnya? (2) Titik kritis pemasangan grounding pad Electrosurgical Unit (ESU) agar tidak terjadi luka bakar? (3) Pencegahan salah label spesimen patologi anatomi?',
+              answers: [
+                'Kontaminasi gaun: segera umumkan kepada tim, mundur dari area steril, pasang sterile sleeve atau ganti gaun/sarung tangan steril dengan bantuan sirkuler tanpa menyembunyikan kontaminasi.',
+                'Grounding pad ESU: pasang pada otot rata, bersih, kering, vaskularisasi baik, sedekat mungkin lokasi operasi, jauh dari tonjolan tulang, parut, implan logam, rambut lebat, dan genangan antiseptik beralkohol. Cek kulit di bawah pad pasca-operasi.',
+                'Spesimen PA: verifikasi lisan read-back jenis & sisi jaringan bersama operator, masukkan ke media sesuai permintaan, tempel label dua identitas + asal anatomis pada BADAN wadah (bukan tutupnya), cocokan dengan formulir sebelum serah terima.'
+              ],
+              rubric: '4: Koreksi kontaminasi jujur & tepat, kriteria grounding pad lengkap, label spesimen di badan wadah + read-back. 3: 2 dari 3 aspek sempurna. 2: Label di tutup wadah atau kurang paham risiko alkohol+ESU. 1: Mengabaikan kontaminasi steril (red flag).'
+            },
+            {
+              code: 'D-05',
+              domain: 'ATTITUDE (Kolom L)',
+              title: 'Keberanian Speak Up Melawan Hierarki dan Kepemimpinan Mutu Kamar Operasi',
+              prompt: '(1) Dokter bedah senior tidak mengganti sarung tangan yang tertusuk jarum saat menjahit fasia karena merasa operasi tinggal 5 menit. Bagaimana koreksi efektif Anda? (2) Khusus PK III: penundaan operasi elektif >1 jam meningkat 2 bulan terakhir dan serah terima berkas dari bangsal sering tidak lengkap. Apa rancangan perbaikan praktis Anda?',
+              answers: [
+                'Gunakan teknik asertif terstruktur (CUS: Concern, Uncomfortable, Safety issue) dengan nada tenang dan berbasis solusi: sampaikan sarung tangan terkena jarum (risiko IDO & paparan darah) sambil langsung menyodorkan sarung tangan steril pengganti sesuai ukuran dokter.',
+                'Khusus PK III: audit singkat 2 minggu memetakan penyebab dominan penundaan (informed consent, lab/radiologi, puasa, CSSD), terapkan Pre-Op Handover Checklist wajib diverifikasi bangsal >=60 menit sebelum jadwal panggil OK, koordinasi lintas unit (OK-Rawat Inap-CSSD), dan pantau indikator first-case on-time start bulanan.'
+              ],
+              rubric: '4: Speak up taktis & solutif (CUS), dan (PK III) rancangan perbaikan sistemik berbasis data lintas unit. 3: Berani mengingatkan tapi ragu atau solusi PK III belum terukur. 2: Diam karena takut menyinggung senior. 1: Abai keselamatan atau agresif.'
+            }
+          ]
+        }
+      };
+
+      // State
+      let selectedIndex = 0;
+      let drafts = loadDrafts();
+      let gasUrl = localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_GAS_URL;
+
+      function loadDrafts() {
+        try {
+          return JSON.parse(localStorage.getItem(STORAGE_DRAFTS_KEY) || '{}');
+        } catch (e) {
+          return {};
+        }
+      }
+
+      function saveDrafts() {
+        localStorage.setItem(STORAGE_DRAFTS_KEY, JSON.stringify(drafts));
+      }
+
+      function getDraft(nik) {
+        if (!drafts[nik]) {
+          drafts[nik] = {
+            unit: '',
+            berkas: '',
+            portofolio: null,
+            knowledge: null,
+            skill: null,
+            attitude: null,
+            rekomendasi: '',
+            minat: '',
+            catatan: '',
+            replaceCatatan: false,
+            synced: false,
+            sheetScore: null,
+            sheetGrade: ''
+          };
+        }
+        return drafts[nik];
+      }
+
+      function showToast(msg, durationMs) {
+        const el = document.getElementById('toast');
+        el.textContent = msg;
+        el.classList.add('show');
+        clearTimeout(el._t);
+        el._t = setTimeout(() => el.classList.remove('show'), durationMs || 3500);
+      }
+
+      function updateConnBadge(connected, text) {
+        const dot = document.getElementById('connDot');
+        const label = document.getElementById('connText');
+        dot.classList.toggle('connected', !!connected);
+        label.textContent = text;
+      }
+
+      function computeGradeLocal(total) {
+        if (total >= 13) return 'Sangat Baik';
+        if (total >= 9) return 'Baik';
+        return 'Kurang';
+      }
+
+      function renderParticipantList() {
+        const ul = document.getElementById('participantList');
+        ul.innerHTML = '';
+        let doneCount = 0;
+
+        PARTICIPANTS.forEach((p, idx) => {
+          const d = getDraft(p.nik);
+          if (d.synced) doneCount++;
+          const li = document.createElement('li');
+          li.className = 'participant-item' + (idx === selectedIndex ? ' active' : '');
+          const scoreBadge = d.synced
+            ? `<span class="tag tag-done">Terkirim: ${d.sheetScore || calcTotal(d)}</span>`
+            : `<span class="tag">Paket ${p.paket}</span>`;
+
+          li.innerHTML = `
+            <div class="p-name">${p.no}. ${p.nama}</div>
+            <div class="p-meta">
+              <span>${p.pkUsulan.split('|')[0].trim()}</span>
+              ${scoreBadge}
+            </div>
+          `;
+          li.addEventListener('click', () => {
+            selectedIndex = idx;
+            renderAll();
+          });
+          ul.appendChild(li);
+        });
+
+        document.getElementById('progressCounter').textContent = `${doneCount}/10 terkirim`;
+      }
+
+      function calcTotal(d) {
+        if (d.portofolio && d.knowledge && d.skill && d.attitude) {
+          return Number(d.portofolio) + Number(d.knowledge) + Number(d.skill) + Number(d.attitude);
+        }
+        return null;
+      }
+
+      function renderCenter() {
+        const p = PARTICIPANTS[selectedIndex];
+        const pkg = QUESTION_BANK[p.paket];
+
+        document.getElementById('centerHeaderTitle').textContent = `Peserta #${p.no} — ${p.nama}`;
+        document.getElementById('centerPackageBadge').textContent = pkg.label;
+
+        document.getElementById('profileCard').innerHTML = `
+          <div class="profile-top">
+            <h2>${p.nama}</h2>
+            <span class="tag">Meja 1 • Paket ${p.paket}</span>
+          </div>
+          <div class="profile-grid">
+            <div class="profile-field"><span>NIK (Kunci Sinkronisasi)</span><strong>${p.nik}</strong></div>
+            <div class="profile-field"><span>Jenjang PK Usulan / DB</span><strong>${p.pkUsulan}</strong></div>
+            <div class="profile-field"><span>Pengalaman Tercatat</span><strong>${p.pengalaman}</strong></div>
+          </div>
+          <div class="critical-box">
+            <strong>Titik Kritis Verifikasi Mitra Bestari</strong>
+            ${p.titikKritis}
+          </div>
+        `;
+
+        const wrap = document.getElementById('questionsWrap');
+        wrap.innerHTML = '';
+        pkg.items.forEach((q) => {
+          const card = document.createElement('article');
+          card.className = 'q-card';
+          const ansHtml = q.answers.map(a => `<p>${a}</p>`).join('');
+          card.innerHTML = `
+            <div class="q-head">
+              <span class="q-title">${q.code} — ${q.title}</span>
+              <span class="q-domain">${q.domain}</span>
+            </div>
+            <div class="q-body">
+              <p class="q-prompt">${q.prompt}</p>
+              <button type="button" class="q-toggle">Lihat Kunci Jawaban &amp; Rubrik</button>
+              <div class="q-answer">
+                ${ansHtml}
+                <div class="q-rubric"><strong>Indikator Skor (1–4):</strong> ${q.rubric}</div>
+              </div>
+            </div>
+          `;
+          const btn = card.querySelector('.q-toggle');
+          const box = card.querySelector('.q-answer');
+          btn.addEventListener('click', () => {
+            const isOpen = box.classList.toggle('open');
+            btn.textContent = isOpen ? 'Sembunyikan Kunci Jawaban' : 'Lihat Kunci Jawaban & Rubrik';
+          });
+          wrap.appendChild(card);
+        });
+      }
+
+      function renderForm() {
+        const p = PARTICIPANTS[selectedIndex];
+        const d = getDraft(p.nik);
+
+        document.getElementById('inputUnit').value = d.unit || '';
+        document.getElementById('inputMinat').value = d.minat || '';
+        document.getElementById('inputCatatan').value = d.catatan || '';
+        document.getElementById('chkReplaceNote').checked = !!d.replaceCatatan;
+
+        const existingBox = document.getElementById('existingNoteBox');
+        if (p.catatanAwal) {
+          existingBox.style.display = 'block';
+          existingBox.innerHTML = `<strong>Catatan awal di Sheet:</strong> ${p.catatanAwal}`;
+        } else {
+          existingBox.style.display = 'none';
+        }
+
+        // Berkas buttons
+        document.querySelectorAll('#berkasGroup .seg-btn').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.val === d.berkas);
+        });
+
+        // Domain 1-4 buttons
+        ['portofolio', 'knowledge', 'skill', 'attitude'].forEach(dom => {
+          document.querySelectorAll(`[data-domain="${dom}"] .seg-btn`).forEach(btn => {
+            btn.classList.toggle('selected', Number(btn.dataset.val) === Number(d[dom]));
+          });
+        });
+
+        updateScorePreviewAndVeto(d);
+      }
+
+      function updateScorePreviewAndVeto(d) {
+        const total = calcTotal(d);
+        const hasVeto = Number(d.skill) === 1 || Number(d.attitude) === 1;
+
+        document.getElementById('previewScore').textContent = total !== null ? `${total} / 16` : '-';
+        document.getElementById('previewGrade').textContent = total !== null ? computeGradeLocal(total) : '-';
+        document.getElementById('vetoWarning').classList.toggle('show', hasVeto);
+
+        const btnPenuh = document.querySelector('#rekomGroup .seg-btn[data-val="PENUH"]');
+        btnPenuh.disabled = hasVeto;
+        if (hasVeto && d.rekomendasi === 'PENUH') {
+          d.rekomendasi = 'TUNDA';
+          saveDrafts();
+        }
+
+        document.querySelectorAll('#rekomGroup .seg-btn').forEach(btn => {
+          btn.classList.toggle('selected', btn.dataset.val === d.rekomendasi);
+        });
+      }
+
+      function renderAll() {
+        renderParticipantList();
+        renderCenter();
+        renderForm();
+      }
+
+      // Bind form events
+      document.getElementById('inputUnit').addEventListener('input', (e) => {
+        getDraft(PARTICIPANTS[selectedIndex].nik).unit = e.target.value;
+        saveDrafts();
+      });
+      document.getElementById('inputMinat').addEventListener('input', (e) => {
+        getDraft(PARTICIPANTS[selectedIndex].nik).minat = e.target.value;
+        saveDrafts();
+      });
+      document.getElementById('inputCatatan').addEventListener('input', (e) => {
+        getDraft(PARTICIPANTS[selectedIndex].nik).catatan = e.target.value;
+        saveDrafts();
+      });
+      document.getElementById('chkReplaceNote').addEventListener('change', (e) => {
+        getDraft(PARTICIPANTS[selectedIndex].nik).replaceCatatan = e.target.checked;
+        saveDrafts();
+      });
+
+      document.querySelectorAll('#berkasGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = getDraft(PARTICIPANTS[selectedIndex].nik);
+          d.berkas = btn.dataset.val;
+          saveDrafts();
+          renderForm();
+        });
+      });
+
+      document.querySelectorAll('[data-domain] .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const dom = btn.parentElement.dataset.domain;
+          const d = getDraft(PARTICIPANTS[selectedIndex].nik);
+          d[dom] = Number(btn.dataset.val);
+
+          // Auto-suggest recommendation when all 4 filled and rekomendasi still empty
+          const total = calcTotal(d);
+          if (total !== null && !d.rekomendasi) {
+            if (d.skill === 1 || d.attitude === 1 || total < 9) d.rekomendasi = 'TUNDA';
+            else if (total >= 13 && d.portofolio >= 3 && d.knowledge >= 3 && d.skill >= 3 && d.attitude >= 3) d.rekomendasi = 'PENUH';
+            else d.rekomendasi = 'BERSYARAT';
+          }
+          saveDrafts();
+          updateScorePreviewAndVeto(d);
+        });
+      });
+
+      document.querySelectorAll('#rekomGroup .seg-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          const d = getDraft(PARTICIPANTS[selectedIndex].nik);
+          d.rekomendasi = btn.dataset.val;
+          saveDrafts();
+          updateScorePreviewAndVeto(d);
+        });
+      });
+
+      // Expand / collapse all answers
+      document.getElementById('btnExpandAll').addEventListener('click', () => {
+        document.querySelectorAll('.q-card').forEach(c => {
+          c.querySelector('.q-answer').classList.add('open');
+          c.querySelector('.q-toggle').textContent = 'Sembunyikan Kunci Jawaban';
+        });
+      });
+      document.getElementById('btnCollapseAll').addEventListener('click', () => {
+        document.querySelectorAll('.q-card').forEach(c => {
+          c.querySelector('.q-answer').classList.remove('open');
+          c.querySelector('.q-toggle').textContent = 'Lihat Kunci Jawaban & Rubrik';
+        });
+      });
+
+      // Config Modal
+      const modal = document.getElementById('configModal');
+      function openModal() {
+        document.getElementById('inputGasUrl').value = gasUrl;
+        modal.classList.add('open');
+      }
+      function closeModal() { modal.classList.remove('open'); }
+
+      document.getElementById('btnConfig').addEventListener('click', openModal);
+      document.getElementById('btnCloseModal').addEventListener('click', closeModal);
+      document.getElementById('btnCancelModal').addEventListener('click', closeModal);
+
+      document.getElementById('btnSaveConfig').addEventListener('click', async () => {
+        const val = document.getElementById('inputGasUrl').value.trim();
+        if (!val || !val.startsWith('https://script.google.com/macros/s/')) {
+          showToast('URL harus berawalan https://script.google.com/macros/s/ dan berakhiran /exec', 4500);
+          return;
+        }
+        gasUrl = val;
+        localStorage.setItem(STORAGE_URL_KEY, gasUrl);
+        closeModal();
+        await syncFromSheet();
+      });
+
+      // Sync GET from Sheet
+      async function syncFromSheet() {
+        if (!gasUrl) {
+          openModal();
+          return;
+        }
+        updateConnBadge(false, 'Menghubungkan ke Sheet...');
+        try {
+          const res = await fetch(`${gasUrl}?meja=1`, { method: 'GET', redirect: 'follow' });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || 'Respons tidak valid');
+
+          (json.data || []).forEach(row => {
+            const pObj = PARTICIPANTS.find(x => x.nik === row.nik);
+            if (!pObj) return;
+            if (row.catatan) pObj.catatanAwal = row.catatan;
+            const d = getDraft(row.nik);
+            if (row.unit && !d.unit) d.unit = row.unit;
+            if (row.minat && !d.minat) d.minat = row.minat;
+            if (row.portofolio) d.portofolio = Number(row.portofolio);
+            if (row.knowledge) d.knowledge = Number(row.knowledge);
+            if (row.skill) d.skill = Number(row.skill);
+            if (row.attitude) d.attitude = Number(row.attitude);
+            if (row.score) {
+              d.synced = true;
+              d.sheetScore = row.score;
+              d.sheetGrade = row.grade;
+            }
+          });
+
+          saveDrafts();
+          renderAll();
+          updateConnBadge(true, `Terhubung (${json.count} peserta Meja 1)`);
+          showToast('Sinkronisasi data dari Google Sheet berhasil.');
+        } catch (err) {
+          updateConnBadge(false, 'Gagal terhubung ke Sheet');
+          showToast('Gagal tarik data Sheet: ' + err.message, 5000);
+        }
+      }
+
+      document.getElementById('btnSync').addEventListener('click', syncFromSheet);
+
+      // Submit POST to Sheet (using text/plain to bypass CORS preflight on Apps Script)
+      document.getElementById('btnSubmit').addEventListener('click', async () => {
+        const p = PARTICIPANTS[selectedIndex];
+        const d = getDraft(p.nik);
+
+        if (!d.portofolio || !d.knowledge || !d.skill || !d.attitude) {
+          showToast('Lengkapi keempat skor domain (Portofolio, Knowledge, Skill, Attitude) terlebih dahulu.');
+          return;
+        }
+        if (!d.rekomendasi) {
+          showToast('Pilih Rekomendasi Akhir (Penuh / Bersyarat / Tunda) terlebih dahulu.');
+          return;
+        }
+        if (!gasUrl) {
+          showToast('Atur URL Web App Google Apps Script terlebih dahulu.');
+          openModal();
+          return;
+        }
+
+        const btn = document.getElementById('btnSubmit');
+        btn.disabled = true;
+        btn.textContent = 'Mengirim ke Google Sheet...';
+
+        const payload = {
+          nik: p.nik,
+          unit: d.unit,
+          berkas: d.berkas,
+          portofolio: d.portofolio,
+          knowledge: d.knowledge,
+          skill: d.skill,
+          attitude: d.attitude,
+          rekomendasi: d.rekomendasi,
+          minat: d.minat,
+          catatan: d.catatan,
+          replaceCatatan: d.replaceCatatan
+        };
+
+        try {
+          const res = await fetch(gasUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify(payload),
+            redirect: 'follow'
+          });
+          const json = await res.json();
+          if (!json.ok) throw new Error(json.error || 'Gagal menyimpan ke sheet');
+
+          d.synced = true;
+          d.sheetScore = json.score;
+          d.sheetGrade = json.grade;
+          saveDrafts();
+          renderParticipantList();
+          updateConnBadge(true, 'Terhubung ke Google Sheet');
+          showToast(`Tersimpan di baris ${json.row}: ${p.nama} | Score ${json.score} (${json.grade}) — ${json.rekomendasi}`, 4500);
+        } catch (err) {
+          showToast('Gagal mengirim ke Sheet: ' + err.message, 5000);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Kirim Skor ke Google Sheet';
+        }
+      });
+
+      // Backup CSV lokal (offline safety net)
+      document.getElementById('btnExportCsv').addEventListener('click', () => {
+        const headers = ['No', 'Nama', 'NIK', 'Unit', 'Berkas', 'Portofolio', 'Knowledge', 'Skill', 'Attitude', 'Score', 'Grade', 'Rekomendasi', 'Minat', 'Catatan'];
+        const rows = PARTICIPANTS.map(p => {
+          const d = getDraft(p.nik);
+          const tot = calcTotal(d);
+          const gr = tot !== null ? computeGradeLocal(tot) : '';
+          return [
+            p.no, p.nama, p.nik, d.unit || '', d.berkas || '',
+            d.portofolio || '', d.knowledge || '', d.skill || '', d.attitude || '',
+            tot !== null ? tot : '', gr, d.rekomendasi || '', d.minat || '', d.catatan || ''
+          ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
+        });
+        const csv = [headers.join(','), ...rows].join('\n');
+        const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'Backup_Asesmen_Meja1_14Des2026.csv';
+        a.click();
+        URL.revokeObjectURL(url);
+        showToast('Backup CSV lokal berhasil diunduh.');
+      });
+
+      // Initial render & auto-sync live Sheet
+      renderAll();
+      if (gasUrl) {
+        syncFromSheet();
+      }
+    })();
+  </script>
+</body>
+</html>
+

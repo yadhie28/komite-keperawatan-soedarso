@@ -931,6 +931,59 @@
 
 
 
+      <!-- Tool Bank Soal, Kunci Jawaban & Input Skor Mitra Bestari Meja 1 -->
+      <div id="cardToolBankSoalMeja1" style="background: var(--bg-card, #ffffff); border: 1.5px solid var(--border-color, #cbd5e1); border-left: 5px solid #1e293b; border-radius: 14px; padding: 1.15rem 1.35rem; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);">
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
+          <div>
+            <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
+              <h3 style="margin: 0; font-size: 1.06rem; font-weight: 800; color: var(--text-main, #0f172a);">
+                <i class="fa-solid fa-file-pen" style="color: #0f766e;"></i> Tool Bank Soal, Kunci Jawaban &amp; Input Skor Mitra Bestari (Meja 1)
+              </h3>
+              <span style="background: #1e293b; color: #ffffff; font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.6rem; border-radius: 999px;">Terhubung Google Sheet</span>
+            </div>
+            <p style="margin: 0.28rem 0 0 0; font-size: 0.82rem; color: var(--text-muted, #64748b);">
+              Instrumen wawancara &amp; asesmen kombinasi 10 peserta Meja 1 (Paket A, B, C, D) yang mengirim skor langsung ke tab <strong>HASIL ASESMEN</strong> tanpa menimpa rumus SCORE &amp; GRADE.
+            </p>
+          </div>
+          <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
+            <button type="button" id="btnToggleBankSoalMeja1" onclick="toggleBankSoalMeja1Panel()" style="padding: 0.5rem 0.95rem; border-radius: 8px; border: none; background: #0f172a; color: #ffffff; font-size: 0.82rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 0.45rem;">
+              <i class="fa-solid fa-chevron-down" id="iconToggleBankSoalMeja1"></i> Buka Tool Bank Soal
+            </button>
+            <a href="bank-soal-meja1.html" target="_blank" rel="noopener" style="padding: 0.48rem 0.85rem; border-radius: 8px; border: 1px solid var(--border-color, #cbd5e1); background: var(--bg-card, #ffffff); color: var(--text-main, #0f172a); font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+              <i class="fa-solid fa-up-right-from-square"></i> Layar Penuh
+            </a>
+            <a href="dokumen/Bank_Soal_dan_Jawaban_Kredensial_Meja1_RSUD_Soedarso_2026.docx" download style="padding: 0.48rem 0.85rem; border-radius: 8px; border: 1px solid var(--border-color, #cbd5e1); background: var(--bg-card, #ffffff); color: var(--text-main, #0f172a); font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+              <i class="fa-solid fa-file-word"></i> Unduh Word (.docx)
+            </a>
+            <a href="https://docs.google.com/spreadsheets/d/12psPyPsaE3wSr_mvQSn2JFjzaVz6KLHVlRRoqjttT2M/edit?gid=743215264#gid=743215264" target="_blank" rel="noopener" style="padding: 0.48rem 0.85rem; border-radius: 8px; border: 1px solid #0d9488; background: #f0fdfa; color: #0f766e; font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+              <i class="fa-solid fa-table"></i> Sheet Hasil Asesmen
+            </a>
+          </div>
+        </div>
+        <div id="wrapIframeBankSoalMeja1" style="display: none; margin-top: 1rem; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #f4f4f4;">
+          <iframe id="iframeBankSoalMeja1" data-src="bank-soal-meja1.html" title="Tool Bank Soal &amp; Asesmen Mitra Bestari Meja 1" style="width: 100%; height: 820px; border: 0; display: block;"></iframe>
+        </div>
+      </div>
+      <script>
+        function toggleBankSoalMeja1Panel() {
+          var wrap = document.getElementById('wrapIframeBankSoalMeja1');
+          var iframe = document.getElementById('iframeBankSoalMeja1');
+          var btn = document.getElementById('btnToggleBankSoalMeja1');
+          if (!wrap || !iframe || !btn) return;
+          var willOpen = wrap.style.display === 'none';
+          if (willOpen) {
+            if (!iframe.getAttribute('src')) {
+              iframe.setAttribute('src', iframe.getAttribute('data-src'));
+            }
+            wrap.style.display = 'block';
+            btn.innerHTML = '<i class="fa-solid fa-chevron-up"></i> Tutup Tool Bank Soal';
+          } else {
+            wrap.style.display = 'none';
+            btn.innerHTML = '<i class="fa-solid fa-chevron-down"></i> Buka Tool Bank Soal';
+          }
+        }
+      </script>
+
       <!-- Daftar Pemohon Kredensial Terbaru (Data Terkini) -->
       <div id="cardDaftarPemohonKredensial" style="background: var(--bg-card, #ffffff); border: 1px solid var(--border-color, #e2e8f0); border-radius: 14px; padding: 1.25rem 1.35rem; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem; margin-bottom: 1rem;">
