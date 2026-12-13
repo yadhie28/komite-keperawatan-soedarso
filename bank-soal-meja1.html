@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tool Bank Soal &amp; Asesmen Mitra Bestari Meja 1 — Komite Keperawatan RSUD dr. Soedarso</title>
+  <title>Tool Bank Soal &amp; Asesmen Mitra Bestari (Meja 1, 2 &amp; 3) — Komite Keperawatan RSUD dr. Soedarso</title>
   <style>
     :root {
       --bg: #f4f4f4;
@@ -129,6 +129,42 @@
       font-size: 13px;
     }
     .btn-primary:hover { background: #000000; }
+
+    .meja-switcher {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: #141414;
+      padding: 8px 20px;
+      border-bottom: 1px solid #333333;
+      flex-wrap: wrap;
+    }
+
+    .meja-tab {
+      font-family: var(--font);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 14px;
+      border-radius: 4px;
+      border: 1px solid #555555;
+      background: #262626;
+      color: #d4d4d4;
+      cursor: pointer;
+      transition: background 0.12s ease, color 0.12s ease;
+    }
+
+    .meja-tab:hover { background: #3a3a3a; color: #ffffff; }
+    .meja-tab.active {
+      background: #ffffff;
+      color: #000000;
+      border-color: #ffffff;
+    }
+
+    .meja-team-info {
+      margin-left: auto;
+      font-size: 11.5px;
+      color: #cccccc;
+    }
 
     /* Main 3-column Layout */
     .layout {
@@ -644,32 +680,68 @@
     }
 
     .toast.show { display: block; }
+
+    .access-lock {
+      max-width: 520px;
+      margin: 64px auto;
+      background: #ffffff;
+      border: 1.5px solid #333333;
+      border-radius: 8px;
+      padding: 24px 26px;
+      text-align: center;
+    }
+
+    .access-lock h2 {
+      margin: 0 0 8px;
+      font-size: 17px;
+      color: #000000;
+    }
+
+    .access-lock p {
+      margin: 0 0 14px;
+      font-size: 13px;
+      color: #444444;
+    }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-brand">
-      <h1>TOOL BANK SOAL &amp; ASESMEN MITRA BESTARI — MEJA 1</h1>
-      <p>Komite Keperawatan RSUD dr. Soedarso | Kredensial Tenaga Keperawatan BLUD (14 Desember 2026)</p>
+      <h1 id="topbarTitle">TOOL BANK SOAL &amp; ASESMEN MITRA BESTARI — MEJA 1, 2 &amp; 3</h1>
+      <p>Komite Keperawatan RSUD dr. Soedarso | Kredensial Tenaga Keperawatan BLUD (14 Desember 2026 • 30 Peserta)</p>
     </div>
     <div class="topbar-actions">
       <div class="status-pill" id="connStatus">
         <span class="status-dot" id="connDot"></span>
         <span id="connText">URL Web App belum diatur</span>
       </div>
-      <button class="btn btn-dark" id="btnConfig">Pengaturan Koneksi Sheet</button>
+      <button class="btn btn-dark" id="btnConfig" style="display:none;">Pengaturan Koneksi Sheet</button>
       <button class="btn btn-dark" id="btnSync">Tarik Data Sheet</button>
       <button class="btn btn-dark" id="btnExportCsv">Backup CSV</button>
-      <a class="btn btn-dark" href="https://docs.google.com/spreadsheets/d/12psPyPsaE3wSr_mvQSn2JFjzaVz6KLHVlRRoqjttT2M/edit?gid=743215264#gid=743215264" target="_blank" rel="noopener">Buka Google Sheet</a>
+      <a class="btn btn-dark" id="btnOpenGsheet" style="display:none;" href="https://docs.google.com/spreadsheets/d/12psPyPsaE3wSr_mvQSn2JFjzaVz6KLHVlRRoqjttT2M/edit?gid=743215264#gid=743215264" target="_blank" rel="noopener">Buka Google Sheet</a>
     </div>
   </header>
 
-  <main class="layout">
-    <!-- LEFT: 10 PESERTA MEJA 1 -->
+  <nav class="meja-switcher" aria-label="Pilih Meja Mitra Bestari">
+    <button type="button" class="meja-tab active" data-meja="1">Meja 1 (No. 1–10)</button>
+    <button type="button" class="meja-tab" data-meja="2">Meja 2 (No. 11–20)</button>
+    <button type="button" class="meja-tab" data-meja="3">Meja 3 (No. 21–30)</button>
+    <span class="meja-team-info" id="mejaTeamInfo"></span>
+  </nav>
+
+  <div class="access-lock" id="accessLock" style="display:none;">
+    <h2>Akses Terbatas — Khusus Mitra Bestari Kredensial</h2>
+    <p>Tool Bank Soal dan Kunci Jawaban ini hanya terbuka bagi 9 Mitra Bestari resmi (Meja 1, Meja 2, dan Meja 3) sesuai jadwal kredensial RSUD dr. Soedarso.</p>
+    <p style="font-size:12px; color:#666666;">Silakan login terlebih dahulu di Portal Komite Keperawatan menggunakan NIP akun Mitra Bestari Anda.</p>
+    <a class="btn btn-dark" href="index.html">Kembali ke Portal Komite Keperawatan</a>
+  </div>
+
+  <main class="layout" id="mainWorkspace">
+    <!-- LEFT: PESERTA MEJA AKTIF -->
     <aside class="panel">
       <div class="panel-header">
-        <span>Peserta Meja 1 (10 Orang)</span>
-        <small id="progressCounter">0/10 selesai</small>
+        <span id="leftPanelTitle">Peserta Meja 1 (10 Orang)</span>
+        <small id="progressCounter">0/10 terkirim</small>
       </div>
       <ul class="participant-list" id="participantList"></ul>
     </aside>
@@ -855,10 +927,52 @@
       const STORAGE_DRAFTS_KEY = 'komkep_meja1_drafts_v1';
       const DEFAULT_GAS_URL = 'https://script.google.com/macros/s/AKfycbxx9I1yb3TH0b3lvs3LbGCEKuofpP0HmYLaZR0vK9c-il_jQf5atBMq00oNJUciOekf/exec';
 
-      // 10 Peserta Meja 1 terverifikasi sesuai Google Sheet (gid=743215264)
+      const MITRA_BESTARI_ALLOWLIST = [
+        { meja: 1, nip: '197403012000121004', key: 'gunawan' },
+        { meja: 1, nip: '198212282003121005', key: 'rusmulyadi' },
+        { meja: 1, nip: '198502152010012013', key: 'tri herda' },
+        { meja: 2, nip: '199308012020121021', key: 'alfonsus' },
+        { meja: 2, nip: '198102122005022006', key: 'ika yusniarti' },
+        { meja: 2, nip: '197009101998031007', key: 'separia' },
+        { meja: 3, nip: '198504302011011004', key: 'marianto' },
+        { meja: 3, nip: '199310022015021001', key: 'odi pratama' },
+        { meja: 3, nip: '198911022014021002', key: 'mushlihuddin' }
+      ];
+
+      function detectMitraBestariAccess() {
+        // Izinkan preview lokal dari file:// di perangkat penyusun
+        if (window.location.protocol === 'file:') {
+          return { allowed: true, meja: 1, isOwner: true };
+        }
+        let u = null;
+        try { u = JSON.parse(localStorage.getItem('komite_auth_user') || 'null'); } catch (_) {}
+        if (!u || u.role === 'guest') return { allowed: false, meja: null, isOwner: false };
+        const nip = String(u.nip || u.id_login || u.username || '').replace(/\D+/g, '');
+        const name = String(u.name || u.nama || '').toLowerCase();
+        const email = String(u.email || u.gmail || '').toLowerCase();
+        if (nip === '198212282003121005' || name.indexOf('rusmulyadi') !== -1 || email === 'yadhie2812@gmail.com') {
+          return { allowed: true, meja: 1, isOwner: true };
+        }
+        for (let i = 0; i < MITRA_BESTARI_ALLOWLIST.length; i++) {
+          const m = MITRA_BESTARI_ALLOWLIST[i];
+          if ((nip && nip === m.nip) || (name && name.indexOf(m.key) !== -1)) {
+            return { allowed: true, meja: m.meja, isOwner: false };
+          }
+        }
+        return { allowed: false, meja: null, isOwner: false };
+      }
+
+      const MEJA_TEAMS = {
+        1: 'Tim Meja 1: Ns. Gunawan, S.Tr.Kep., S.K.M. (Utama) • Ns. Rusmulyadi, S.Kep., M.A.R.S. • Tri Herda Permana Sari, A.Md.Kep.',
+        2: 'Tim Meja 2: Ns. Alfonsus Agus Ainaro Simamora, S.Kep., M.H. (Utama) • Ns. Ika Yusniarti, S.Kep. • Ns. M. Separia Russanto, S.Kep.',
+        3: 'Tim Meja 3: Ns. Marianto, S.Kep. (Utama) • Odi Pratama Setiadi, A.Md.Kep. • Ns. Muhammad Mushlihuddin, S.Kep.'
+      };
+
+      // 30 Peserta Meja 1, 2, dan 3 terverifikasi sesuai Google Sheet (gid=743215264)
       const PARTICIPANTS = [
+        // ==================== MEJA 1 (No. 1 - 10) ====================
         {
-          no: 1,
+          no: 1, meja: 1,
           nama: 'Ns. Rendie Rianto, S.Kep.',
           nik: '6112012704920003',
           pkUsulan: 'PK III (DB) / KMB & Basic OK',
@@ -868,7 +982,7 @@
           titikKritis: 'Verifikasi sertifikat Basic Kamar Operasi, kedalaman logbook kasus bedah kompleks selama 12 tahun, serta peran kepemimpinan mutu perioperatif dan analisis efisiensi layanan.'
         },
         {
-          no: 2,
+          no: 2, meja: 1,
           nama: 'Ns. Restu Andani Hikmawati, S.Tr.Kep.',
           nik: '6102084807960003',
           pkUsulan: 'PK II (DB) / Basic Kamar Operasi',
@@ -878,7 +992,7 @@
           titikKritis: 'Wajib cek sertifikat BTCLS aktif. Evaluasi kesiapan transisi dari bedah obstetri/RSIA ke bedah umum dan multi-spesialis RS tipe B.'
         },
         {
-          no: 3,
+          no: 3, meja: 1,
           nama: 'Ns. Wanda Heryana Rukmana, S.Kep.',
           nik: '6103211707980002',
           pkUsulan: 'PK II (DB) | Lampiran: PK I KMB',
@@ -888,7 +1002,7 @@
           titikKritis: 'Wajib cek sertifikat BTCLS dan klarifikasi perbedaan PK I (lampiran) vs PK II (DB). Uji kesiapan asuhan rawat inap akut KMB di luar keahlian perawatan luka rawat jalan.'
         },
         {
-          no: 4,
+          no: 4, meja: 1,
           nama: 'Ns. Ardi, S.Kep.',
           nik: '6101042311930005',
           pkUsulan: 'PK II (DB) / KMB',
@@ -898,7 +1012,7 @@
           titikKritis: 'Validasi logbook rawat inap KMB dan ketajaman clinical judgment pada pasien komorbiditas ganda di rumah sakit rujukan provinsi.'
         },
         {
-          no: 5,
+          no: 5, meja: 1,
           nama: "Ns. Rabi'atul Adawiyah, S.Tr.Kep.",
           nik: '6101154710000001',
           pkUsulan: 'PK I supervisi (DB) | Lampiran: PK I KMB',
@@ -908,7 +1022,7 @@
           titikKritis: 'Konfirmasi penetapan PK I supervisi (Pra-PK). Fokus pada keselamatan pasien dasar, pengenalan dini sepsis/EWS, dan kepatuhan supervisi.'
         },
         {
-          no: 6,
+          no: 6, meja: 1,
           nama: 'Ns. Yuda Permana, S.Tr.Kep.',
           nik: '6104012002010001',
           pkUsulan: 'PK I (DB) / KMB',
@@ -918,7 +1032,7 @@
           titikKritis: 'Wajib verifikasi surat pengalaman kerja 2 tahun dan nama fasilitas kesehatan asalnya sebelum menyetujui PK I mandiri.'
         },
         {
-          no: 7,
+          no: 7, meja: 1,
           nama: 'Ns. Ratih Diyan Kumala Sari, S.Kep.',
           nik: '6103206801960003',
           pkUsulan: 'PK I supervisi (DB) | Lampiran: PK I KMB',
@@ -928,7 +1042,7 @@
           titikKritis: 'Pengalaman 5 tahun di klinik estetika tidak setara asuhan KMB rawat inap. Uji ulang dasar kegawatdaruratan, terapi IV, dan kepatuhan supervisi.'
         },
         {
-          no: 8,
+          no: 8, meja: 1,
           nama: 'Ns. Nurhidayanti, S.Tr.Kep.',
           nik: '6101116003020002',
           pkUsulan: 'PK I supervisi (DB) | Lampiran: Pra PK KMB',
@@ -938,7 +1052,7 @@
           titikKritis: 'Lulusan baru tanpa pengalaman kerja klinis. Tekankan asesmen awal, pencegahan kesalahan obat LASA, dan komunikasi SBAR/TBaK.'
         },
         {
-          no: 9,
+          no: 9, meja: 1,
           nama: 'Ns. Viola Pricillia, S.Kep.',
           nik: '6172025304020002',
           pkUsulan: 'PK I supervisi (DB) | Lampiran: Pra PK KMB',
@@ -948,7 +1062,7 @@
           titikKritis: 'Lulusan baru 2025. Evaluasi kesiapan psikomotor dasar (akses IV/aseptik) dan pengenalan tanda bahaya klinis.'
         },
         {
-          no: 10,
+          no: 10, meja: 1,
           nama: 'Ns. Rizki Munandar, S.Kep.',
           nik: '2103062407030001',
           pkUsulan: 'PK I supervisi (DB) | Lampiran: PK I KMB',
@@ -956,6 +1070,210 @@
           paket: 'A',
           catatanAwal: 'Cek sertifikat BTCLS',
           titikKritis: 'Wajib cek sertifikat BTCLS dan konfirmasi riwayat pengalaman kerja yang kosong. Tetapkan supervisi ketat bila belum memiliki pengalaman rawat inap.'
+        },
+
+        // ==================== MEJA 2 (No. 11 - 20) ====================
+        {
+          no: 11, meja: 2,
+          nama: 'Ns. Billi Eden Saputra, S.Kep.',
+          nik: '6103072201970002',
+          pkUsulan: 'PK II (DB) / Pelatihan PKID',
+          pengalaman: '3 th RSAU dr. Mohammad Sutomo',
+          paket: 'E',
+          catatanAwal: '',
+          titikKritis: 'Verifikasi sertifikat Pelatihan Keperawatan Intensif Dasar (PKID) dan BTCLS. Uji penguasaan ventilasi mekanik dasar, titrasi vasoaktif, dan bundle VAP/CLABSI.'
+        },
+        {
+          no: 12, meja: 2,
+          nama: 'Ns. M. Lutfhi, S.Kep.',
+          nik: '6112052909920002',
+          pkUsulan: 'PK I (DB) / KMB',
+          pengalaman: '1 th RSUD dr. Soedarso & 1 th RS Mitra Medika',
+          paket: 'B',
+          catatanAwal: 'Staf internal: cek SPK/RKK, sertifikat PK, OPPE/FPPE',
+          titikKritis: 'Staf internal RSUD dr. Soedarso: wajib cek SPK/RKK lama, sertifikat PK, serta riwayat OPPE/FPPE untuk memastikan kepatuhan mutu dan keselamatan pasien.'
+        },
+        {
+          no: 13, meja: 2,
+          nama: 'Ns. Nuraini, S.Kep.',
+          nik: '6101116802030001',
+          pkUsulan: 'PK I supervisi (DB) | Lampiran: Pra PK KMB',
+          pengalaman: 'Belum bekerja (0 th)',
+          paket: 'A',
+          catatanAwal: '',
+          titikKritis: 'Lulusan baru (0 th). Fokus pada pengenalan dini sepsis/EWS, keamanan obat LASA, teknik aseptik pemasangan infus, dan batas kewenangan PK I supervisi.'
+        },
+        {
+          no: 14, meja: 2,
+          nama: 'Ns. Desi Eka Sari, S.Kep.',
+          nik: '6112065607960002',
+          pkUsulan: 'PK I (DB) | Lampiran: PK II KMB',
+          pengalaman: '± 4,3 th (RSIA Nabasa, RS Promedika, RS Medika Djaya)',
+          paket: 'B',
+          catatanAwal: 'Lampiran PK II, PK Final DB PK I',
+          titikKritis: 'Klarifikasi perbedaan PK II (lampiran) vs PK I (PK Final DB). Evaluasi apakah pengalaman 4,3 tahun di RS swasta/RSIA sudah cukup konsisten dengan RKK KMB dewasa.'
+        },
+        {
+          no: 15, meja: 2,
+          nama: 'Ns. Nanda Herlia, S.Kep.',
+          nik: '6112064703010002',
+          pkUsulan: 'PK I (DB) / KMB',
+          pengalaman: '2 th 9 bln Puskesmas Kubu',
+          paket: 'B',
+          catatanAwal: '',
+          titikKritis: 'Pengalaman utama di layanan primer (Puskesmas). Uji kesiapan transisi ke asuhan rawat inap RS rujukan: hipoglikemia berat, transfusi PRC, dan pelaporan IKP.'
+        },
+        {
+          no: 16, meja: 2,
+          nama: 'Ns. Era Elfarina, S.Tr.Kep.',
+          nik: '6171015207980001',
+          pkUsulan: 'PK II (DB) / KMB',
+          pengalaman: '4 th RSU Yarsi',
+          paket: 'C',
+          catatanAwal: '',
+          titikKritis: 'Validasi logbook rawat inap 4 tahun di RSU Yarsi. Uji ketajaman penanganan edema paru akut, koreksi elektrolit KCl (High-Alert), dan peran pembimbing PK I.'
+        },
+        {
+          no: 17, meja: 2,
+          nama: 'Ns. Eva Muzdhalifah As Seggaf, S.Kep.',
+          nik: '6171036610950010',
+          pkUsulan: 'PK I (DB) / KMB',
+          pengalaman: '6 th Klinik Dokter Keluarga',
+          paket: 'B',
+          catatanAwal: 'NIK terkonfirmasi 16 digit',
+          titikKritis: 'Pengalaman 6 tahun di klinik rawat jalan dokter keluarga. Verifikasi kesiapan prosedur rawat inap akut (transfusi darah, balans cairan, pencegahan jatuh/CAUTI).'
+        },
+        {
+          no: 18, meja: 2,
+          nama: 'Ns. Resti Mulya Tauhidia, S.Kep.',
+          nik: '6103206503000001',
+          pkUsulan: 'PK I (DB) / KMB',
+          pengalaman: '2 th 11 bln RS Mitra Medika',
+          paket: 'B',
+          catatanAwal: '',
+          titikKritis: 'Pengalaman RS hampir 3 tahun. Pastikan logbook asuhan KMB mandiri dan penguasaan alur SKP serta komunikasi penanganan komplain keluarga.'
+        },
+        {
+          no: 19, meja: 2,
+          nama: 'Ns. Isro Andria, S.Tr.Kep.',
+          nik: '6172020611990005',
+          pkUsulan: 'PK I supervisi (DB) | Lampiran: Pra PK KMB',
+          pengalaman: '4 bln Klinik DNA',
+          paket: 'A',
+          catatanAwal: '',
+          titikKritis: 'Pengalaman baru 4 bulan di klinik. Tekankan kepatuhan supervisi langsung, pengenalan perburukan dini EWS, dan keselamatan pemberian obat.'
+        },
+        {
+          no: 20, meja: 2,
+          nama: 'Desy Eka Mutiara, A.Md.Kep.',
+          nik: '6171036212960010',
+          pkUsulan: 'PK I (DB) / KMB (D3 Keperawatan)',
+          pengalaman: '± 2 th 1 bln (Dinkes Kota, RSDC, Klinik Polda)',
+          paket: 'B',
+          catatanAwal: '',
+          titikKritis: 'Latar belakang D3 Keperawatan (vokasi). Pastikan pemahaman batas RKK vokasi PK I sesuai KMK 972/2026 dan pengalaman klinis langsung di luar tugas administratif Dinkes.'
+        },
+
+        // ==================== MEJA 3 (No. 21 - 30) ====================
+        {
+          no: 21, meja: 3,
+          nama: 'Ns. Cici Desmuantika, S.Kep.',
+          nik: '6111015212910002',
+          pkUsulan: 'PK I (DB) / Pelatihan HD',
+          pengalaman: '± 2 th Klinik Mutiara (Hemodialisa)',
+          paket: 'F',
+          catatanAwal: '',
+          titikKritis: 'Wajib verifikasi sertifikat Pelatihan Hemodialisis terakreditasi. Uji tata laksana hipotensi intradialitik, keamanan akses AVF/CDL, alarm emboli udara, dan PPI Hepatitis B/C.'
+        },
+        {
+          no: 22, meja: 3,
+          nama: 'Ns. Nurjannah, S.Tr.Kep.',
+          nik: '6172016811010002',
+          pkUsulan: 'PK I supervisi (DB) | Lampiran: Pra PK',
+          pengalaman: 'Belum ada / tidak diisi',
+          paket: 'A',
+          catatanAwal: '',
+          titikKritis: 'Konfirmasi riwayat kerja yang kosong dan penetapan PK I supervisi. Uji SKP dasar, EWS, teknik aseptik, dan komunikasi SBAR/TBaK.'
+        },
+        {
+          no: 23, meja: 3,
+          nama: 'Ns. Mohammad Yoga Fatoni, S.Tr.Kep.',
+          nik: '6112062404970004',
+          pkUsulan: 'PK I (DB) / KMB',
+          pengalaman: '3 th Puskesmas Kubu',
+          paket: 'B',
+          catatanAwal: '',
+          titikKritis: 'Pengalaman 3 tahun di Puskesmas. Uji kesiapan prosedur rawat inap rumah sakit (transfusi darah, hipoglikemia berat, pencegahan jatuh & CAUTI).'
+        },
+        {
+          no: 24, meja: 3,
+          nama: 'Ns. Bella Pratiwi, S.Kep.',
+          nik: '6105015906950002',
+          pkUsulan: 'PK II (DB) | Lampiran: PK I KMB',
+          pengalaman: '3 th 7 bln RS Tk. IV 12.07.02 Sintang',
+          paket: 'C',
+          catatanAwal: 'Lampiran PK I, PK Final DB PK II',
+          titikKritis: 'Klarifikasi selisih PK I (lampiran) vs PK II (PK Final DB). Verifikasi kesiapan kompetensi PK II KMB (edema paru, High-Alert KCl, aktivasi Code Blue, dan supervisi PK I).'
+        },
+        {
+          no: 25, meja: 3,
+          nama: 'Ns. Sri Rahayu, S.Tr.Kep.',
+          nik: '61710315512990010',
+          pkUsulan: 'PK I supervisi (DB) | Lampiran: Pra PK KMB',
+          pengalaman: 'Belum bekerja (0 th)',
+          paket: 'A',
+          catatanAwal: 'NIK 17 digit: cek KTP asli',
+          titikKritis: 'Wajib verifikasi KTP asli karena NIK tercatat 17 digit di database. Lulusan baru (0 th): tekankan keselamatan pasien dasar dan kepatuhan supervisi.'
+        },
+        {
+          no: 26, meja: 3,
+          nama: 'Ns. Alma, S.Kep.',
+          nik: '6112065709980001',
+          pkUsulan: 'PK I (DB) / KMB',
+          pengalaman: '2 th Puskesmas Pal 9 + 1 th RSU Yarsi',
+          paket: 'B',
+          catatanAwal: '',
+          titikKritis: 'Kombinasi pengalaman Puskesmas dan RS (1 th RSU Yarsi). Validasi logbook rawat inap untuk kemandirian PK I KMB.'
+        },
+        {
+          no: 27, meja: 3,
+          nama: 'Febri Yanti Putri Arini, A.Md.Kep.',
+          nik: '6171064202040002',
+          pkUsulan: 'PK I supervisi (DB) / D3 Pra PK KMB',
+          pengalaman: 'Belum ada (0 th)',
+          paket: 'A',
+          catatanAwal: '',
+          titikKritis: 'Lulusan baru D3 Keperawatan (0 th). Fokus pada batas kewenangan vokasi di bawah supervisi, identifikasi pasien, terapi IV dasar, dan TBaK.'
+        },
+        {
+          no: 28, meja: 3,
+          nama: 'Ns. Nur Ikhwan, S.Kep.',
+          nik: '6112012906010009',
+          pkUsulan: 'PK I (DB) / KMB',
+          pengalaman: '3 th UGD Puskesmas Sungai Asam',
+          paket: 'B',
+          catatanAwal: '',
+          titikKritis: 'Berpengalaman 3 tahun di UGD Puskesmas. Evaluasi keseimbangan antara keterampilan triase/gawat darurat awal dengan kesinambungan asuhan rawat inap.'
+        },
+        {
+          no: 29, meja: 3,
+          nama: 'Ns. Hernirin, S.Kep.',
+          nik: '6107156701940001',
+          pkUsulan: 'PK II (DB) / KMB',
+          pengalaman: '7 th RS Bhayangkara Pontianak',
+          paket: 'C',
+          catatanAwal: '',
+          titikKritis: 'Pengalaman 7 tahun di RS Bhayangkara. Uji kedalaman analisis klinis pasien kompleks, keselamatan elektrolit pekat, kepemimpinan shift, dan bimbingan PK I.'
+        },
+        {
+          no: 30, meja: 3,
+          nama: 'Ns. Suci Fitriyani Amanda Kartini, S.Kep.',
+          nik: '6171035412020004',
+          pkUsulan: 'PK I (DB) / KMB',
+          pengalaman: '1 th 5 bln RSM Medika Djaya',
+          paket: 'B',
+          catatanAwal: '',
+          titikKritis: 'Pengalaman 1 tahun 5 bulan di RS. Pastikan kelengkapan logbook target asuhan PK I mandiri serta ketepatan prosedur transfusi dan pelaporan KNC.'
         }
       ];
 
@@ -1207,13 +1525,148 @@
               rubric: '4: Speak up taktis & solutif (CUS), dan (PK III) rancangan perbaikan sistemik berbasis data lintas unit. 3: Berani mengingatkan tapi ragu atau solusi PK III belum terukur. 2: Diam karena takut menyinggung senior. 1: Abai keselamatan atau agresif.'
             }
           ]
+        },
+        E: {
+          label: 'Paket E — PK II / Pelatihan PKID (Keperawatan Kritis / ICU-HCU Dasar)',
+          items: [
+            {
+              code: 'E-01',
+              domain: 'PORTOFOLIO (Kolom I)',
+              title: 'Audit Sertifikat PKID, BTCLS, dan Logbook Pasien Kritis',
+              prompt: 'Tunjukkan sertifikat Pelatihan Keperawatan Intensif Dasar (PKID) terakreditasi, BTCLS aktif, dan logbook perawatan pasien kritis selama 3 tahun di RSAU dr. Mohammad Sutomo. Uraikan jenis kasus intensif terbanyak yang pernah Anda kelola beserta peran Anda dalam tim HCU/ICU.',
+              answers: [
+                'Verifikasi memastikan sertifikat PKID diterbitkan lembaga terakreditasi dan diikuti praktik klinis nyata pada pasien dengan dukungan organ (ventilator, monitoring hemodinamik invasif/non-invasif, titrasi vasoaktif).',
+                'Peserta PK II dengan latar PKID harus mampu menjelaskan keterkaitan antara volume kasus pada logbook dengan keputusan klinis mandiri maupun kolaboratif yang pernah dijalankan.'
+              ],
+              rubric: '4: Sertifikat PKID & BTCLS sah/aktif, logbook pasien kritis kuat dan konsisten dengan narasi klinis. 3: Berkas inti lengkap, paparan kasus masih umum. 2: Sertifikat pelatihan belum terverifikasi atau pengalaman intensif terbatas. 1: Klaim kompetensi kritis tidak didukung bukti.'
+            },
+            {
+              code: 'E-02',
+              domain: 'KNOWLEDGE (Kolom J)',
+              title: 'Alarm High Peak Airway Pressure pada Ventilator dan Bundle Pencegahan VAP',
+              prompt: 'Pasien gagal napas akut terpasang ventilasi mekanik mode volume control mendadak memicu alarm High Peak Airway Pressure disertai SpO2 turun dari 97% ke 86% dan pasien tampak gelisah melawan ventilator. Jelaskan alur evaluasi cepat (DOPE) dan penerapan bundle pencegahan VAP di ICU/HCU.',
+              answers: [
+                'Evaluasi cepat masalah jalan napas/ventilator memakai kerangka DOPE: Displacement (cek posisi dan kedalaman ETT serta bunyi napas bilateral), Obstruction (cek sumbatan sekret kental, tergigitnya ETT, atau selang terlipat), Pneumothorax (waspadai suara napas hilang unilateral, deviasi trakea, hipotensi), dan Equipment failure (cek sambungan sirkuit/ventilator; bila ragu, lepaskan sementara dan ventilasi manual dengan BVM O2 100%).',
+                'Lakukan suctioning tertutup (closed suction) sesuai indikasi dengan pre-oksigenasi, kolaborasi sedasi/analgesia bila pasien dyssynchrony berat.',
+                'Bundle pencegahan Ventilator-Associated Pneumonia (VAP): elevasi kepala 30–45 derajat, oral hygiene klorheksidin/antiseptik sesuai SPO, pemantauan tekanan cuff ETT (20–30 cmH2O), evaluasi harian penghentian sedasi dan kesiapan penyapihan (weaning), serta kepatuhan hand hygiene dan manajemen sirkuit steril.'
+              ],
+              rubric: '4: Menguasai evaluasi DOPE, respons hipoksia/BVM tepat, dan merinci bundle VAP secara lengkap. 3: Penanganan obstruksi/suction tepat namun bundle VAP kurang lengkap. 2: Mematikan alarm tanpa menelusuri penyebab tekanan puncak. 1: Salah mendasar pada keselamatan jalan napas (red flag).'
+            },
+            {
+              code: 'E-03',
+              domain: 'KNOWLEDGE (Kolom J)',
+              title: 'Titrasi Vasoaktif (Norepinefrin) pada Syok Septik dan Kontrol High-Alert',
+              prompt: 'Pasien syok septik mendapat infus norepinefrin via syringe pump dengan target MAP >= 65 mmHg. Saat ini TD 82/48 mmHg (MAP 59 mmHg), nadi 126x/menit, produksi urin 15 mL dalam 2 jam terakhir, dan akses vena sentral (CVC) belum terpasang sehingga masih memakai vena perifer sementara. Apa prioritas pemantauan dan mitigasi risiko Anda?',
+              answers: [
+                'Norepinefrin adalah obat High-Alert berisiko tinggi nekrosis jaringan bila ekstravasasi. Selama masih di jalur perifer sementara, gunakan vena proksimal besar yang paten (hindari punggung tangan/kaki), inspeksi lokasi insersi setiap 15–30 menit, siapkan jalur khusus tanpa dicampur bolus obat lain, dan koordinasikan segera pemasangan CVC dengan dokter.',
+                'Lakukan titrasi dosis sesuai protokol instruksi medis dengan independent double check pengenceran dan laju syringe pump, pantau MAP kontinu/rapat, evaluasi tanda perfusi perifer (CRT, akral, laktat, kesadaran), serta ukur diuresis ketat per jam (target >= 0,5 mL/kgBB/jam).',
+                'Laporkan oliguria dan MAP di bawah target secara terstruktur (SBAR) karena pasien mungkin masih membutuhkan evaluasi status cairan atau eskalasi vasopresor.'
+              ],
+              rubric: '4: Menguasai target MAP >=65, bahaya ekstravasasi perifer + desakan CVC, double check syringe pump, dan evaluasi perfusi/oliguria. 3: Titrasi tepat tapi kurang waspada ekstravasasi perifer. 2: Mencampur obat bolus di jalur yang sama dengan norepinefrin. 1: Mengubah dosis sembarangan atau abai ekstravasasi (red flag).'
+            },
+            {
+              code: 'E-04',
+              domain: 'SKILL (Kolom K)',
+              title: 'Interpretasi Cepat AGD dan Pencegahan CLABSI pada Perawatan CVC',
+              prompt: '(1) Hasil AGD pasien PPOK eksaserbasi akut: pH 7,24, PaCO2 64 mmHg, HCO3 26 mEq/L, PaO2 62 mmHg. Sebutkan interpretasi cepat dan kewaspadaan pemberian oksigen pada pasien ini. (2) Uraikan prinsip perawatan kateter vena sentral (CVC) sesuai bundle pencegahan CLABSI.',
+              answers: [
+                'Interpretasi AGD: Asidosis respiratorik akut (tidak terkompensasi) disertai hipoksemia. Pada pasien PPOK dengan retensi CO2 kronis, hindari pemberian oksigen aliran tinggi tanpa target; titrasi oksigen menuju target SpO2 88–92% sambil memantau kesadaran dan frekuensi napas agar tidak memperberat hiperkapnia, serta siapkan kolaborasi ventilasi non-invasif (NIV) sesuai instruksi.',
+                'Bundle CLABSI: hand hygiene ketat sebelum manipulasi port, desinfeksi hub/port konektor dengan alkohol 70% atau klorheksidin (scrub the hub) dan tunggu kering sebelum injeksi, ganti transparan dressing steril sesuai jadwal atau segera bila basah/lepas/kotor, gunakan teknik aseptik penuh saat ganti set infus, dan evaluasi harian apakah CVC masih diperlukan.'
+              ],
+              rubric: '4: Interpretasi AGD tepat, paham target SpO2 88–92% pada PPOK, dan menguasai bundle CLABSI (scrub the hub & evaluasi harian). 3: Interpretasi benar tapi lupa detail scrub the hub atau target SpO2. 2: Memberi O2 NRM 15 L tanpa evaluasi retensi CO2. 1: Pelanggaran aseptik berat saat manipulasi CVC (red flag).'
+            },
+            {
+              code: 'E-05',
+              domain: 'ATTITUDE (Kolom L)',
+              title: 'Closed-Loop Communication Resusitasi dan Komunikasi Empatik Keluarga Kritis',
+              prompt: '(1) Saat resusitasi di HCU/ICU yang ramai, dokter pemimpin tim memberi instruksi lisan pemberian amiodaron 300 mg IV. Bagaimana penerapan closed-loop communication yang benar? (2) Keluarga pasien kritis menangis dan mendesak kepastian apakah pasien pasti sembuh malam ini. Bagaimana respons etik dan terapeutik Anda?',
+              answers: [
+                'Closed-loop communication: perawat mengulang instruksi secara jelas ("Siap Dok, amiodaron 300 mg IV bolus, benar?"), menunggu konfirmasi pemimpin tim, melaksanakan pemberian, lalu melaporkan kembali saat selesai ("Amiodaron 300 mg IV sudah masuk pukul 21.14") agar tercatat akurat dan mencegah pemberian ganda.',
+                'Pada keluarga pasien kritis: hindari janji palsu ("pasti sembuh") maupun memutus harapan secara kasar. Tunjukkan empati, beri ruang bagi emosi keluarga, sampaikan pembaruan perawatan yang sedang dilakukan tim secara jujur sesuai batas kewenangan perawat, dan fasilitasi pertemuan terstruktur dengan DPJP untuk penjelasan prognosis medis serta pengambilan keputusan klinis.'
+              ],
+              rubric: '4: Mempraktikkan closed-loop secara utuh dan menjaga batas etik-terapeutik saat berkomunikasi dengan keluarga kritis. 3: Sikap empatik baik namun urutan closed-loop belum lengkap. 2: Memberi jaminan kesembuhan kepada keluarga. 1: Menjalankan instruksi obat resusitasi tanpa konfirmasi ulang (red flag).'
+            }
+          ]
+        },
+        F: {
+          label: 'Paket F — PK I / Pelatihan Hemodialisis (HD)',
+          items: [
+            {
+              code: 'F-01',
+              domain: 'PORTOFOLIO (Kolom I)',
+              title: 'Verifikasi Sertifikat Pelatihan Dialisis dan Kesiapan HD Rumah Sakit Rujukan',
+              prompt: 'Tunjukkan sertifikat Pelatihan Dialisis/Hemodialisis terakreditasi, STR aktif, dan rekap logbook tindakan HD selama 2 tahun di Klinik Mutiara. Apa perbedaan tantangan klinis antara pasien HD rutin di klinik rawat jalan dengan pasien HD akut/rawat inap di RSUD dr. Soedarso?',
+              answers: [
+                'Sertifikat pelatihan dialisis dari lembaga penyelenggara terakreditasi adalah syarat mutlak RKK unit hemodialisis. Tanpa bukti sertifikat sah, kewenangan tindakan dialisis mandiri tidak dapat direkomendasikan penuh.',
+                'Pasien HD di RS rujukan provinsi jauh lebih tidak stabil (komorbiditas sepsis, edema paru, sindrom koroner akut, pasca-operasi, atau gangguan koagulasi) dibanding pasien stabil di klinik rawat jalan, sehingga perawat PK I HD harus disiplin pada pemantauan hemodinamik ketat dan eskalasi dini ke DPJP/nefrologis.'
+              ],
+              rubric: '4: Sertifikat pelatihan HD resmi & lengkap, logbook kuat, memahami risiko pasien HD akut RS rujukan. 3: Berkas lengkap tetapi analisis transisi RS masih umum. 2: Sertifikat pelatihan belum terverifikasi. 1: Tidak memiliki bukti kompetensi dasar HD.'
+            },
+            {
+              code: 'F-02',
+              domain: 'KNOWLEDGE (Kolom J)',
+              title: 'Tata Laksana Hipotensi Intradialitik (IDH) dan Evaluasi IDWG',
+              prompt: 'Pada jam ke-3 sesi hemodialisis dengan target penarikan cairan (UF) 3,5 L, pasien PGK 58 tahun tiba-tiba menguap berulang, berkeringat dingin, mengeluh kram betis dan pusing, TD turun dari 140/80 mmHg menjadi 84/52 mmHg. Jelaskan urutan tindakan segera Anda dan langkah pencegahan untuk sesi berikutnya.',
+              answers: [
+                'Kondisi tersebut adalah Hipotensi Intradialitik (IDH) akibat laju ultrafiltrasi melebihi kemampuan pengisian ulang plasma (plasma refilling rate).',
+                'Urutan tindakan segera: turunkan atau hentikan sementara laju ultrafiltrasi (UF minimal/off), posisikan pasien berbaring datar/supinasi (posisi Trendelenburg ringan hanya bila tidak sesak/edema paru), turunkan kecepatan aliran darah (Qb) sesuai protokol, berikan bolus NaCl 0,9% 100–200 mL melalui jalur dialisis sesuai SPO/instruksi dokter, berikan oksigen bila saturasi turun atau sesak, dan pantau TD/kesadaran setiap 5–10 menit sambil melapor ke dokter jaga HD.',
+                'Pencegahan: evaluasi ulang berat badan kering (dry weight), kaji obat antihipertensi yang diminum sebelum HD, edukasi pembatasan asupan cairan/natrium agar kenaikan berat badan antar-dialisis (IDWG) terjaga <= 3–5% berat badan kering, serta hindari makan berat selama sesi HD.'
+              ],
+              rubric: '4: Urutan stop/turunkan UF, posisi aman, bolus NaCl 0,9%, pemantauan rapat, dan analisis pencegahan IDWG/dry weight tepat. 3: Penanganan akut benar tapi belum mengulas pencegahan. 2: Membiarkan UF tetap tinggi sambil hanya memberi minum. 1: Mengabaikan penurunan TD atau langsung mengembalikan darah tanpa stabilisasi/prosedur (red flag).'
+            },
+            {
+              code: 'F-03',
+              domain: 'KNOWLEDGE (Kolom J)',
+              title: 'Manajemen Akses Vaskular (AV Fistula vs CDL) dan Pencegahan Komplikasi',
+              prompt: 'Jelaskan pengkajian wajib sebelum kanulasi AV Fistula (Cimino), alasan teknik rotasi lokasi tusukan (rope-ladder) lebih dianjurkan daripada menusuk di satu titik berulang, serta larangan keselamatan pasien pada lengan yang memiliki AV Fistula. Bagaimana pula prinsip pencegahan infeksi pada pasien berakses CDL?',
+              answers: [
+                'Pengkajian pra-kanulasi AVF (Look, Listen, Feel): inspeksi tanda infeksi, hematom, aneurisma, atau edema; palpasi getaran (thrill) kontinu; dan auskultasi desiran (bruit). Jangan pernah melakukan kanulasi bila thrill hilang atau ada tanda infeksi lokal sebelum dievaluasi dokter.',
+                'Teknik rope-ladder (merotasi titik kanulasi sepanjang segmen vena) mencegah terbentuknya pseudoaneurisma, stenosis, dan perdarahan masif pasca-cabut jarum yang sering muncul bila tusukan dilakukan di satu area terus-menerus.',
+                'Larangan mutlak pada lengan AVF: tidak boleh dipakai untuk pengukuran tekanan darah, pemasangan infus perifer, atau pengambilan sampel darah vena karena berisiko memicu trombosis dan kegagalan akses permanen. Pada CDL, terapkan teknik aseptik maksimal (masker, sarung tangan steril, desinfeksi klorheksidin, kunci heparin/antikoagulan sesuai volume lumen, dan jaga balutan tetap kering-tertutup).'
+              ],
+              rubric: '4: Menguasai Look-Listen-Feel, rasional rope-ladder, larangan lengan AVF, dan aseptik CDL secara utuh. 3: Tiga dari empat aspek lengkap. 2: Tidak mengecek thrill/bruit sebelum tusuk atau lupa larangan tensi di lengan AVF. 1: Menusuk AVF terinfeksi atau melanggar aseptik CDL (red flag).'
+            },
+            {
+              code: 'F-04',
+              domain: 'SKILL (Kolom K)',
+              title: 'Respons Darurat Emboli Udara, Blood Leak Alarm, dan PPI Hepatitis B/C',
+              prompt: 'Simulasi darurat HD: (1) Alarm detektor udara berbunyi dan tampak busa/udara masuk jalur vena menuju pasien yang tiba-tiba batuk dan sesak napas. Apa urutan tindakan penyelamatan dalam 30 detik pertama? (2) Jelaskan pengendalian infeksi khusus pasien HD dengan HBsAg positif.',
+              answers: [
+                'Penanganan darurat emboli udara: segera KLEM selang vena dan HENTIKAN pompa darah (jangan sekali-kali mengembalikan darah ke pasien!), posisikan pasien miring kiri dengan kepala lebih rendah (left lateral decubitus Trendelenburg / posisi Durant) agar gelembung udara terperangkap di apeks ventrikel kanan dan tidak menyumbat arteri pulmonalis, berikan oksigen 100%, pantau tanda vital/irama jantung, dan aktifkan bantuan medis darurat/Code Blue.',
+                'PPI Hepatitis B (HBsAg positif): wajib menggunakan mesin HD khusus (dedicated machine) di ruang isolasi terpisah, tidak boleh memakai dializer pakai ulang (single-use), petugas khusus yang tidak merangkap merawat pasien HBsAg negatif secara bersamaan bila memungkinkan, serta kepatuhan penuh pada APD, cuci tangan, dan desinfeksi permukaan pasca-sesi.'
+              ],
+              rubric: '4: Klem vena + stop pompa segera, posisi miring kiri kepala rendah (Durant), O2 100%, serta protokol isolasi mesin HBsAg positif tepat. 3: Langkah darurat benar tapi lupa arah posisi miring kiri. 2: Mencoba mengembalikan darah saat alarm udara aktif. 1: Membiarkan pompa jalan atau mencampur mesin HBsAg positif tanpa isolasi (red flag).'
+            },
+            {
+              code: 'F-05',
+              domain: 'ATTITUDE (Kolom L)',
+              title: 'Edukasi Persuasif Kepatuhan Cairan dan Batas Kewenangan PK I HD',
+              prompt: 'Seorang pasien HD rutin selalu datang dengan kenaikan berat badan (IDWG) 5–6 kg dan mengaku bosan dimarahi petugas karena minum banyak. Di hari yang sama, pasien lain mengalami nyeri dada hebat di tengah sesi HD dan rekan Anda meminta Anda langsung mengubah program dialisis tanpa melapor dokter. Bagaimana sikap Anda?',
+              answers: [
+                'Hindari nada menghakimi atau memarahi pasien karena justru memicu penolakan dan kebohongan diet. Gunakan komunikasi motivasional yang empatik: gali kebiasaan minum harian dan makanan tinggi natrium di rumah, libatkan keluarga, lalu tawarkan trik praktis (gelas takar, es batu kecil, membatasi garam/kuah, berkumur saat haus) dengan target perubahan bertahap yang realistis.',
+                'Untuk pasien nyeri dada akut intra-dialisis: itu kegawatan koroner potensial yang melampaui kewenangan modifikasi mandiri PK I. Segera turunkan UF/Qb sesuai protokol keamanan, berikan oksigen bila perlu, rekam EKG 12 sadapan, dan lapor segera ke dokter penanggung jawab HD dengan SBAR untuk instruksi medis dan keputusan penghentian/terminasi sesi.'
+              ],
+              rubric: '4: Komunikasi motivasional tanpa menyalahkan, solusi praktis diet/cairan, serta tegas pada batas kewenangan dan eskalasi SBAR saat nyeri dada. 3: Sikap baik tetapi edukasi belum menyentuh solusi praktis. 2: Memarahi pasien atau mengubah program medis sendiri tanpa dokter. 1: Mengabaikan nyeri dada intra-dialisis (red flag).'
+            }
+          ]
         }
       };
 
       // State
+      let activeMeja = 1;
       let selectedIndex = 0;
       let drafts = loadDrafts();
       let gasUrl = localStorage.getItem(STORAGE_URL_KEY) || DEFAULT_GAS_URL;
+
+      function getVisibleParticipants() {
+        return PARTICIPANTS.filter(p => p.meja === activeMeja);
+      }
+
+      function getSelectedParticipant() {
+        const list = getVisibleParticipants();
+        if (selectedIndex >= list.length) selectedIndex = 0;
+        return list[selectedIndex];
+      }
 
       function loadDrafts() {
         try {
@@ -1269,12 +1722,21 @@
         return 'Kurang';
       }
 
+      function renderMejaHeader() {
+        document.querySelectorAll('.meja-tab').forEach(tab => {
+          tab.classList.toggle('active', Number(tab.dataset.meja) === activeMeja);
+        });
+        document.getElementById('mejaTeamInfo').textContent = MEJA_TEAMS[activeMeja] || '';
+        document.getElementById('leftPanelTitle').textContent = `Peserta Meja ${activeMeja} (10 Orang)`;
+      }
+
       function renderParticipantList() {
         const ul = document.getElementById('participantList');
         ul.innerHTML = '';
+        const list = getVisibleParticipants();
         let doneCount = 0;
 
-        PARTICIPANTS.forEach((p, idx) => {
+        list.forEach((p, idx) => {
           const d = getDraft(p.nik);
           if (d.synced) doneCount++;
           const li = document.createElement('li');
@@ -1297,7 +1759,8 @@
           ul.appendChild(li);
         });
 
-        document.getElementById('progressCounter').textContent = `${doneCount}/10 terkirim`;
+        const totalDoneAll = PARTICIPANTS.filter(x => getDraft(x.nik).synced).length;
+        document.getElementById('progressCounter').textContent = `${doneCount}/${list.length} (Total ${totalDoneAll}/30)`;
       }
 
       function calcTotal(d) {
@@ -1308,16 +1771,16 @@
       }
 
       function renderCenter() {
-        const p = PARTICIPANTS[selectedIndex];
+        const p = getSelectedParticipant();
         const pkg = QUESTION_BANK[p.paket];
 
-        document.getElementById('centerHeaderTitle').textContent = `Peserta #${p.no} — ${p.nama}`;
+        document.getElementById('centerHeaderTitle').textContent = `Peserta #${p.no} (Meja ${p.meja}) — ${p.nama}`;
         document.getElementById('centerPackageBadge').textContent = pkg.label;
 
         document.getElementById('profileCard').innerHTML = `
           <div class="profile-top">
             <h2>${p.nama}</h2>
-            <span class="tag">Meja 1 • Paket ${p.paket}</span>
+            <span class="tag">Meja ${p.meja} • Paket ${p.paket}</span>
           </div>
           <div class="profile-grid">
             <div class="profile-field"><span>NIK (Kunci Sinkronisasi)</span><strong>${p.nik}</strong></div>
@@ -1361,7 +1824,7 @@
       }
 
       function renderForm() {
-        const p = PARTICIPANTS[selectedIndex];
+        const p = getSelectedParticipant();
         const d = getDraft(p.nik);
 
         document.getElementById('inputUnit').value = d.unit || '';
@@ -1415,32 +1878,42 @@
       }
 
       function renderAll() {
+        renderMejaHeader();
         renderParticipantList();
         renderCenter();
         renderForm();
       }
 
+      // Meja switcher events
+      document.querySelectorAll('.meja-tab').forEach(tab => {
+        tab.addEventListener('click', () => {
+          activeMeja = Number(tab.dataset.meja);
+          selectedIndex = 0;
+          renderAll();
+        });
+      });
+
       // Bind form events
       document.getElementById('inputUnit').addEventListener('input', (e) => {
-        getDraft(PARTICIPANTS[selectedIndex].nik).unit = e.target.value;
+        getDraft(getSelectedParticipant().nik).unit = e.target.value;
         saveDrafts();
       });
       document.getElementById('inputMinat').addEventListener('input', (e) => {
-        getDraft(PARTICIPANTS[selectedIndex].nik).minat = e.target.value;
+        getDraft(getSelectedParticipant().nik).minat = e.target.value;
         saveDrafts();
       });
       document.getElementById('inputCatatan').addEventListener('input', (e) => {
-        getDraft(PARTICIPANTS[selectedIndex].nik).catatan = e.target.value;
+        getDraft(getSelectedParticipant().nik).catatan = e.target.value;
         saveDrafts();
       });
       document.getElementById('chkReplaceNote').addEventListener('change', (e) => {
-        getDraft(PARTICIPANTS[selectedIndex].nik).replaceCatatan = e.target.checked;
+        getDraft(getSelectedParticipant().nik).replaceCatatan = e.target.checked;
         saveDrafts();
       });
 
       document.querySelectorAll('#berkasGroup .seg-btn').forEach(btn => {
         btn.addEventListener('click', () => {
-          const d = getDraft(PARTICIPANTS[selectedIndex].nik);
+          const d = getDraft(getSelectedParticipant().nik);
           d.berkas = btn.dataset.val;
           saveDrafts();
           renderForm();
@@ -1451,7 +1924,7 @@
         radio.addEventListener('change', () => {
           const group = radio.closest('[data-domain]');
           const dom = group.dataset.domain;
-          const d = getDraft(PARTICIPANTS[selectedIndex].nik);
+          const d = getDraft(getSelectedParticipant().nik);
           d[dom] = Number(radio.value);
 
           group.querySelectorAll('.radio-opt').forEach(lbl => {
@@ -1473,7 +1946,7 @@
       document.querySelectorAll('#rekomGroup .seg-btn').forEach(btn => {
         btn.addEventListener('click', () => {
           if (btn.disabled) return;
-          const d = getDraft(PARTICIPANTS[selectedIndex].nik);
+          const d = getDraft(getSelectedParticipant().nik);
           d.rekomendasi = btn.dataset.val;
           saveDrafts();
           updateScorePreviewAndVeto(d);
@@ -1518,7 +1991,7 @@
         await syncFromSheet();
       });
 
-      // Sync GET from Sheet
+      // Sync GET from Sheet (all 30 participants across Meja 1, 2, 3)
       async function syncFromSheet() {
         if (!gasUrl) {
           openModal();
@@ -1526,7 +1999,7 @@
         }
         updateConnBadge(false, 'Menghubungkan ke Sheet...');
         try {
-          const res = await fetch(`${gasUrl}?meja=1`, { method: 'GET', redirect: 'follow' });
+          const res = await fetch(gasUrl, { method: 'GET', redirect: 'follow' });
           const json = await res.json();
           if (!json.ok) throw new Error(json.error || 'Respons tidak valid');
 
@@ -1550,8 +2023,8 @@
 
           saveDrafts();
           renderAll();
-          updateConnBadge(true, `Terhubung (${json.count} peserta Meja 1)`);
-          showToast('Sinkronisasi data dari Google Sheet berhasil.');
+          updateConnBadge(true, `Terhubung (${json.count} peserta Meja 1–3)`);
+          showToast('Sinkronisasi data Meja 1, 2, dan 3 dari Google Sheet berhasil.');
         } catch (err) {
           updateConnBadge(false, 'Gagal terhubung ke Sheet');
           showToast('Gagal tarik data Sheet: ' + err.message, 5000);
@@ -1562,7 +2035,7 @@
 
       // Submit POST to Sheet (using text/plain to bypass CORS preflight on Apps Script)
       document.getElementById('btnSubmit').addEventListener('click', async () => {
-        const p = PARTICIPANTS[selectedIndex];
+        const p = getSelectedParticipant();
         const d = getDraft(p.nik);
 
         if (!d.portofolio || !d.knowledge || !d.skill || !d.attitude) {
@@ -1622,15 +2095,15 @@
         }
       });
 
-      // Backup CSV lokal (offline safety net)
+      // Backup CSV lokal (semua 30 peserta Meja 1, 2, 3)
       document.getElementById('btnExportCsv').addEventListener('click', () => {
-        const headers = ['No', 'Nama', 'NIK', 'Unit', 'Berkas', 'Portofolio', 'Knowledge', 'Skill', 'Attitude', 'Score', 'Grade', 'Rekomendasi', 'Minat', 'Catatan'];
+        const headers = ['No', 'Meja', 'Nama', 'NIK', 'Unit', 'Berkas', 'Portofolio', 'Knowledge', 'Skill', 'Attitude', 'Score', 'Grade', 'Rekomendasi', 'Minat', 'Catatan'];
         const rows = PARTICIPANTS.map(p => {
           const d = getDraft(p.nik);
           const tot = calcTotal(d);
           const gr = tot !== null ? computeGradeLocal(tot) : '';
           return [
-            p.no, p.nama, p.nik, d.unit || '', d.berkas || '',
+            p.no, p.meja, p.nama, p.nik, d.unit || '', d.berkas || '',
             d.portofolio || '', d.knowledge || '', d.skill || '', d.attitude || '',
             tot !== null ? tot : '', gr, d.rekomendasi || '', d.minat || '', d.catatan || ''
           ].map(v => `"${String(v).replace(/"/g, '""')}"`).join(',');
@@ -1640,16 +2113,36 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement('a');
         a.href = url;
-        a.download = 'Backup_Asesmen_Meja1_14Des2026.csv';
+        a.download = 'Backup_Asesmen_Meja1_2_3_14Des2026.csv';
         a.click();
         URL.revokeObjectURL(url);
-        showToast('Backup CSV lokal berhasil diunduh.');
+        showToast('Backup CSV lokal (30 peserta Meja 1–3) berhasil diunduh.');
       });
 
-      // Initial render & auto-sync live Sheet
-      renderAll();
-      if (gasUrl) {
-        syncFromSheet();
+      // Access Guard & Initial render
+      const access = detectMitraBestariAccess();
+      if (!access.allowed) {
+        document.getElementById('mainWorkspace').style.display = 'none';
+        document.querySelector('.meja-switcher').style.display = 'none';
+        document.querySelector('.topbar-actions').style.display = 'none';
+        document.getElementById('accessLock').style.display = 'block';
+      } else {
+        if (access.isOwner) {
+          document.getElementById('btnConfig').style.display = 'inline-flex';
+          document.getElementById('btnOpenGsheet').style.display = 'inline-flex';
+        } else {
+          // Kunci tampilan ke meja tugas masing-masing Mitra Bestari
+          activeMeja = access.meja;
+          document.querySelectorAll('.meja-tab').forEach(tab => {
+            if (Number(tab.dataset.meja) !== access.meja) {
+              tab.style.display = 'none';
+            }
+          });
+        }
+        renderAll();
+        if (gasUrl) {
+          syncFromSheet();
+        }
       }
     })();
   </script>

@@ -931,18 +931,18 @@
 
 
 
-      <!-- Tool Bank Soal, Kunci Jawaban & Input Skor Mitra Bestari Meja 1 -->
-      <div id="cardToolBankSoalMeja1" style="background: var(--bg-card, #ffffff); border: 1.5px solid var(--border-color, #cbd5e1); border-left: 5px solid #1e293b; border-radius: 14px; padding: 1.15rem 1.35rem; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);">
+      <!-- Tool Bank Soal, Kunci Jawaban & Input Skor Mitra Bestari (Khusus 9 Mitra Bestari Meja 1, 2 & 3) -->
+      <div id="cardToolBankSoalMeja1" style="display: none; background: var(--bg-card, #ffffff); border: 1.5px solid var(--border-color, #cbd5e1); border-left: 5px solid #1e293b; border-radius: 14px; padding: 1.15rem 1.35rem; margin-bottom: 1.5rem; box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);">
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
           <div>
             <div style="display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;">
               <h3 style="margin: 0; font-size: 1.06rem; font-weight: 800; color: var(--text-main, #0f172a);">
-                <i class="fa-solid fa-file-pen" style="color: #0f766e;"></i> Tool Bank Soal, Kunci Jawaban &amp; Input Skor Mitra Bestari (Meja 1)
+                <i class="fa-solid fa-file-pen" style="color: #0f766e;"></i> Tool Bank Soal, Kunci Jawaban &amp; Input Skor Mitra Bestari (Meja 1, 2 &amp; 3)
               </h3>
-              <span style="background: #1e293b; color: #ffffff; font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.6rem; border-radius: 999px;">Terhubung Google Sheet</span>
+              <span id="badgeBankSoalGsheet" style="display: none; background: #1e293b; color: #ffffff; font-size: 0.72rem; font-weight: 700; padding: 0.18rem 0.6rem; border-radius: 999px;">Terhubung Google Sheet • 30 Peserta</span>
             </div>
             <p style="margin: 0.28rem 0 0 0; font-size: 0.82rem; color: var(--text-muted, #64748b);">
-              Instrumen wawancara &amp; asesmen kombinasi 10 peserta Meja 1 (Paket A, B, C, D) yang mengirim skor langsung ke tab <strong>HASIL ASESMEN</strong> tanpa menimpa rumus SCORE &amp; GRADE.
+              Instrumen wawancara &amp; asesmen kombinasi seluruh 30 peserta Meja 1, Meja 2, dan Meja 3 (Paket A–F: Pra-PK, PK I, PK II, Basic OK, PKID, dan Hemodialisis).
             </p>
           </div>
           <div style="display: flex; gap: 0.5rem; flex-wrap: wrap; align-items: center;">
@@ -952,19 +952,79 @@
             <a href="bank-soal-meja1.html" target="_blank" rel="noopener" style="padding: 0.48rem 0.85rem; border-radius: 8px; border: 1px solid var(--border-color, #cbd5e1); background: var(--bg-card, #ffffff); color: var(--text-main, #0f172a); font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
               <i class="fa-solid fa-up-right-from-square"></i> Layar Penuh
             </a>
-            <a href="dokumen/Bank_Soal_dan_Jawaban_Kredensial_Meja1_RSUD_Soedarso_2026.docx" download style="padding: 0.48rem 0.85rem; border-radius: 8px; border: 1px solid var(--border-color, #cbd5e1); background: var(--bg-card, #ffffff); color: var(--text-main, #0f172a); font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+            <a id="btnBankSoalUnduhWord" href="dokumen/Bank_Soal_dan_Jawaban_Kredensial_Meja1_RSUD_Soedarso_2026.docx" download style="display: none; padding: 0.48rem 0.85rem; border-radius: 8px; border: 1px solid var(--border-color, #cbd5e1); background: var(--bg-card, #ffffff); color: var(--text-main, #0f172a); font-size: 0.82rem; font-weight: 700; text-decoration: none; align-items: center; gap: 0.4rem;">
               <i class="fa-solid fa-file-word"></i> Unduh Word (.docx)
             </a>
-            <a href="https://docs.google.com/spreadsheets/d/12psPyPsaE3wSr_mvQSn2JFjzaVz6KLHVlRRoqjttT2M/edit?gid=743215264#gid=743215264" target="_blank" rel="noopener" style="padding: 0.48rem 0.85rem; border-radius: 8px; border: 1px solid #0d9488; background: #f0fdfa; color: #0f766e; font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.4rem;">
+            <a id="btnBankSoalSheetHasil" href="https://docs.google.com/spreadsheets/d/12psPyPsaE3wSr_mvQSn2JFjzaVz6KLHVlRRoqjttT2M/edit?gid=743215264#gid=743215264" target="_blank" rel="noopener" style="display: none; padding: 0.48rem 0.85rem; border-radius: 8px; border: 1px solid #0d9488; background: #f0fdfa; color: #0f766e; font-size: 0.82rem; font-weight: 700; text-decoration: none; align-items: center; gap: 0.4rem;">
               <i class="fa-solid fa-table"></i> Sheet Hasil Asesmen
             </a>
           </div>
         </div>
         <div id="wrapIframeBankSoalMeja1" style="display: none; margin-top: 1rem; border: 1px solid #cbd5e1; border-radius: 10px; overflow: hidden; background: #f4f4f4;">
-          <iframe id="iframeBankSoalMeja1" data-src="bank-soal-meja1.html" title="Tool Bank Soal &amp; Asesmen Mitra Bestari Meja 1" style="width: 100%; height: 820px; border: 0; display: block;"></iframe>
+          <iframe id="iframeBankSoalMeja1" data-src="bank-soal-meja1.html" title="Tool Bank Soal &amp; Asesmen Mitra Bestari Meja 1, 2 &amp; 3" style="width: 100%; height: 820px; border: 0; display: block;"></iframe>
         </div>
       </div>
       <script>
+        var MITRA_BESTARI_ALLOWLIST = [
+          { meja: 1, nip: '197403012000121004', key: 'gunawan' },
+          { meja: 1, nip: '198212282003121005', key: 'rusmulyadi' },
+          { meja: 1, nip: '198502152010012013', key: 'tri herda' },
+          { meja: 2, nip: '199308012020121021', key: 'alfonsus' },
+          { meja: 2, nip: '198102122005022006', key: 'ika yusniarti' },
+          { meja: 2, nip: '197009101998031007', key: 'separia' },
+          { meja: 3, nip: '198504302011011004', key: 'marianto' },
+          { meja: 3, nip: '199310022015021001', key: 'odi pratama' },
+          { meja: 3, nip: '198911022014021002', key: 'mushlihuddin' }
+        ];
+        function isRusmulyadiAccount_(u) {
+          if (!u) return false;
+          var nip = String(u.nip || u.id_login || u.username || '').replace(/\D+/g, '');
+          var name = String(u.name || u.nama || '').toLowerCase();
+          var email = String(u.email || u.gmail || '').toLowerCase();
+          return nip === '198212282003121005' || name.indexOf('rusmulyadi') !== -1 || email === 'yadhie2812@gmail.com';
+        }
+        function getMitraBestariMatch_(u) {
+          if (!u || u.role === 'guest') return null;
+          if (isRusmulyadiAccount_(u)) return { meja: 1, isOwner: true };
+          var nip = String(u.nip || u.id_login || u.username || '').replace(/\D+/g, '');
+          var name = String(u.name || u.nama || '').toLowerCase();
+          for (var i = 0; i < MITRA_BESTARI_ALLOWLIST.length; i++) {
+            var m = MITRA_BESTARI_ALLOWLIST[i];
+            if ((nip && nip === m.nip) || (name && name.indexOf(m.key) !== -1)) {
+              return { meja: m.meja, isOwner: false };
+            }
+          }
+          return null;
+        }
+        function updateBankSoalRusmulyadiAccess(userOverride) {
+          var u = userOverride || (typeof state !== 'undefined' && state.currentUser) || null;
+          if (!u) {
+            try { u = JSON.parse(localStorage.getItem('komite_auth_user') || 'null'); } catch (_) {}
+          }
+          var match = getMitraBestariMatch_(u);
+          var isRus = isRusmulyadiAccount_(u);
+          var card = document.getElementById('cardToolBankSoalMeja1');
+          var wrap = document.getElementById('wrapIframeBankSoalMeja1');
+          var iframe = document.getElementById('iframeBankSoalMeja1');
+          var btnToggle = document.getElementById('btnToggleBankSoalMeja1');
+
+          if (card) card.style.display = match ? 'block' : 'none';
+          if (!match && wrap && iframe) {
+            wrap.style.display = 'none';
+            iframe.removeAttribute('src');
+            if (btnToggle) btnToggle.innerHTML = '<i class="fa-solid fa-chevron-down"></i> Buka Tool Bank Soal';
+          }
+
+          var bGsheet = document.getElementById('badgeBankSoalGsheet');
+          var bWord = document.getElementById('btnBankSoalUnduhWord');
+          var bSheet = document.getElementById('btnBankSoalSheetHasil');
+          if (bGsheet) bGsheet.style.display = isRus ? 'inline-block' : 'none';
+          if (bWord) bWord.style.display = isRus ? 'inline-flex' : 'none';
+          if (bSheet) bSheet.style.display = isRus ? 'inline-flex' : 'none';
+        }
+        document.addEventListener('DOMContentLoaded', function () {
+          updateBankSoalRusmulyadiAccess();
+        });
         function toggleBankSoalMeja1Panel() {
           var wrap = document.getElementById('wrapIframeBankSoalMeja1');
           var iframe = document.getElementById('iframeBankSoalMeja1');

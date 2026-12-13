@@ -1214,6 +1214,9 @@ function updateAuthUI() {
   if (typeof updateCariPegawaiNavAccess === 'function') {
     updateCariPegawaiNavAccess();
   }
+  if (typeof updateBankSoalRusmulyadiAccess === 'function') {
+    updateBankSoalRusmulyadiAccess(state.currentUser);
+  }
   if (window.PemilihanKomkep && typeof window.PemilihanKomkep.init === 'function') {
     window.PemilihanKomkep.init();
   }
