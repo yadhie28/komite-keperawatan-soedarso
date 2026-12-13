@@ -446,6 +446,49 @@
       gap: 5px;
     }
 
+    .radio-group-4 {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .radio-opt {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 6px 4px;
+      border: 1px solid var(--border-strong);
+      border-radius: 4px;
+      background: #ffffff;
+      color: #222222;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: background 0.1s ease, border-color 0.1s ease;
+    }
+
+    .radio-opt:hover { background: #eeeeee; }
+
+    .radio-opt input[type="radio"] {
+      margin: 0;
+      accent-color: #1f1f1f;
+      cursor: pointer;
+      width: 14px;
+      height: 14px;
+    }
+
+    .radio-opt.selected {
+      background: #1f1f1f;
+      color: #ffffff;
+      border-color: #000000;
+    }
+
+    .radio-opt.selected input[type="radio"] {
+      accent-color: #ffffff;
+    }
+
     .seg-btn {
       font-family: var(--font);
       font-size: 11.5px;
@@ -677,11 +720,11 @@
             <strong>1. PORTOFOLIO (Kolom I)</strong>
             <span>1 Kurang — 4 Sangat Baik</span>
           </div>
-          <div class="seg-group-4" data-domain="portofolio">
-            <button type="button" class="seg-btn" data-val="1">1</button>
-            <button type="button" class="seg-btn" data-val="2">2</button>
-            <button type="button" class="seg-btn" data-val="3">3</button>
-            <button type="button" class="seg-btn" data-val="4">4</button>
+          <div class="radio-group-4" data-domain="portofolio">
+            <label class="radio-opt"><input type="radio" name="score_portofolio" value="1" /><span>1</span></label>
+            <label class="radio-opt"><input type="radio" name="score_portofolio" value="2" /><span>2</span></label>
+            <label class="radio-opt"><input type="radio" name="score_portofolio" value="3" /><span>3</span></label>
+            <label class="radio-opt"><input type="radio" name="score_portofolio" value="4" /><span>4</span></label>
           </div>
         </div>
 
@@ -690,11 +733,11 @@
             <strong>2. KNOWLEDGE (Kolom J)</strong>
             <span>Wawancara Klinis &amp; SPO</span>
           </div>
-          <div class="seg-group-4" data-domain="knowledge">
-            <button type="button" class="seg-btn" data-val="1">1</button>
-            <button type="button" class="seg-btn" data-val="2">2</button>
-            <button type="button" class="seg-btn" data-val="3">3</button>
-            <button type="button" class="seg-btn" data-val="4">4</button>
+          <div class="radio-group-4" data-domain="knowledge">
+            <label class="radio-opt"><input type="radio" name="score_knowledge" value="1" /><span>1</span></label>
+            <label class="radio-opt"><input type="radio" name="score_knowledge" value="2" /><span>2</span></label>
+            <label class="radio-opt"><input type="radio" name="score_knowledge" value="3" /><span>3</span></label>
+            <label class="radio-opt"><input type="radio" name="score_knowledge" value="4" /><span>4</span></label>
           </div>
         </div>
 
@@ -703,11 +746,11 @@
             <strong>3. SKILL (Kolom K)</strong>
             <span>Psikomotor &amp; Patient Safety</span>
           </div>
-          <div class="seg-group-4" data-domain="skill">
-            <button type="button" class="seg-btn" data-val="1">1</button>
-            <button type="button" class="seg-btn" data-val="2">2</button>
-            <button type="button" class="seg-btn" data-val="3">3</button>
-            <button type="button" class="seg-btn" data-val="4">4</button>
+          <div class="radio-group-4" data-domain="skill">
+            <label class="radio-opt"><input type="radio" name="score_skill" value="1" /><span>1</span></label>
+            <label class="radio-opt"><input type="radio" name="score_skill" value="2" /><span>2</span></label>
+            <label class="radio-opt"><input type="radio" name="score_skill" value="3" /><span>3</span></label>
+            <label class="radio-opt"><input type="radio" name="score_skill" value="4" /><span>4</span></label>
           </div>
         </div>
 
@@ -716,11 +759,11 @@
             <strong>4. ATTITUDE (Kolom L)</strong>
             <span>Etika, SBAR/TBaK &amp; Speak Up</span>
           </div>
-          <div class="seg-group-4" data-domain="attitude">
-            <button type="button" class="seg-btn" data-val="1">1</button>
-            <button type="button" class="seg-btn" data-val="2">2</button>
-            <button type="button" class="seg-btn" data-val="3">3</button>
-            <button type="button" class="seg-btn" data-val="4">4</button>
+          <div class="radio-group-4" data-domain="attitude">
+            <label class="radio-opt"><input type="radio" name="score_attitude" value="1" /><span>1</span></label>
+            <label class="radio-opt"><input type="radio" name="score_attitude" value="2" /><span>2</span></label>
+            <label class="radio-opt"><input type="radio" name="score_attitude" value="3" /><span>3</span></label>
+            <label class="radio-opt"><input type="radio" name="score_attitude" value="4" /><span>4</span></label>
           </div>
         </div>
 
@@ -1339,10 +1382,12 @@
           btn.classList.toggle('selected', btn.dataset.val === d.berkas);
         });
 
-        // Domain 1-4 buttons
+        // Domain 1-4 option buttons (radio)
         ['portofolio', 'knowledge', 'skill', 'attitude'].forEach(dom => {
-          document.querySelectorAll(`[data-domain="${dom}"] .seg-btn`).forEach(btn => {
-            btn.classList.toggle('selected', Number(btn.dataset.val) === Number(d[dom]));
+          document.querySelectorAll(`[data-domain="${dom}"] input[type="radio"]`).forEach(radio => {
+            const isSelected = Number(radio.value) === Number(d[dom]);
+            radio.checked = isSelected;
+            radio.closest('.radio-opt').classList.toggle('selected', isSelected);
           });
         });
 
@@ -1402,11 +1447,16 @@
         });
       });
 
-      document.querySelectorAll('[data-domain] .seg-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const dom = btn.parentElement.dataset.domain;
+      document.querySelectorAll('[data-domain] input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+          const group = radio.closest('[data-domain]');
+          const dom = group.dataset.domain;
           const d = getDraft(PARTICIPANTS[selectedIndex].nik);
-          d[dom] = Number(btn.dataset.val);
+          d[dom] = Number(radio.value);
+
+          group.querySelectorAll('.radio-opt').forEach(lbl => {
+            lbl.classList.toggle('selected', lbl.querySelector('input').checked);
+          });
 
           // Auto-suggest recommendation when all 4 filled and rekomendasi still empty
           const total = calcTotal(d);
