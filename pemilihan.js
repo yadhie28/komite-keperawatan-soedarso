@@ -763,8 +763,14 @@
                 <div style="font-size: 0.78rem; color: var(--text-muted);">${escapeHtml(c.unit)}${c.pengalaman && c.pengalaman !== '-' ? ` &bull; ${escapeHtml(c.pengalaman)}` : ''}</div>
               </div>
             </div>
-            <p style="font-size: 0.83rem; color: #334155; margin: 0 0 0.45rem 0; line-height: 1.5;"><strong>Visi:</strong> ${escapeHtml(c.visi)}</p>
-            <p style="font-size: 0.83rem; color: #475569; margin: 0; line-height: 1.5;"><strong>Misi:</strong> ${escapeHtml(c.misi)}</p>
+            <p style="font-size: 0.83rem; color: #334155; margin: 0 0 0.55rem 0; line-height: 1.55;"><strong>Visi:</strong> ${escapeHtml(c.visi)}</p>
+            <div style="font-size: 0.82rem; color: #475569; margin: 0; line-height: 1.55; white-space: pre-line;"><strong>Misi:</strong>${c.misi && c.misi.includes('\n') ? '\n' : ' '}${escapeHtml(c.misi)}</div>
+            ${c.programKerja ? `
+              <details style="margin-top: 0.65rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.75rem;">
+                <summary style="cursor: pointer; font-size: 0.8rem; font-weight: 700; color: #0f766e; user-select: none;">Lihat Ringkasan Program Kerja (2027–2030)</summary>
+                <div style="font-size: 0.79rem; color: #334155; margin-top: 0.45rem; line-height: 1.55; white-space: pre-line;">${escapeHtml(c.programKerja)}</div>
+              </details>
+            ` : ''}
           </div>
           ${renderLazyVideoCard(c)}
         </div>
