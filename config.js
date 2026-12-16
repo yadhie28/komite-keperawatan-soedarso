@@ -42,9 +42,9 @@
         visi: 'Terwujudnya tata kelola klinis keperawatan yang profesional, akuntabel, dan berorientasi pada keselamatan pasien pada tahun 2030. Visi ini dicapai melalui penguatan kompetensi terstandar, budaya mutu berbasis bukti, serta penegakan etika profesi yang berintegritas.',
         misi: '1. Menyelenggarakan proses kredensial dan rekredensial yang objektif, transparan, dan tepat waktu guna menjamin kewenangan klinis yang kompeten.\n2. Meningkatkan mutu asuhan keperawatan melalui audit klinis dan penerapan praktik berbasis bukti (evidence-based nursing) secara berkelanjutan.\n3. Menegakkan kode etik dan disiplin profesi untuk membangun budaya kerja yang berintegritas, aman, dan berpusat pada pasien.\n4. Mendorong pengembangan keprofesian berkelanjutan (Continuing Professional Development) untuk akselerasi jenjang karier dan kompetensi perawat.\n5. Membentuk dan mengoptimalkan peran Kelompok Fungsional Keperawatan (KFK) sebagai pusat pengembangan keilmuan dan standardisasi praktik klinis.',
         programKerja: '• Kredensial & Rekredensial: Pembaruan White Paper, pemetaan kompetensi, penertiban jadwal kredensial berbasis web, supervisi mitra bestari, hingga target 100% SPK/RKK aktif (zero expired).\n• Penjagaan Mutu & Audit Klinis: Penetapan indikator mutu prioritas, audit klinis kasus risiko tinggi, audit kepatuhan SAK & tindak lanjut PDSA, serta evaluasi penurunan IKP.\n• Penegakan Etik & Disiplin Profesi: Sosialisasi Kode Etik, alur penyelesaian konflik etik, lokakarya dilema etik & pendampingan psikologis/etik, serta rekomendasi perlindungan hukum perawat.\n• Pengembangan Keprofesian Berkelanjutan (PKB): Penyusunan TNA PK I–V, kewajiban DRK bulanan, optimalisasi preceptorship/mentoring, dan fasilitasi publikasi riset berbasis bukti.\n• Kelompok Fungsional Keperawatan (KFK): Inisiasi 4–5 KFK (Medikal Bedah, Anak, Maternitas, Gadar, Kritis), penyusunan/revisi PAK & Clinical Pathway, serta forum ilmiah tahunan.',
-        videoUrl: '',
+        videoUrl: 'https://youtu.be/pi5bcucAXw4',
         videoThumbnail: '',
-        videoDuration: ''
+        videoDuration: '1:38'
       },
       {
         id: 'calon-02',
@@ -56,9 +56,9 @@
         visi: 'Mewujudkan Komite Keperawatan RSUD dr. Soedarso sebagai mitra strategis rumah sakit dalam membangun tenaga keperawatan yang profesional, kompeten, berintegritas, berdaya saing, dan sejahtera, serta mampu memberikan pelayanan keperawatan yang bermutu, aman, humanis, dan berorientasi pada keselamatan pasien guna mendukung terwujudnya rumah sakit terbaik, mandiri, dan profesional.',
         misi: '1. Meningkatkan Profesionalisme\n2. Pengembangan Kompetensi\n3. Peningkatan Mutu Pelayanan\n4. Perlindungan Profesi dan Aspirasi\n5. Berperan Aktif dalam Tata Kelola Digitalisasi',
         programKerja: '1. Meningkatkan profesionalisme tenaga keperawatan melalui proses kredensial, rekredensial, dan penataan kewenangan klinis yang objektif, transparan, serta akuntabel.\n2. Mengembangkan kompetensi dan kapasitas perawat melalui pendidikan berkelanjutan, pelatihan, seminar, workshop, mentoring, dan pembinaan sesuai kebutuhan pelayanan.\n3. Meningkatkan mutu dan keselamatan pasien melalui penguatan standar praktik keperawatan, audit keperawatan, evaluasi asuhan, serta penerapan praktik berbasis bukti (evidence-based nursing).\n4. Membangun budaya etik, disiplin, dan profesionalisme melalui pembinaan, pendampingan, komunikasi terbuka, serta penanganan masalah secara adil dan sesuai ketentuan.\n5. Mendorong pengembangan karier dan kesejahteraan perawat melalui pemetaan kompetensi, rekomendasi pengembangan, penghargaan prestasi, dan penyampaian aspirasi secara konstruktif.\n6. Mewujudkan tata kelola Komite Keperawatan yang efektif, transparan, inovatif, dan akuntabel melalui penguatan administrasi, digitalisasi data, monitoring, evaluasi, dan pelaporan.\n7. Memperkuat kolaborasi dengan manajemen rumah sakit, Bidang Keperawatan, komite lainnya, organisasi profesi, institusi pendidikan, dan seluruh unit pelayanan.',
-        videoUrl: '',
+        videoUrl: 'https://youtu.be/xKUPp-s4V3I',
         videoThumbnail: '',
-        videoDuration: ''
+        videoDuration: '1:11'
       },
       {
         id: 'calon-03',
