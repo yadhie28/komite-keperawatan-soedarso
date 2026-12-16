@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
   
   <!-- Main CSS -->
-  <link rel="stylesheet" href="index.css?v=20261205-polish1">
+  <link rel="stylesheet" href="index.css?v=20261216a">
 </head>
 <body>
   <a href="#mainContent" class="skip-to-main">Lewati ke isi utama</a>
@@ -171,6 +171,9 @@
     </div>
     <div style="display: flex; align-items: center; gap: 0.75rem; flex-wrap: wrap;">
       <span class="badge-official" id="adminBannerBadgeTag" style="font-size: 0.7rem; background: rgba(0,0,0,0.3);">AKSES TERAUTENTIKASI</span>
+      <button type="button" class="btn-banner-settings" id="btnBannerSettings" onclick="openAccountSettingsModal()" title="Pengaturan Akun: Ubah Password, Gmail &amp; Profil">
+        <i class="fa-solid fa-gear"></i> Setting Akun
+      </button>
       <button class="btn-banner-logout" id="btnBannerLogout" onclick="logoutToPortal()" title="Keluar / Log Out dari akun ini">
         <i class="fa-solid fa-right-from-bracket"></i> Log Out
       </button>
@@ -292,6 +295,9 @@
             <span class="admin-name" id="adminNavName">Tamu (Belum Login)</span>
             <span class="admin-role-tag" id="adminNavRole">Klik untuk Masuk</span>
           </div>
+          <button type="button" class="btn-pill-settings" id="btnPortalSettings" onclick="event.stopPropagation(); openAccountSettingsModal()" title="Pengaturan Akun: Ubah Password, Gmail &amp; Profil">
+            <i class="fa-solid fa-gear"></i> <span>Setting</span>
+          </button>
           <button class="btn-pill-logout" id="btnPortalLogout" onclick="event.stopPropagation(); logoutToPortal()" title="Keluar / Log Out dari akun ini">
             <i class="fa-solid fa-right-from-bracket"></i> <span>Log Out</span>
           </button>

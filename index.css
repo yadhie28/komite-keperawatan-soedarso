@@ -3891,6 +3891,27 @@ body.portal-gateway-active {
   color: #ffffff;
 }
 
+.btn-pill-settings {
+  background: rgba(13, 148, 136, 0.12);
+  border: 1px solid rgba(13, 148, 136, 0.35);
+  color: #0f766e;
+  cursor: pointer;
+  padding: 4px 9px;
+  border-radius: var(--radius-full);
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  transition: all 0.2s;
+}
+
+.btn-pill-settings:hover {
+  background: #0d9488;
+  color: #ffffff;
+  border-color: #0d9488;
+}
+
 .btn-pill-logout {
   background: rgba(239, 68, 68, 0.12);
   border: 1px solid rgba(239, 68, 68, 0.3);
@@ -3910,6 +3931,28 @@ body.portal-gateway-active {
   background: #ef4444;
   color: #ffffff;
   border-color: #ef4444;
+}
+
+.btn-banner-settings {
+  color: #ffffff !important;
+  background: rgba(13, 148, 136, 0.92) !important;
+  border: 1px solid rgba(94, 234, 212, 0.55) !important;
+  border-radius: 999px !important;
+  padding: 0.32rem 0.9rem !important;
+  font-size: 0.78rem !important;
+  font-weight: 800 !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  gap: 5px !important;
+  cursor: pointer !important;
+  box-shadow: 0 2px 6px rgba(13, 148, 136, 0.3) !important;
+  transition: all 0.2s !important;
+}
+
+.btn-banner-settings:hover {
+  background: #0f766e !important;
+  transform: translateY(-1px) !important;
+  box-shadow: 0 4px 10px rgba(13, 148, 136, 0.45) !important;
 }
 
 .btn-banner-logout {
