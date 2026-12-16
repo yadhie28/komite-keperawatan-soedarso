@@ -70,8 +70,9 @@
           name: String(c.name || '').trim() || `Calon Ketua Komite ${formatNum(idx + 1)}`,
           unit: String(c.unit || '').trim() || 'RSUD dr. Soedarso',
           pengalaman: String(c.pengalaman || '').trim() || '-',
-          visi: String(c.visi || '').trim() || 'Visi akan disampaikan pada paparan resmi.',
-          misi: String(c.misi || '').trim() || 'Misi akan disampaikan pada paparan resmi.',
+          visi: String(c.visi || '').trim(),
+          misi: String(c.misi || '').trim(),
+          cv: c.cv && typeof c.cv === 'object' ? c.cv : null,
           photoGradient: c.photoGradient || DEFAULT_GRADIENTS[idx % DEFAULT_GRADIENTS.length],
           badgeColor: c.badgeColor || DEFAULT_BADGE_COLORS[idx % DEFAULT_BADGE_COLORS.length]
         };
@@ -439,6 +440,23 @@
            </button>`
         : '';
 
+      const cv = c.cv || {};
+      const topEdu = Array.isArray(cv.pendidikan) && cv.pendidikan[0] ? cv.pendidikan[0] : null;
+      const topJob = Array.isArray(cv.pekerjaan) && cv.pekerjaan[0] ? cv.pekerjaan[0] : null;
+      const ballotMetaHtml = Array.isArray(cv.metaBadges) && cv.metaBadges.length
+        ? `<div style="display:flex;flex-wrap:wrap;gap:0.35rem;margin-bottom:0.55rem;">${cv.metaBadges.map(b => `<span class="komkep-cv-pill">${escapeHtml(b)}</span>`).join('')}</div>`
+        : '';
+      const cvSummaryBallot = (topEdu || topJob)
+        ? `
+            ${ballotMetaHtml}
+            ${topJob ? `<div style="font-size:0.8rem;color:#1e293b;line-height:1.45;margin-bottom:0.3rem;"><i class="fa-solid fa-briefcase" style="color:#0d5f5b;width:15px;"></i> <strong>${escapeHtml(topJob.jabatan)}</strong> <span style="color:#64748b;">(${escapeHtml(topJob.tahun)})</span></div>` : ''}
+            ${topEdu ? `<div style="font-size:0.79rem;color:#475569;line-height:1.45;"><i class="fa-solid fa-graduation-cap" style="color:#0d5f5b;width:15px;"></i> ${escapeHtml(topEdu.jenjang)} &bull; ${escapeHtml(topEdu.institusi)} (${escapeHtml(topEdu.tahun)})</div>` : ''}
+            <button type="button" class="komkep-cv-inline-link" onclick="window.PemilihanKomkep.openCandidateCv('${escapeHtml(c.id)}')">
+              <i class="fa-solid fa-id-card"></i> Lihat CV Lengkap (DRH)
+            </button>
+          `
+        : `<p style="font-size: 0.82rem; line-height: 1.5; color: #475569; margin: 0;">${escapeHtml(c.pengalaman !== '-' ? c.pengalaman : c.unit)}</p>`;
+
       return `
         <div style="background: var(--bg-surface); border: 2px solid ${canVoteNow ? '#cbd5e1' : '#e2e8f0'}; border-radius: 16px; overflow: hidden; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; opacity: ${canVoteNow ? '1' : '0.85'};">
           <div style="background: ${c.photoGradient}; padding: 1.5rem 1rem; text-align: center; color: #ffffff; position: relative;">
@@ -452,7 +470,7 @@
 
           <div style="padding: 1.25rem; flex: 1; display: flex; flex-direction: column; justify-content: space-between; gap: 1rem;">
             <div>
-              <p style="font-size: 0.82rem; line-height: 1.5; color: #334155; margin: 0;">${escapeHtml(c.visi)}</p>
+              ${cvSummaryBallot}
             </div>
             <div>
               ${videoLinkBtn}
@@ -735,12 +753,125 @@
       `;
     }
 
+    function renderCvCardBlock(c) {
+      const cv = c.cv || {};
+      const accent = c.badgeColor || '#0d5f5b';
+      const pendidikan = Array.isArray(cv.pendidikan) ? cv.pendidikan : [];
+      const pekerjaan = Array.isArray(cv.pekerjaan) ? cv.pekerjaan : [];
+      const pelatihan = Array.isArray(cv.pelatihan) ? cv.pelatihan : [];
+      const organisasi = Array.isArray(cv.organisasi) ? cv.organisasi : [];
+      const prestasi = Array.isArray(cv.prestasi) ? cv.prestasi : [];
+      const metaBadges = Array.isArray(cv.metaBadges) ? cv.metaBadges : [];
+
+      // Filter pendidikan tinggi untuk ringkasan kartu (S2, Profesi, S1, D3, ABA), lengkap tetap di modal CV
+      const higherEdu = pendidikan.filter(p => !/^(SD|SMP|SMA|SMK)\b/i.test(String(p.jenjang || '').trim()));
+      const previewEdu = (higherEdu.length > 0 ? higherEdu : pendidikan).slice(0, 2);
+      const previewJobs = pekerjaan.slice(0, 3);
+
+      // Pilih sorotan utama di kartu: organisasi/prestasi/pelatihan teratas
+      const highlightItems = [];
+      if (prestasi.length > 0) {
+        highlightItems.push({
+          icon: 'fa-award',
+          label: 'Karya / Prestasi',
+          text: prestasi[0].judul + (prestasi.length > 1 ? ` (+${prestasi.length - 1} lainnya)` : '')
+        });
+      }
+      if (organisasi.length > 0) {
+        highlightItems.push({
+          icon: 'fa-sitemap',
+          label: 'Organisasi',
+          text: `${organisasi[0].peran} — ${organisasi[0].organisasi}` + (organisasi.length > 1 ? ` (+${organisasi.length - 1})` : '')
+        });
+      }
+      if (pelatihan.length > 0 && highlightItems.length < 2) {
+        highlightItems.push({
+          icon: 'fa-certificate',
+          label: 'Pelatihan Utama',
+          text: pelatihan[0].nama + (pelatihan.length > 1 ? ` (+${pelatihan.length - 1} sertifikat)` : '')
+        });
+      }
+
+      const statChips = [
+        pendidikan.length ? `${pendidikan.length} Pendidikan` : '',
+        pekerjaan.length ? `${pekerjaan.length} Jabatan` : '',
+        pelatihan.length ? `${pelatihan.length} Pelatihan` : '',
+        organisasi.length ? `${organisasi.length} Organisasi` : '',
+        prestasi.length ? `${prestasi.length} Karya/Prestasi` : ''
+      ].filter(Boolean);
+
+      return `
+        <div class="komkep-cv-sheet" style="--cv-accent: ${escapeHtml(accent)};">
+          <div class="komkep-cv-sheet-top">
+            <span class="komkep-cv-eyebrow"><i class="fa-solid fa-file-lines"></i> Curriculum Vitae (DRH)</span>
+            <span class="komkep-cv-count">${statChips.slice(0, 3).join(' &bull; ')}</span>
+          </div>
+
+          ${metaBadges.length ? `
+            <div class="komkep-cv-pills">
+              ${metaBadges.map(b => `<span class="komkep-cv-pill">${escapeHtml(b)}</span>`).join('')}
+            </div>
+          ` : ''}
+
+          ${previewEdu.length ? `
+            <div class="komkep-cv-section">
+              <div class="komkep-cv-section-title"><i class="fa-solid fa-graduation-cap"></i> Pendidikan</div>
+              <ul class="komkep-cv-edu-list">
+                ${previewEdu.map(e => `
+                  <li>
+                    <div class="komkep-cv-edu-main">
+                      <strong>${escapeHtml(e.jenjang)}</strong>
+                      <span>${escapeHtml(e.institusi)}</span>
+                    </div>
+                    <span class="komkep-cv-year">${escapeHtml(e.tahun)}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            </div>
+          ` : ''}
+
+          ${previewJobs.length ? `
+            <div class="komkep-cv-section">
+              <div class="komkep-cv-section-title"><i class="fa-solid fa-briefcase"></i> Riwayat Jabatan &amp; Pengalaman</div>
+              <ol class="komkep-cv-timeline">
+                ${previewJobs.map(j => `
+                  <li>
+                    <div class="komkep-cv-tl-head">
+                      <strong>${escapeHtml(j.jabatan)}</strong>
+                      <span class="komkep-cv-year">${escapeHtml(j.tahun)}</span>
+                    </div>
+                    <div class="komkep-cv-tl-sub">${escapeHtml(j.instansi)}</div>
+                  </li>
+                `).join('')}
+              </ol>
+            </div>
+          ` : ''}
+
+          ${highlightItems.length ? `
+            <div class="komkep-cv-highlights">
+              ${highlightItems.map(h => `
+                <div class="komkep-cv-hl-item">
+                  <i class="fa-solid ${h.icon}"></i>
+                  <div><span class="komkep-cv-hl-label">${escapeHtml(h.label)}:</span> ${escapeHtml(h.text)}</div>
+                </div>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          <button type="button" class="komkep-cv-full-btn" onclick="window.PemilihanKomkep.openCandidateCv('${escapeHtml(c.id)}')">
+            <span><i class="fa-solid fa-id-card"></i> Lihat CV Lengkap (Daftar Riwayat Hidup)</span>
+            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </button>
+        </div>
+      `;
+    }
+
     const allHaveNumbers = state.candidates.every(hasBallotNumber);
     const headerHtml = `
       <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 12px; padding: 0.9rem 1.15rem; margin-bottom: 1.25rem; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.75rem;">
         <div style="font-size: 0.84rem; color: #115e59;">
-          <i class="fa-solid fa-circle-play" style="color: #0d5f5b;"></i>
-          <strong>Video Visi &amp; Misi (Click-to-Play):</strong> Klik tombol putar pada kartu calon untuk memuat video. Halaman tetap ringan dan hemat kuota.${allHaveNumbers ? '' : ' <em>(Daftar calon ditampilkan sesuai abjad.)</em>'}
+          <i class="fa-solid fa-id-card-clip" style="color: #0d5f5b;"></i>
+          <strong>Profil CV (DRH) &amp; Video Visi Misi:</strong> Pelajari rekam jejak profesional tiap calon melalui kartu CV dan klik tombol putar untuk menonton video paparan visi &amp; misi.${allHaveNumbers ? '' : ' <em>(Daftar calon ditampilkan sesuai abjad.)</em>'}
         </div>
         <span style="background: #0d5f5b; color: #fff; font-size: 0.75rem; font-weight: 800; padding: 4px 10px; border-radius: 999px;">
           ${state.candidates.length} Calon Ketua Komite
@@ -751,26 +882,20 @@
     const cardsHtml = state.candidates.map(c => {
       const hasNum = hasBallotNumber(c);
       const badgeText = hasNum ? formatNum(c.number) : getCandidateInitials(c.name);
+      const subTitle = (c.cv && c.cv.jabatanSaatIni) ? c.cv.jabatanSaatIni : c.unit;
       return `
-        <div id="calon-card-${escapeHtml(c.id)}" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 14px; padding: 1.35rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between;">
+        <div id="calon-card-${escapeHtml(c.id)}" class="komkep-calon-card" style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 16px; padding: 1.25rem; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;">
           <div>
-            <div style="display: flex; gap: 0.85rem; align-items: center; margin-bottom: 0.75rem;">
-              <div style="width: 46px; height: 46px; border-radius: 50%; background: ${c.badgeColor || '#0d5f5b'}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: ${hasNum ? '1.1rem' : '0.95rem'}; font-weight: 800; flex-shrink: 0;">
+            <div style="display: flex; gap: 0.85rem; align-items: center; margin-bottom: 0.85rem;">
+              <div style="width: 48px; height: 48px; border-radius: 14px; background: ${c.photoGradient || c.badgeColor || '#0d5f5b'}; color: #fff; display: flex; align-items: center; justify-content: center; font-size: ${hasNum ? '1.15rem' : '0.98rem'}; font-weight: 800; flex-shrink: 0; box-shadow: 0 4px 12px rgba(15, 23, 42, 0.14);">
                 ${escapeHtml(badgeText)}
               </div>
-              <div>
-                <h3 style="font-size: 1.02rem; font-weight: 800; margin: 0; color: var(--text-main);">${escapeHtml(c.name)}</h3>
-                <div style="font-size: 0.78rem; color: var(--text-muted);">${escapeHtml(c.unit)}${c.pengalaman && c.pengalaman !== '-' ? ` &bull; ${escapeHtml(c.pengalaman)}` : ''}</div>
+              <div style="min-width: 0;">
+                <h3 style="font-size: 1.02rem; font-weight: 800; margin: 0; color: var(--text-main); line-height: 1.3;">${escapeHtml(c.name)}</h3>
+                <div style="font-size: 0.79rem; color: var(--text-muted); margin-top: 2px;">${escapeHtml(subTitle)} &bull; ${escapeHtml(c.unit)}</div>
               </div>
             </div>
-            <p style="font-size: 0.83rem; color: #334155; margin: 0 0 0.55rem 0; line-height: 1.55;"><strong>Visi:</strong> ${escapeHtml(c.visi)}</p>
-            <div style="font-size: 0.82rem; color: #475569; margin: 0; line-height: 1.55; white-space: pre-line;"><strong>Misi:</strong>${c.misi && c.misi.includes('\n') ? '\n' : ' '}${escapeHtml(c.misi)}</div>
-            ${c.programKerja ? `
-              <details style="margin-top: 0.65rem; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 0.55rem 0.75rem;">
-                <summary style="cursor: pointer; font-size: 0.8rem; font-weight: 700; color: #0f766e; user-select: none;">Lihat Ringkasan Program Kerja (2027–2030)</summary>
-                <div style="font-size: 0.79rem; color: #334155; margin-top: 0.45rem; line-height: 1.55; white-space: pre-line;">${escapeHtml(c.programKerja)}</div>
-              </details>
-            ` : ''}
+            ${renderCvCardBlock(c)}
           </div>
           ${renderLazyVideoCard(c)}
         </div>
@@ -982,6 +1107,159 @@
         const card = document.getElementById(`calon-card-${candId}`);
         if (card) card.scrollIntoView({ behavior: 'smooth', block: 'center' });
       });
+    },
+    openCandidateCv: function (candId) {
+      const c = state.candidates.find(item => item.id === candId);
+      if (!c) return;
+      const cv = c.cv || {};
+      const pendidikan = Array.isArray(cv.pendidikan) ? cv.pendidikan : [];
+      const pekerjaan = Array.isArray(cv.pekerjaan) ? cv.pekerjaan : [];
+      const pelatihan = Array.isArray(cv.pelatihan) ? cv.pelatihan : [];
+      const organisasi = Array.isArray(cv.organisasi) ? cv.organisasi : [];
+      const prestasi = Array.isArray(cv.prestasi) ? cv.prestasi : [];
+      const metaBadges = Array.isArray(cv.metaBadges) ? cv.metaBadges : [];
+      const hasNum = hasBallotNumber(c);
+      const badgeText = hasNum ? formatNum(c.number) : getCandidateInitials(c.name);
+
+      let modal = document.getElementById('modalCvCalon');
+      if (!modal) {
+        modal = document.createElement('div');
+        modal.id = 'modalCvCalon';
+        modal.className = 'komkep-cv-modal-backdrop';
+        modal.setAttribute('role', 'dialog');
+        modal.setAttribute('aria-modal', 'true');
+        modal.addEventListener('click', (ev) => {
+          if (ev.target === modal) window.PemilihanKomkep.closeCandidateCv();
+        });
+        document.body.appendChild(modal);
+      }
+
+      const emptyNote = (txt) => `<div class="komkep-cv-modal-empty">${escapeHtml(txt)}</div>`;
+
+      modal.innerHTML = `
+        <div class="komkep-cv-modal-dialog" style="--cv-accent: ${escapeHtml(c.badgeColor || '#0d5f5b')};">
+          <div class="komkep-cv-modal-hero" style="background: ${c.photoGradient || 'linear-gradient(135deg, #0d5f5b, #14b8a6)'};">
+            <button type="button" class="komkep-cv-modal-close" aria-label="Tutup CV" onclick="window.PemilihanKomkep.closeCandidateCv()">
+              <i class="fa-solid fa-xmark"></i>
+            </button>
+            <div class="komkep-cv-modal-hero-inner">
+              <div class="komkep-cv-modal-avatar">${escapeHtml(badgeText)}</div>
+              <div class="komkep-cv-modal-identity">
+                <div class="komkep-cv-modal-kicker">CURRICULUM VITAE &bull; DAFTAR RIWAYAT HIDUP</div>
+                <h3>${escapeHtml(cv.gelarLengkap || c.name)}</h3>
+                <div class="komkep-cv-modal-role">${escapeHtml(cv.jabatanSaatIni || c.unit)} &bull; Unit ${escapeHtml(c.unit)}</div>
+                ${metaBadges.length ? `<div class="komkep-cv-modal-badges">${metaBadges.map(b => `<span>${escapeHtml(b)}</span>`).join('')}</div>` : ''}
+              </div>
+            </div>
+          </div>
+
+          <div class="komkep-cv-modal-body">
+            <section class="komkep-cv-modal-sec">
+              <h4><i class="fa-solid fa-graduation-cap"></i> 1. Riwayat Pendidikan</h4>
+              ${pendidikan.length ? `
+                <div class="komkep-cv-modal-grid-list">
+                  ${pendidikan.map(p => `
+                    <div class="komkep-cv-modal-row">
+                      <div>
+                        <strong>${escapeHtml(p.jenjang)}</strong>
+                        <div class="komkep-cv-modal-sub">${escapeHtml(p.institusi)}</div>
+                      </div>
+                      <span class="komkep-cv-year">${escapeHtml(p.tahun)}</span>
+                    </div>
+                  `).join('')}
+                </div>
+              ` : emptyNote('Tidak tercantum pada DRH.')}
+            </section>
+
+            <section class="komkep-cv-modal-sec">
+              <h4><i class="fa-solid fa-briefcase"></i> 2. Riwayat Pekerjaan &amp; Jabatan</h4>
+              ${pekerjaan.length ? `
+                <ol class="komkep-cv-timeline komkep-cv-timeline--modal">
+                  ${pekerjaan.map(j => `
+                    <li>
+                      <div class="komkep-cv-tl-head">
+                        <strong>${escapeHtml(j.jabatan)}</strong>
+                        <span class="komkep-cv-year">${escapeHtml(j.tahun)}</span>
+                      </div>
+                      <div class="komkep-cv-tl-sub">${escapeHtml(j.instansi)}</div>
+                    </li>
+                  `).join('')}
+                </ol>
+              ` : emptyNote('Tidak tercantum pada DRH.')}
+            </section>
+
+            <section class="komkep-cv-modal-sec">
+              <h4><i class="fa-solid fa-certificate"></i> 3. Pelatihan &amp; Sertifikat Kompetensi</h4>
+              ${pelatihan.length ? `
+                <div class="komkep-cv-modal-grid-list">
+                  ${pelatihan.map(t => `
+                    <div class="komkep-cv-modal-row">
+                      <div>
+                        <strong>${escapeHtml(t.nama)}</strong>
+                        <div class="komkep-cv-modal-sub">${escapeHtml(t.penyelenggara)}</div>
+                      </div>
+                      ${t.tahun && t.tahun !== '-' ? `<span class="komkep-cv-year">${escapeHtml(t.tahun)}</span>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              ` : emptyNote('Tidak tercantum pada DRH.')}
+            </section>
+
+            <section class="komkep-cv-modal-sec">
+              <h4><i class="fa-solid fa-sitemap"></i> 4. Pengalaman Organisasi Profesi &amp; Kepemimpinan Klinis</h4>
+              ${organisasi.length ? `
+                <div class="komkep-cv-modal-grid-list">
+                  ${organisasi.map(o => `
+                    <div class="komkep-cv-modal-row">
+                      <div>
+                        <strong>${escapeHtml(o.peran)}</strong>
+                        <div class="komkep-cv-modal-sub">${escapeHtml(o.organisasi)}</div>
+                      </div>
+                      ${o.tahun && o.tahun !== '-' ? `<span class="komkep-cv-year">${escapeHtml(o.tahun)}</span>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              ` : emptyNote('Tidak tercantum pada DRH.')}
+            </section>
+
+            <section class="komkep-cv-modal-sec">
+              <h4><i class="fa-solid fa-award"></i> 5. Karya Ilmiah, Penghargaan, atau Prestasi</h4>
+              ${prestasi.length ? `
+                <div class="komkep-cv-modal-grid-list">
+                  ${prestasi.map(pr => `
+                    <div class="komkep-cv-modal-row">
+                      <div>
+                        <strong>${escapeHtml(pr.judul)}</strong>
+                        <div class="komkep-cv-modal-sub">${escapeHtml(pr.detail)}</div>
+                      </div>
+                      ${pr.tahun && pr.tahun !== '-' ? `<span class="komkep-cv-year">${escapeHtml(pr.tahun)}</span>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              ` : emptyNote('Tidak tercantum pada DRH.')}
+            </section>
+          </div>
+
+          <div class="komkep-cv-modal-foot">
+            <span class="komkep-cv-modal-source"><i class="fa-solid fa-shield-check"></i> Sumber: Daftar Riwayat Hidup (DRH) Calon Ketua Komite Keperawatan 2027–2030</span>
+            <button type="button" class="btn-secondary" onclick="window.PemilihanKomkep.closeCandidateCv()" style="padding: 0.45rem 1rem; font-size: 0.82rem; font-weight: 700;">Tutup</button>
+          </div>
+        </div>
+      `;
+
+      modal.classList.add('is-open');
+      document.body.style.overflow = 'hidden';
+      if (!window._komkepCvEscBound) {
+        window._komkepCvEscBound = true;
+        document.addEventListener('keydown', (e) => {
+          if (e.key === 'Escape') window.PemilihanKomkep.closeCandidateCv();
+        });
+      }
+    },
+    closeCandidateCv: function () {
+      const modal = document.getElementById('modalCvCalon');
+      if (modal) modal.classList.remove('is-open');
+      document.body.style.overflow = '';
     },
     playCandidateVideo: function (el) {
       if (!el || el.dataset.loaded === '1') return;

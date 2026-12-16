@@ -7056,6 +7056,476 @@ textarea:focus-visible {
   }
 }
 
+/* ============================================================================
+   CURRICULUM VITAE (DRH) CALON KETUA KOMITE KEPERAWATAN
+   ============================================================================ */
+.komkep-cv-sheet {
+  --cv-accent: #0d5f5b;
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  border: 1px solid #e2e8f0;
+  border-left: 4px solid var(--cv-accent);
+  border-radius: 12px;
+  padding: 0.85rem 0.95rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+.komkep-cv-sheet-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px dashed #cbd5e1;
+}
+
+.komkep-cv-eyebrow {
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--cv-accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.komkep-cv-count {
+  font-size: 0.69rem;
+  font-weight: 600;
+  color: #64748b;
+}
+
+.komkep-cv-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.komkep-cv-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  background: #f0fdfa;
+  color: #0f766e;
+  border: 1px solid #ccfbf1;
+}
+
+.komkep-cv-section {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.komkep-cv-section-title {
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #0f172a;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.komkep-cv-section-title i {
+  color: var(--cv-accent);
+  font-size: 0.76rem;
+}
+
+.komkep-cv-edu-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.komkep-cv-edu-list li {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.5rem;
+  background: #ffffff;
+  border: 1px solid #eef2f6;
+  border-radius: 8px;
+  padding: 0.42rem 0.58rem;
+}
+
+.komkep-cv-edu-main {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  min-width: 0;
+}
+
+.komkep-cv-edu-main strong {
+  font-size: 0.78rem;
+  color: #0f172a;
+  line-height: 1.3;
+}
+
+.komkep-cv-edu-main span {
+  font-size: 0.72rem;
+  color: #64748b;
+  line-height: 1.3;
+}
+
+.komkep-cv-year {
+  flex-shrink: 0;
+  font-size: 0.68rem;
+  font-weight: 700;
+  color: #334155;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  border-radius: 6px;
+  padding: 2px 7px;
+  white-space: nowrap;
+}
+
+.komkep-cv-timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 0.85rem;
+  border-left: 2px solid #cbd5e1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.48rem;
+}
+
+.komkep-cv-timeline li {
+  position: relative;
+}
+
+.komkep-cv-timeline li::before {
+  content: '';
+  position: absolute;
+  left: -1.16rem;
+  top: 0.32rem;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cv-accent);
+  border: 2px solid #ffffff;
+  box-shadow: 0 0 0 1px var(--cv-accent);
+}
+
+.komkep-cv-tl-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.45rem;
+}
+
+.komkep-cv-tl-head strong {
+  font-size: 0.78rem;
+  color: #0f172a;
+  line-height: 1.35;
+}
+
+.komkep-cv-tl-sub {
+  font-size: 0.72rem;
+  color: #64748b;
+  line-height: 1.35;
+}
+
+.komkep-cv-highlights {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  background: #f1f5f9;
+  border-radius: 9px;
+  padding: 0.52rem 0.65rem;
+}
+
+.komkep-cv-hl-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.74rem;
+  color: #334155;
+  line-height: 1.4;
+}
+
+.komkep-cv-hl-item i {
+  color: var(--cv-accent);
+  margin-top: 2px;
+  flex-shrink: 0;
+}
+
+.komkep-cv-hl-label {
+  font-weight: 700;
+  color: #0f172a;
+}
+
+.komkep-cv-full-btn {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0.55rem 0.8rem;
+  border-radius: 9px;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 0.77rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.18s ease, border-color 0.18s ease, color 0.18s ease;
+}
+
+.komkep-cv-full-btn:hover {
+  background: #f0fdfa;
+  border-color: var(--cv-accent);
+  color: var(--cv-accent);
+}
+
+.komkep-cv-inline-link {
+  margin-top: 0.55rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.28rem 0.6rem;
+  border-radius: 7px;
+  border: 1px solid #cbd5e1;
+  background: #f8fafc;
+  color: #0f766e;
+  font-size: 0.73rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.komkep-cv-inline-link:hover {
+  background: #f0fdfa;
+  border-color: #0d5f5b;
+}
+
+/* Modal CV Lengkap (DRH) */
+.komkep-cv-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 10050;
+  background: rgba(15, 23, 42, 0.62);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.komkep-cv-modal-backdrop.is-open {
+  display: flex;
+}
+
+.komkep-cv-modal-dialog {
+  width: 100%;
+  max-width: 760px;
+  max-height: 90vh;
+  background: #ffffff;
+  border-radius: 18px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.35);
+}
+
+.komkep-cv-modal-hero {
+  position: relative;
+  padding: 1.35rem 1.5rem;
+  color: #ffffff;
+}
+
+.komkep-cv-modal-close {
+  position: absolute;
+  top: 0.9rem;
+  right: 0.9rem;
+  width: 34px;
+  height: 34px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  background: rgba(15, 23, 42, 0.25);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 0.95rem;
+}
+
+.komkep-cv-modal-close:hover {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+.komkep-cv-modal-hero-inner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-right: 2.25rem;
+}
+
+.komkep-cv-modal-avatar {
+  width: 58px;
+  height: 58px;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 2px solid rgba(255, 255, 255, 0.55);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.35rem;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+
+.komkep-cv-modal-kicker {
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  opacity: 0.9;
+  margin-bottom: 0.2rem;
+}
+
+.komkep-cv-modal-identity h3 {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.komkep-cv-modal-role {
+  font-size: 0.82rem;
+  opacity: 0.92;
+  margin-top: 0.2rem;
+}
+
+.komkep-cv-modal-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.55rem;
+}
+
+.komkep-cv-modal-badges span {
+  font-size: 0.7rem;
+  font-weight: 700;
+  padding: 0.18rem 0.6rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+  border: 1px solid rgba(255, 255, 255, 0.35);
+}
+
+.komkep-cv-modal-body {
+  padding: 1.25rem 1.5rem;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.komkep-cv-modal-sec h4 {
+  margin: 0 0 0.55rem 0;
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: #0f172a;
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1.5px solid #e2e8f0;
+}
+
+.komkep-cv-modal-sec h4 i {
+  color: var(--cv-accent);
+}
+
+.komkep-cv-modal-grid-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.komkep-cv-modal-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.65rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 9px;
+  padding: 0.55rem 0.75rem;
+}
+
+.komkep-cv-modal-row strong {
+  font-size: 0.82rem;
+  color: #0f172a;
+  display: block;
+  line-height: 1.35;
+}
+
+.komkep-cv-modal-sub {
+  font-size: 0.75rem;
+  color: #475569;
+  margin-top: 2px;
+  line-height: 1.4;
+}
+
+.komkep-cv-timeline--modal {
+  gap: 0.65rem;
+}
+
+.komkep-cv-modal-empty {
+  font-size: 0.78rem;
+  color: #94a3b8;
+  font-style: italic;
+  padding: 0.25rem 0;
+}
+
+.komkep-cv-modal-foot {
+  padding: 0.85rem 1.5rem;
+  background: #f8fafc;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.komkep-cv-modal-source {
+  font-size: 0.74rem;
+  color: #64748b;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+@media (max-width: 600px) {
+  .komkep-cv-modal-hero {
+    padding: 1.1rem;
+  }
+  .komkep-cv-modal-body {
+    padding: 1rem 1.1rem;
+  }
+  .komkep-cv-modal-foot {
+    padding: 0.75rem 1.1rem;
+  }
+  .komkep-cv-modal-hero-inner {
+    align-items: flex-start;
+  }
+  .komkep-cv-modal-avatar {
+    width: 46px;
+    height: 46px;
+    font-size: 1.05rem;
+  }
+}
+
 /* Official Copyright Avatar Emblem in Site Footer */
 .footer-copyright-brand {
   display: flex;

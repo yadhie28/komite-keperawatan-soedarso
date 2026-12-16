@@ -18,9 +18,9 @@
 var TAB_PEMILIH = 'PEMILIH';
 var TAB_SUARA   = 'SUARA';
 var TAB_AKUN    = 'AKUN';
-var WAKTU_BUKA  = '2026-11-24T09:00:00+07:00';
-var WAKTU_TUTUP = '2026-11-26T23:59:59+07:00';
-var CALON_SAH   = ['cand-1', 'cand-2', 'cand-3', 'cand-abstain'];
+var WAKTU_BUKA  = '2026-12-18T09:00:00+07:00';
+var WAKTU_TUTUP = '2026-12-19T09:00:00+07:00';
+var CALON_SAH   = ['calon-01', 'calon-02', 'calon-03', 'calon-04', 'calon-05', 'calon-06', 'cand-1', 'cand-2', 'cand-3', 'cand-abstain'];
 var SALT_PEPPER = 'rsds_soedarso_salt_2026';
 var EMAIL_KOMITE = 'komitekeperawatanrsds2023@gmail.com';
 var PORTAL_URL   = 'https://yadhie28.github.io/komite-keperawatan-soedarso/';
@@ -263,10 +263,10 @@ function handlePilih_(body) {
     var start = new Date(WAKTU_BUKA);
     var end = new Date(WAKTU_TUTUP);
     if (now < start) {
-      return jsonOut_({ ok: false, kode: 'SCHEDULE_CLOSED', pesan: 'Bilik suara Simulasi Tahap 2 baru dibuka pukul 09.00 WIB.' });
+      return jsonOut_({ ok: false, kode: 'SCHEDULE_CLOSED', pesan: 'Bilik suara simulasi baru dibuka pada 18 Desember 2026 pukul 09.00 WIB.' });
     }
     if (now >= end) {
-      return jsonOut_({ ok: false, kode: 'SCHEDULE_CLOSED', pesan: 'Simulasi Tahap 2 telah ditutup pada 26 November 2026 pukul 23.59 WIB.' });
+      return jsonOut_({ ok: false, kode: 'SCHEDULE_CLOSED', pesan: 'Simulasi pemungutan suara telah ditutup pada 19 Desember 2026 pukul 09.00 WIB.' });
     }
 
     var nip = normalizeId_(body.nip);
