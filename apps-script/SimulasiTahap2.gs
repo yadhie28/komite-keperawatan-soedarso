@@ -21,6 +21,9 @@ var TAB_AKUN    = 'AKUN';
 var WAKTU_BUKA  = '2026-11-24T09:00:00+07:00';
 var WAKTU_TUTUP = '2026-11-26T23:59:59+07:00';
 var CALON_SAH   = ['cand-1', 'cand-2', 'cand-3', 'cand-abstain'];
+var SALT_PEPPER = 'rsds_soedarso_salt_2026';
+var EMAIL_KOMITE = 'komitekeperawatanrsds2023@gmail.com';
+var PORTAL_URL   = 'https://yadhie28.github.io/komite-keperawatan-soedarso/';
 
 function getOrCreateSheets_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -52,6 +55,132 @@ function jsonOut_(obj) {
 
 function normalizeId_(v) {
   return String(v || '').replace(/[^a-zA-Z0-9]/g, '').trim();
+}
+
+function isValidGmail_(email) {
+  return /^[a-z0-9](?:[a-z0-9.+_-]*[a-z0-9])?@(gmail|googlemail)\.com$/i.test(String(email || '').trim());
+}
+
+function escapeHtml_(str) {
+  return String(str === null || str === undefined ? '' : str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function computeSha256_(text) {
+  var raw = Utilities.computeDigest(
+    Utilities.DigestAlgorithm.SHA_256,
+    String(text || '') + SALT_PEPPER,
+    Utilities.Charset.UTF_8
+  );
+  var hex = '';
+  for (var i = 0; i < raw.length; i++) {
+    var b = raw[i];
+    if (b < 0) b += 256;
+    var h = b.toString(16);
+    hex += (h.length === 1 ? '0' : '') + h;
+  }
+  return hex;
+}
+
+function generateTempPassword_() {
+  var upper = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
+  var digits = '23456789';
+  var mix = upper + digits;
+  var out = 'Kmp';
+  out += digits.charAt(Math.floor(Math.random() * digits.length));
+  out += upper.charAt(Math.floor(Math.random() * upper.length));
+  for (var i = 0; i < 4; i++) {
+    out += mix.charAt(Math.floor(Math.random() * mix.length));
+  }
+  return out;
+}
+
+function formatWaktuWib_(dateObj) {
+  var d = dateObj || new Date();
+  return Utilities.formatDate(d, 'Asia/Jakarta', 'dd MMMM yyyy, HH:mm:ss') + ' WIB';
+}
+
+function kirimEmailNotifikasiAkun_(opts) {
+  var toEmail = String(opts.gmail || '').trim().toLowerCase();
+  if (!isValidGmail_(toEmail)) {
+    throw new Error('Alamat Gmail penerima tidak valid.');
+  }
+  var isReset = opts.mode === 'reset';
+  var nama = String(opts.nama || 'Tenaga Keperawatan / Kebidanan').trim();
+  var nip = String(opts.nip || '-').trim();
+  var unit = String(opts.unit || 'RSUD dr. Soedarso').trim();
+  var passBaru = String(opts.passwordBaru || '').trim();
+  var waktuWib = String(opts.waktuWib || formatWaktuWib_(new Date()));
+
+  var subject = isReset
+    ? '[Portal Komite Keperawatan] Reset Kata Sandi Akun Anda'
+    : '[Portal Komite Keperawatan] Notifikasi Akses Akun & Kata Sandi Baru';
+
+  var judulHeader = isReset
+    ? 'RESET KATA SANDI AKUN PORTAL'
+    : 'NOTIFIKASI AKSES & PERUBAHAN KATA SANDI';
+
+  var paragrafPembuka = isReset
+    ? 'Permintaan reset kata sandi akun Portal Terpadu Komite Keperawatan RSUD dr. Soedarso Anda telah berhasil diproses. Gunakan kata sandi baru di bawah ini untuk masuk kembali ke portal:'
+    : 'Anda tercatat telah mengakses akun Portal Terpadu Komite Keperawatan RSUD dr. Soedarso, mendaftarkan alamat Gmail, dan mengganti kata sandi akun Anda. Berikut rincian akses dan kata sandi baru Anda:';
+
+  var plainBody =
+    'Yth. ' + nama + ',\n\n' +
+    paragrafPembuka + '\n\n' +
+    'Nama            : ' + nama + '\n' +
+    'NIP/NIPPPK/NIK  : ' + nip + '\n' +
+    'Unit Kerja      : ' + unit + '\n' +
+    'Gmail Terdaftar : ' + toEmail + '\n' +
+    'Waktu           : ' + waktuWib + '\n' +
+    'Kata Sandi Baru : ' + passBaru + '\n\n' +
+    'Tautan Portal   : ' + PORTAL_URL + '\n\n' +
+    'Mohon simpan email ini dengan baik dan jangan bagikan kata sandi Anda kepada pihak lain.\n' +
+    'Jika Anda merasa tidak melakukan aktivitas ini, segera hubungi Sekretariat Komite Keperawatan RSUD dr. Soedarso (' + EMAIL_KOMITE + ').\n\n' +
+    'Hormat kami,\n' +
+    'Komite Keperawatan RSUD dr. Soedarso Pontianak';
+
+  var htmlBody =
+    '<div style="font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif; max-width: 600px; margin: 0 auto; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #ffffff;">' +
+      '<div style="background: linear-gradient(135deg, #042f2e 0%, #0d5f5b 100%); color: #ffffff; padding: 20px 24px;">' +
+        '<div style="font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; color: #99f6e4; font-weight: 700;">Komite Keperawatan RSUD dr. Soedarso Pontianak</div>' +
+        '<h2 style="margin: 6px 0 0 0; font-size: 18px; font-weight: 800;">' + judulHeader + '</h2>' +
+      '</div>' +
+      '<div style="padding: 24px; color: #1e293b; font-size: 14px; line-height: 1.65;">' +
+        '<p style="margin-top: 0;">Yth. <strong>' + escapeHtml_(nama) + '</strong>,</p>' +
+        '<p>' + escapeHtml_(paragrafPembuka) + '</p>' +
+        '<table style="width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 13px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px;">' +
+          '<tr><td style="padding: 8px 12px; font-weight: 700; color: #475569; width: 150px; border-bottom: 1px solid #e2e8f0;">Nama</td><td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">' + escapeHtml_(nama) + '</td></tr>' +
+          '<tr><td style="padding: 8px 12px; font-weight: 700; color: #475569; border-bottom: 1px solid #e2e8f0;">NIP / NIPPPK / NIK</td><td style="padding: 8px 12px; font-family: monospace; border-bottom: 1px solid #e2e8f0;">' + escapeHtml_(nip) + '</td></tr>' +
+          '<tr><td style="padding: 8px 12px; font-weight: 700; color: #475569; border-bottom: 1px solid #e2e8f0;">Unit Kerja</td><td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">' + escapeHtml_(unit) + '</td></tr>' +
+          '<tr><td style="padding: 8px 12px; font-weight: 700; color: #475569; border-bottom: 1px solid #e2e8f0;">Gmail Terdaftar</td><td style="padding: 8px 12px; border-bottom: 1px solid #e2e8f0;">' + escapeHtml_(toEmail) + '</td></tr>' +
+          '<tr><td style="padding: 8px 12px; font-weight: 700; color: #475569;">Waktu</td><td style="padding: 8px 12px;">' + escapeHtml_(waktuWib) + '</td></tr>' +
+        '</table>' +
+        '<div style="background: #ecfdf5; border: 1.5px solid #10b981; border-radius: 10px; padding: 14px 18px; margin: 18px 0; text-align: center;">' +
+          '<div style="font-size: 12px; font-weight: 700; color: #065f46; text-transform: uppercase; letter-spacing: 0.05em;">Kata Sandi Baru Anda</div>' +
+          '<div style="font-family: \'Courier New\', monospace; font-size: 22px; font-weight: 800; color: #042f2e; letter-spacing: 0.06em; margin-top: 6px;">' + escapeHtml_(passBaru) + '</div>' +
+        '</div>' +
+        '<div style="text-align: center; margin: 20px 0;">' +
+          '<a href="' + PORTAL_URL + '" style="display: inline-block; background: #0d5f5b; color: #ffffff; text-decoration: none; font-weight: 700; padding: 11px 22px; border-radius: 8px; font-size: 13px;">Buka Portal Komite Keperawatan</a>' +
+        '</div>' +
+        '<p style="font-size: 12px; color: #64748b; border-top: 1px dashed #cbd5e1; padding-top: 12px; margin-bottom: 0;">' +
+          'Email ini dikirim otomatis oleh sistem Portal Komite Keperawatan RSUD dr. Soedarso. Demi keamanan akun, jangan bagikan kata sandi Anda kepada siapa pun. ' +
+          'Jika Anda tidak merasa melakukan perubahan ini, segera hubungi Sekretariat Komite Keperawatan di <a href="mailto:' + EMAIL_KOMITE + '" style="color: #0d5f5b;">' + EMAIL_KOMITE + '</a>.' +
+        '</p>' +
+      '</div>' +
+    '</div>';
+
+  MailApp.sendEmail({
+    to: toEmail,
+    name: 'Komite Keperawatan RSUD dr. Soedarso',
+    replyTo: EMAIL_KOMITE,
+    subject: subject,
+    body: plainBody,
+    htmlBody: htmlBody
+  });
 }
 
 function makeReceiptCode_() {
@@ -91,6 +220,9 @@ function doPost(e) {
     }
     if (aksi === 'simpan_akun') {
       return handleSimpanAkun_(body);
+    }
+    if (aksi === 'reset_password') {
+      return handleResetPassword_(body);
     }
     if (aksi === 'reset') {
       return handleReset_(body);
@@ -247,11 +379,12 @@ function handleCekAkun_(body) {
         ok: true,
         ditemukan: true,
         hash_sandi: String(rows[i][1] || ''),
-        gmail: String(rows[i][2] || '')
+        gmail: String(rows[i][2] || ''),
+        waktu_update: String(rows[i][3] || '')
       });
     }
   }
-  return jsonOut_({ ok: true, ditemukan: false, hash_sandi: '', gmail: '' });
+  return jsonOut_({ ok: true, ditemukan: false, hash_sandi: '', gmail: '', waktu_update: '' });
 }
 
 function handleSimpanAkun_(body) {
@@ -262,23 +395,140 @@ function handleSimpanAkun_(body) {
   try {
     var sh = getOrCreateSheets_().akun;
     var rows = sh.getDataRange().getValues();
-    var nowIso = new Date().toISOString();
+    var now = new Date();
+    var nowIso = now.toISOString();
+    var waktuWib = formatWaktuWib_(now);
     var newHash = typeof body.hash_sandi === 'string' ? body.hash_sandi.trim() : '';
     var newGmail = typeof body.gmail === 'string' ? body.gmail.trim().toLowerCase() : '';
+    var finalHash = newHash;
+    var finalGmail = newGmail;
+    var updated = false;
 
     for (var i = 1; i < rows.length; i++) {
       if (normalizeId_(rows[i][0]) === nip) {
-        var finalHash = newHash || String(rows[i][1] || '');
-        var finalGmail = newGmail || String(rows[i][2] || '');
+        finalHash = newHash || String(rows[i][1] || '');
+        finalGmail = newGmail || String(rows[i][2] || '');
         sh.getRange(i + 1, 1, 1, 4).setNumberFormats([['@', '@', '@', '@']]);
         sh.getRange(i + 1, 1, 1, 4).setValues([[nip, finalHash, finalGmail, nowIso]]);
-        return jsonOut_({ ok: true, hash_sandi: finalHash, gmail: finalGmail });
+        updated = true;
+        break;
       }
     }
-    var nextRow = sh.getLastRow() + 1;
-    sh.getRange(nextRow, 1, 1, 4).setNumberFormats([['@', '@', '@', '@']]);
-    sh.getRange(nextRow, 1, 1, 4).setValues([[nip, newHash, newGmail, nowIso]]);
-    return jsonOut_({ ok: true, hash_sandi: newHash, gmail: newGmail });
+    if (!updated) {
+      var nextRow = sh.getLastRow() + 1;
+      sh.getRange(nextRow, 1, 1, 4).setNumberFormats([['@', '@', '@', '@']]);
+      sh.getRange(nextRow, 1, 1, 4).setValues([[nip, finalHash, finalGmail, nowIso]]);
+    }
+
+    var emailTerkirim = false;
+    var emailError = '';
+    if (body.kirim_notifikasi === true && finalGmail && isValidGmail_(finalGmail) && body.password_baru) {
+      try {
+        kirimEmailNotifikasiAkun_({
+          mode: 'ganti_password',
+          nip: nip,
+          nama: body.nama || '',
+          unit: body.unit || '',
+          gmail: finalGmail,
+          passwordBaru: String(body.password_baru),
+          waktuWib: waktuWib
+        });
+        emailTerkirim = true;
+      } catch (errMail) {
+        emailError = errMail && errMail.message ? errMail.message : String(errMail);
+        Logger.log('Gagal kirim email notifikasi akun: ' + emailError);
+      }
+    }
+
+    return jsonOut_({
+      ok: true,
+      hash_sandi: finalHash,
+      gmail: finalGmail,
+      waktu_update: nowIso,
+      email_terkirim: emailTerkirim,
+      email_error: emailError
+    });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleResetPassword_(body) {
+  var nip = normalizeId_(body.nip);
+  var gmailInput = String(body.gmail || '').trim().toLowerCase();
+
+  if (!nip || !gmailInput) {
+    return jsonOut_({ ok: false, pesan: 'NIP/NIPPPK/NIK dan alamat Gmail wajib diisi.' });
+  }
+  if (!isValidGmail_(gmailInput)) {
+    return jsonOut_({ ok: false, pesan: 'Format alamat Gmail tidak valid (harus berakhiran @gmail.com).' });
+  }
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var sh = getOrCreateSheets_().akun;
+    var rows = sh.getDataRange().getValues();
+    var targetRowIdx = -1;
+    var registeredGmail = '';
+
+    for (var i = 1; i < rows.length; i++) {
+      if (normalizeId_(rows[i][0]) === nip) {
+        targetRowIdx = i + 1;
+        registeredGmail = String(rows[i][2] || '').trim().toLowerCase();
+        break;
+      }
+    }
+
+    if (targetRowIdx === -1 || !registeredGmail) {
+      return jsonOut_({
+        ok: false,
+        pesan: 'Akun dengan NIP/NIPPPK/NIK tersebut belum memiliki alamat Gmail terdaftar di portal. Jika belum pernah login sebelumnya, gunakan kata sandi awal dari Sekretariat Komite.'
+      });
+    }
+
+    if (registeredGmail !== gmailInput) {
+      return jsonOut_({
+        ok: false,
+        pesan: 'Kombinasi NIP/NIPPPK/NIK dan alamat Gmail tidak cocok dengan data yang terdaftar di portal. Periksa kembali penulisan Gmail Anda atau hubungi Sekretariat Komite.'
+      });
+    }
+
+    var newPassword = generateTempPassword_();
+    var newHash = computeSha256_(newPassword);
+    var now = new Date();
+    var nowIso = now.toISOString();
+    var waktuWib = formatWaktuWib_(now);
+
+    // Kirim email terlebih dahulu agar password di server tidak berubah jika pengiriman email gagal
+    try {
+      kirimEmailNotifikasiAkun_({
+        mode: 'reset',
+        nip: nip,
+        nama: body.nama || '',
+        unit: body.unit || '',
+        gmail: registeredGmail,
+        passwordBaru: newPassword,
+        waktuWib: waktuWib
+      });
+    } catch (errMail) {
+      var errMsg = errMail && errMail.message ? errMail.message : String(errMail);
+      Logger.log('Gagal kirim email reset password: ' + errMsg);
+      return jsonOut_({
+        ok: false,
+        pesan: 'Gagal mengirim email reset kata sandi dari server Komite. Silakan coba lagi beberapa saat atau hubungi Sekretariat Komite.'
+      });
+    }
+
+    sh.getRange(targetRowIdx, 1, 1, 4).setNumberFormats([['@', '@', '@', '@']]);
+    sh.getRange(targetRowIdx, 1, 1, 4).setValues([[nip, newHash, registeredGmail, nowIso]]);
+
+    return jsonOut_({
+      ok: true,
+      pesan: 'Kata sandi baru telah dikirim ke alamat Gmail terdaftar Anda (' + registeredGmail + '). Silakan periksa kotak masuk atau folder Spam.',
+      gmail: registeredGmail,
+      waktu_wib: waktuWib
+    });
   } finally {
     lock.releaseLock();
   }

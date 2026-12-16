@@ -112,6 +112,7 @@
   const KEY_PASS_CHANGED = 'komkep_sim2_passwords_changed';
   const KEY_LOGIN_ATTEMPTS = 'komkep_sim2_login_attempts';
   const NON_PENGURUS_PASS_RESET_EPOCH = '2026-12-12-reset-non-pengurus';
+  const NON_PENGURUS_PASS_RESET_EPOCH_ISO = '2026-12-12T00:00:00.000Z';
   const KEY_NON_PENGURUS_RESET_EPOCH = 'komkep_non_pengurus_pass_reset_epoch';
 
   function getPengurusNipSet() {
@@ -325,10 +326,14 @@
       try {
         const accRes = await callCentralApi('cek_akun', { nip: lookupId });
         if (accRes && accRes.ok) {
-          const allowRemoteHash = Boolean(matchedAdmin) || hasPasswordChangedInCurrentEpoch(lookupId);
+          const remoteUpdatedAfterEpoch = Boolean(
+            accRes.waktu_update && String(accRes.waktu_update) >= NON_PENGURUS_PASS_RESET_EPOCH_ISO
+          );
+          const allowRemoteHash = Boolean(matchedAdmin) || hasPasswordChangedInCurrentEpoch(lookupId) || remoteUpdatedAfterEpoch;
           if (allowRemoteHash && accRes.ditemukan && accRes.hash_sandi) {
             remoteHash = accRes.hash_sandi;
             setCustomPasswordHash(lookupId, remoteHash);
+            setPasswordChanged(lookupId);
           } else {
             // Non-pengurus yang belum ganti sandi pada epoch ini dikembalikan ke sandi standar 'soedarso2026'
             clearCustomPasswordHash(lookupId);
@@ -461,7 +466,7 @@
   /* ==========================================================================
      2. GANTI PASSWORD (OPSIONAL MELALUI PENGATURAN AKUN)
      ========================================================================== */
-  async function changePassword(idLogin, oldPassword, newPassword, confirmPassword) {
+  async function changePassword(idLogin, oldPassword, newPassword, confirmPassword, meta = {}) {
     const cleanId = normalizeId(idLogin);
     if (!cleanId) {
       return { success: false, message: 'ID pengguna tidak valid.' };
@@ -498,20 +503,130 @@
     const newHash = await computeSha256(newPassword);
     setCustomPasswordHash(cleanId, newHash);
     setPasswordChanged(cleanId);
+
+    const targetGmail = (meta && meta.gmail ? String(meta.gmail).trim().toLowerCase() : '') || getGmail(cleanId) || '';
+    const shouldNotify = Boolean(targetGmail && isValidGmail(targetGmail) && (!meta || meta.sendEmailNotification !== false));
+    let emailSent = false;
+    let emailError = '';
+
     if (isCentralBackendActive()) {
       try {
-        await callCentralApi('simpan_akun', {
+        const syncRes = await callCentralApi('simpan_akun', {
           nip: cleanId,
           hash_sandi: newHash,
-          gmail: getGmail(cleanId) || ''
+          gmail: targetGmail,
+          nama: (meta && meta.nama) || '',
+          unit: (meta && meta.unit) || '',
+          password_baru: shouldNotify ? newPassword : '',
+          kirim_notifikasi: shouldNotify
         });
-      } catch (_) {}
+        if (syncRes && syncRes.ok) {
+          emailSent = Boolean(syncRes.email_terkirim);
+          emailError = String(syncRes.email_error || '');
+        }
+      } catch (err) {
+        emailError = err && err.message ? err.message : 'Gagal menghubungi server email';
+      }
     }
 
     return {
       success: true,
-      message: 'Password berhasil diperbarui.'
+      message: 'Password berhasil diperbarui.',
+      emailSent,
+      emailTo: targetGmail,
+      emailError
     };
+  }
+
+  /* ==========================================================================
+     2B. RESET PASSWORD / LUPA PASSWORD VIA KOMBINASI NIP/NIPPPK/NIK + GMAIL
+     ========================================================================== */
+  async function resetPasswordByEmail(usernameOrId, email) {
+    const cleanId = normalizeId(usernameOrId);
+    const cleanEmail = String(email || '').trim().toLowerCase();
+
+    if (!cleanId || !cleanEmail) {
+      return {
+        success: false,
+        message: 'NIP/NIPPPK/NIK (tanpa spasi) dan alamat Gmail terdaftar wajib diisi.'
+      };
+    }
+    if (!isValidGmail(cleanEmail)) {
+      return {
+        success: false,
+        message: 'Format alamat Gmail tidak valid. Gunakan alamat Gmail yang berakhiran @gmail.com.'
+      };
+    }
+    if (!isCentralBackendActive()) {
+      return {
+        success: false,
+        message: 'Server pusat akun belum terhubung. Silakan hubungi Sekretariat Komite Keperawatan untuk reset kata sandi.'
+      };
+    }
+
+    let pegawaiList = Array.isArray(window.KOMKEP_PEGAWAI_717) ? window.KOMKEP_PEGAWAI_717 : [];
+    if (pegawaiList.length === 0 && typeof fetch === 'function') {
+      try {
+        const resp = await fetch('data_pegawai_manifest.js?v=20261124f');
+        if (resp.ok) {
+          const txt = await resp.text();
+          const arrMatch = txt.match(/window\.KOMKEP_PEGAWAI_717\s*=\s*(\[[\s\S]*?\]);/);
+          if (arrMatch && arrMatch[1]) {
+            pegawaiList = JSON.parse(arrMatch[1]);
+            window.KOMKEP_PEGAWAI_717 = pegawaiList;
+          }
+        }
+      } catch (_) {}
+    }
+
+    const adminList = (window.KOMITE_DATA && Array.isArray(window.KOMITE_DATA.adminUsers))
+      ? window.KOMITE_DATA.adminUsers
+      : [];
+    const matchedAdmin = adminList.find(a => a.nip && normalizeId(a.nip) === cleanId) || null;
+    const matchedPegawai = pegawaiList.find(p => normalizeId(p.id) === cleanId) || null;
+
+    if (!matchedPegawai && !matchedAdmin) {
+      return {
+        success: false,
+        message: 'NIP/NIPPPK/NIK tidak ditemukan dalam daftar pegawai Komite Keperawatan RSUD dr. Soedarso.'
+      };
+    }
+
+    const finalName = matchedAdmin ? matchedAdmin.name : matchedPegawai.nama;
+    const finalUnit = matchedPegawai ? matchedPegawai.unit : (matchedAdmin.group || 'Komite Keperawatan');
+
+    try {
+      const res = await callCentralApi('reset_password', {
+        nip: cleanId,
+        gmail: cleanEmail,
+        nama: finalName,
+        unit: finalUnit
+      });
+
+      if (!res || !res.ok) {
+        return {
+          success: false,
+          message: (res && res.pesan) || 'Kombinasi NIP/NIPPPK/NIK dan alamat Gmail tidak cocok dengan akun terdaftar.'
+        };
+      }
+
+      // Bersihkan cache sandi lokal & lockout agar login berikutnya langsung mengambil hash baru dari server
+      clearCustomPasswordHash(cleanId);
+      setPasswordChanged(cleanId);
+      recordLoginAttempt(cleanId, true);
+
+      return {
+        success: true,
+        message: res.pesan || `Kata sandi baru telah dikirim ke ${cleanEmail}.`,
+        gmail: res.gmail || cleanEmail,
+        waktuWib: res.waktu_wib || ''
+      };
+    } catch (err) {
+      return {
+        success: false,
+        message: 'Gagal menghubungi server reset kata sandi. Periksa koneksi internet Anda lalu coba kembali.'
+      };
+    }
   }
 
   /* ==========================================================================
@@ -878,6 +993,7 @@
     login,
     logout,
     changePassword,
+    resetPasswordByEmail,
     isValidGmail,
     getGmail,
     setGmail,

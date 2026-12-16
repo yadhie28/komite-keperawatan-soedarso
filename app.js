@@ -882,8 +882,23 @@ async function simpanPengaturanPassword() {
     if (curUser) curUser.privacy_consent_at = new Date().toISOString();
   } catch (_) { }
 
+  const currentPass = (document.getElementById('settingsCurrentPass')?.value || '').trim();
+  const newPass = (document.getElementById('settingsNewPass')?.value || '').trim();
+  const confirmPass = (document.getElementById('settingsConfirmPass')?.value || '').trim();
+  const mustChangePass = Boolean(curUser.wajib_ganti_password || curUser.mustChangePassword);
+  const wantsPassChange = Boolean(currentPass || newPass || confirmPass);
+
+  if (mustChangePass || wantsPassChange) {
+    if (!currentPass || !newPass || !confirmPass) {
+      showToast('Kata sandi lama, baru, dan konfirmasi wajib diisi.', 'warning');
+      return;
+    }
+  }
+
   if (window.SupabaseKomkep && typeof window.SupabaseKomkep.setGmail === 'function') {
-    const gRes = window.SupabaseKomkep.setGmail(idLogin, gmailVal);
+    // Jika juga mengganti password, tunda sync server ke changePassword agar hanya 1 request & email autoreply terkirim sekali
+    const skipSyncNow = Boolean(mustChangePass || wantsPassChange);
+    const gRes = window.SupabaseKomkep.setGmail(idLogin, gmailVal, skipSyncNow);
     if (!gRes.success) {
       showToast(gRes.message || 'Alamat Gmail tidak valid (harus @gmail.com).', 'warning');
       if (gmailEl) gmailEl.focus();
@@ -896,26 +911,25 @@ async function simpanPengaturanPassword() {
     if (pEmail) pEmail.value = gRes.email;
   }
 
-  const currentPass = (document.getElementById('settingsCurrentPass')?.value || '').trim();
-  const newPass = (document.getElementById('settingsNewPass')?.value || '').trim();
-  const confirmPass = (document.getElementById('settingsConfirmPass')?.value || '').trim();
-  const mustChangePass = Boolean(curUser.wajib_ganti_password || curUser.mustChangePassword);
-  const wantsPassChange = Boolean(currentPass || newPass || confirmPass);
+  let emailNotifSent = false;
+  let emailNotifTarget = gmailVal;
 
   if (mustChangePass || wantsPassChange) {
-    if (!currentPass || !newPass || !confirmPass) {
-      showToast('Kata sandi lama, baru, dan konfirmasi wajib diisi.', 'warning');
-      return;
-    }
-
     if (window.SupabaseKomkep && typeof window.SupabaseKomkep.changePassword === 'function') {
-      const res = await window.SupabaseKomkep.changePassword(idLogin, currentPass, newPass, confirmPass);
+      const res = await window.SupabaseKomkep.changePassword(idLogin, currentPass, newPass, confirmPass, {
+        nama: curUser.name || '',
+        unit: curUser.unit || '',
+        gmail: gmailVal,
+        sendEmailNotification: true
+      });
       if (!res.success) {
         showToast(res.message || 'Gagal memperbarui kata sandi.', 'warning');
         return;
       }
       curUser.wajib_ganti_password = false;
       curUser.mustChangePassword = false;
+      emailNotifSent = Boolean(res.emailSent);
+      emailNotifTarget = res.emailTo || gmailVal;
     } else {
       showToast('Server autentikasi belum terhubung.', 'warning');
       return;
@@ -944,7 +958,11 @@ async function simpanPengaturanPassword() {
 
   updateAuthUI();
   closeModal('modalAccountSettings');
-  showToast('Akun Gmail pribadi & kata sandi berhasil diperbarui!', 'success');
+  if (emailNotifSent) {
+    showToast(`Akun Gmail & kata sandi diperbarui. Notifikasi email beserta kata sandi baru telah dikirim ke ${emailNotifTarget}.`, 'success');
+  } else {
+    showToast('Akun Gmail pribadi & kata sandi berhasil diperbarui!', 'success');
+  }
 
   // Setelah daftar Gmail & ganti password selesai, tampilkan notifikasi besar wajib menuju Bilik Suara
   await checkAndTriggerMandatoryVoting({ fromAccountSetup: true });
@@ -12944,8 +12962,15 @@ async function simpanGantiPassword(e) {
   const user = state.currentUser;
   const idLogin = user ? (user.id_login || user.nip || user.username) : '';
 
+  let emailNotifSent = false;
+  let emailNotifTarget = '';
   if (window.SupabaseKomkep && typeof window.SupabaseKomkep.changePassword === 'function') {
-    const res = await window.SupabaseKomkep.changePassword(idLogin, passLama, passBaru, passKonf);
+    const res = await window.SupabaseKomkep.changePassword(idLogin, passLama, passBaru, passKonf, {
+      nama: user ? (user.name || '') : '',
+      unit: user ? (user.unit || '') : '',
+      gmail: user ? (user.gmail || user.email || '') : '',
+      sendEmailNotification: true
+    });
     if (!res.success) {
       if (errBox && errText) {
         errText.textContent = res.message;
@@ -12955,6 +12980,8 @@ async function simpanGantiPassword(e) {
       }
       return false;
     }
+    emailNotifSent = Boolean(res.emailSent);
+    emailNotifTarget = res.emailTo || '';
   } else {
     if (!passLama || !passBaru || !passKonf) {
       if (errBox && errText) {
@@ -12999,11 +13026,126 @@ async function simpanGantiPassword(e) {
   }
 
   closeModal('modalGantiPassword');
-  showToast('Password Anda berhasil diperbarui dengan aman.', 'success');
+  if (emailNotifSent && emailNotifTarget) {
+    showToast(`Password diperbarui. Notifikasi beserta password baru telah dikirim ke ${emailNotifTarget}.`, 'success');
+  } else {
+    showToast('Password Anda berhasil diperbarui dengan aman.', 'success');
+  }
 
   // Segera tampilkan notifikasi pop-up simulasi pemilihan
   showSimulasiElectionBanner(state.currentUser);
   return true;
+}
+
+// ============================================================================
+// RESET / LUPA PASSWORD DI PORTAL LOGIN (KOMBINASI NIP/NIPPPK/NIK + GMAIL)
+// ============================================================================
+function openResetPasswordModal() {
+  const loginNipVal = (document.getElementById('portalMainUser')?.value || '').replace(/[^0-9]/g, '');
+  const nipInput = document.getElementById('resetPassNip');
+  const gmailInput = document.getElementById('resetPassGmail');
+  const errBox = document.getElementById('resetPassError');
+  const okBox = document.getElementById('resetPassSuccess');
+  const btn = document.getElementById('btnSubmitResetPass');
+
+  if (nipInput) nipInput.value = loginNipVal;
+  if (gmailInput) gmailInput.value = '';
+  if (errBox) errBox.style.display = 'none';
+  if (okBox) okBox.style.display = 'none';
+  if (btn) {
+    btn.disabled = false;
+    btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Kata Sandi Baru ke Gmail';
+  }
+
+  openModal('modalResetPassword');
+  setTimeout(() => {
+    if (nipInput && !nipInput.value) {
+      nipInput.focus();
+    } else if (gmailInput) {
+      gmailInput.focus();
+    }
+  }, 80);
+}
+
+async function handlePortalResetPassword(e) {
+  if (e && e.preventDefault) e.preventDefault();
+
+  const nipInput = document.getElementById('resetPassNip');
+  const gmailInput = document.getElementById('resetPassGmail');
+  const errBox = document.getElementById('resetPassError');
+  const errText = document.getElementById('resetPassErrorText');
+  const okBox = document.getElementById('resetPassSuccess');
+  const okText = document.getElementById('resetPassSuccessText');
+  const btn = document.getElementById('btnSubmitResetPass');
+
+  const nipVal = (nipInput?.value || '').trim();
+  const gmailVal = (gmailInput?.value || '').trim().toLowerCase();
+
+  if (errBox) errBox.style.display = 'none';
+  if (okBox) okBox.style.display = 'none';
+
+  if (!nipVal || !gmailVal) {
+    if (errBox && errText) {
+      errText.textContent = 'NIP/NIPPPK/NIK dan alamat Gmail terdaftar wajib diisi.';
+      errBox.style.display = 'block';
+    }
+    return false;
+  }
+
+  if (!window.SupabaseKomkep || typeof window.SupabaseKomkep.resetPasswordByEmail !== 'function') {
+    if (errBox && errText) {
+      errText.textContent = 'Layanan reset kata sandi belum tersedia. Silakan muat ulang halaman.';
+      errBox.style.display = 'block';
+    }
+    return false;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> Memverifikasi &amp; Mengirim Email...';
+  }
+
+  try {
+    const res = await window.SupabaseKomkep.resetPasswordByEmail(nipVal, gmailVal);
+    if (!res || !res.success) {
+      if (errBox && errText) {
+        errText.textContent = (res && res.message) || 'Gagal memproses reset kata sandi.';
+        errBox.style.display = 'block';
+      }
+      if (btn) {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Kata Sandi Baru ke Gmail';
+      }
+      return false;
+    }
+
+    if (okBox && okText) {
+      okText.textContent = res.message || `Kata sandi baru telah dikirim ke ${gmailVal}. Silakan cek kotak masuk atau folder Spam Gmail Anda, lalu login kembali.`;
+      okBox.style.display = 'block';
+    }
+
+    // Isi otomatis NIP pada form login agar pengguna tinggal memasukkan sandi baru dari Gmail
+    const mainUserEl = document.getElementById('portalMainUser');
+    const mainPassEl = document.getElementById('portalMainPass');
+    if (mainUserEl) mainUserEl.value = nipVal.replace(/[^0-9]/g, '');
+    if (mainPassEl) mainPassEl.value = '';
+
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Ulang Kata Sandi Baru';
+    }
+    return true;
+  } catch (_) {
+    if (errBox && errText) {
+      errText.textContent = 'Terjadi gangguan koneksi saat mengirim permintaan reset kata sandi.';
+      errBox.style.display = 'block';
+    }
+    if (btn) {
+      btn.disabled = false;
+      btn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Kata Sandi Baru ke Gmail';
+    }
+    return false;
+  }
 }
 
 // Menampilkan Pop-Up Notifikasi & Banner Simulasi Pemilihan (Dibatalkan Sementara)

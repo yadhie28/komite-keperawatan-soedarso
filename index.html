@@ -123,7 +123,14 @@
             <span>Masuk Sistem</span>
           </button>
 
-          <div style="text-align: center; margin-top: 14px; color: #64748b; font-size: 0.78rem; line-height: 1.6;">
+          <!-- Opsi Lupa Password / Reset Password -->
+          <div style="text-align: center; margin-top: 12px;">
+            <button type="button" id="btnOpenResetPassword" onclick="openResetPasswordModal()" style="background: transparent; border: none; color: #0d5f5b; font-size: 0.84rem; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 6px; text-decoration: underline;">
+              <i class="fa-solid fa-unlock-keyhole"></i> Lupa Kata Sandi / Reset Password?
+            </button>
+          </div>
+
+          <div style="text-align: center; margin-top: 10px; color: #64748b; font-size: 0.78rem; line-height: 1.6;">
             Belum punya kata sandi? Hubungi Sekretariat Komite.<br>
             <a href="javascript:void(0)" onclick="openModal('modalKebijakanPrivasi')" style="color: #0d5f5b; font-weight: 700; text-decoration: underline;">Kebijakan Privasi &amp; Perlindungan Data</a>
             &bull; RSUD dr. Soedarso Pontianak
@@ -3658,7 +3665,7 @@
                 <i class="fa-brands fa-google" style="color: #ea4335;"></i> Akun Gmail Pribadi (Media Komunikasi)
               </h4>
               <div style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 0.65rem;">
-                Gmail ini dipakai untuk komunikasi antara Pengurus Komite Keperawatan dan perawat/bidan (undangan, hasil kredensial, pemberitahuan).
+                Gmail ini dipakai untuk komunikasi antara Pengurus Komite Keperawatan dan perawat/bidan (undangan, hasil kredensial, notifikasi penggantian kata sandi otomatis, serta pemulihan jika lupa kata sandi).
               </div>
               <div class="form-group" style="margin-bottom: 0.6rem;">
                 <label class="form-label" style="font-size: 0.8rem;">Alamat Gmail <span class="req">*</span></label>
@@ -7326,19 +7333,6 @@
           </div>
           <div class="wajib-step-line active"></div>
           <div class="wajib-step active">
-            <span class="wajib-step-circle">3</span>
-            <span class="wajib-step-label">3. Isi Suara (Wajib)</span>
-          </div>
-        </div>
-
-        <!-- Identitas Pemilih -->
-        <div class="wajib-voting-voter-card">
-          <div class="wajib-voter-avatar"><i class="fa-solid fa-user-nurse"></i></div>
-          <div style="flex: 1; min-width: 0;">
-            <div style="font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: #0f766e;">
-              Pemilih Terverifikasi
-            </div>
-            <div id="wajibVoteUserName" style="font-size: 1rem; font-weight: 800; color: #0f172a; line-height: 1.25;">-</div>
             <div id="wajibVoteUserUnit" style="font-size: 0.8rem; color: #475569;">-</div>
           </div>
           <span class="wajib-status-pill">BELUM MEMILIH</span>
@@ -7386,10 +7380,10 @@
   <!-- Scripts -->
   <script src="config.js?v=20261215a"></script>
   <script src="data_pegawai_manifest.js?v=20261125b"></script>
-  <script src="supabase_client.js?v=20261125b"></script>
+  <script src="supabase_client.js?v=20261216a"></script>
   <script src="logo_asset.js?v=20261124n"></script>
   <script src="data.js?v=20261211c"></script>
-  <script src="app.js?v=20261211f"></script>
+  <script src="app.js?v=20261216a"></script>
   <script src="pemilihan.js?v=20261215a"></script>
   <script src="elogbook.js?v=20261211c"></script>
 
@@ -7452,6 +7446,81 @@
           <i class="fa-solid fa-shield-halved" style="color: var(--primary-600);"></i> Akses Pengurus Komite &bull; UU PDP No. 27/2022
         </span>
         <button type="button" class="btn-primary" onclick="closeModal('modalDetailPegawaiCari')">Tutup</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL: LUPA KATA SANDI / RESET PASSWORD (VERIFIKASI NIP/NIPPPK/NIK + GMAIL) -->
+  <div class="modal-overlay" id="modalResetPassword" style="display: none; z-index: 100010; background: rgba(15, 23, 42, 0.78); backdrop-filter: blur(5px);">
+    <div class="modal-container" style="max-width: 480px; border-radius: 16px; border: 1.5px solid #0d9488; box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.45);">
+      <div class="modal-header" style="background: linear-gradient(135deg, #042f2e 0%, #0d5f5b 100%); color: #ffffff;">
+        <div class="modal-title" style="color: #ffffff; display: flex; align-items: center; gap: 0.7rem;">
+          <div style="width: 36px; height: 36px; border-radius: 9px; background: rgba(255,255,255,0.18); display: flex; align-items: center; justify-content: center; font-size: 1.05rem;">
+            <i class="fa-solid fa-unlock-keyhole"></i>
+          </div>
+          <div>
+            <div style="font-size: 1rem; font-weight: 800; color: #ffffff;">Lupa / Reset Kata Sandi</div>
+            <div style="font-size: 0.72rem; color: #99f6e4;">Verifikasi NIP/NIPPPK/NIK &amp; Alamat Gmail Terdaftar</div>
+          </div>
+        </div>
+        <button class="btn-close-modal" onclick="closeModal('modalResetPassword')" style="color: #ffffff;" title="Tutup">
+          <i class="fa-solid fa-xmark fa-lg"></i>
+        </button>
+      </div>
+      <div class="modal-body" style="padding: 1.4rem 1.5rem;">
+        <div style="background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 10px; padding: 0.85rem 1rem; margin-bottom: 1.15rem; font-size: 0.81rem; color: #115e59; line-height: 1.5;">
+          <i class="fa-solid fa-envelope-circle-check" style="margin-right: 6px; color: #0d9488;"></i>
+          Masukkan kombinasi <strong>NIP/NIPPPK/NIK</strong> dan <strong>alamat Gmail</strong> yang pernah Anda daftarkan di portal. Kata sandi baru akan dikirim otomatis dari email resmi Komite Keperawatan ke Gmail Anda.
+        </div>
+
+        <form id="formResetPassword" onsubmit="handlePortalResetPassword(event)">
+          <div class="form-group" style="margin-bottom: 0.95rem;">
+            <label class="form-label" style="font-size: 0.82rem; font-weight: 700;">NIP / NIPPPK / NIK (Tanpa Spasi) <span class="req">*</span></label>
+            <input type="text"
+                   class="form-input"
+                   id="resetPassNip"
+                   placeholder="Contoh: 198501012010012001"
+                   required
+                   autocomplete="off"
+                   autocapitalize="none"
+                   autocorrect="off"
+                   spellcheck="false"
+                   inputmode="numeric"
+                   oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+          </div>
+
+          <div class="form-group" style="margin-bottom: 1rem;">
+            <label class="form-label" style="font-size: 0.82rem; font-weight: 700;">Alamat Gmail Terdaftar <span class="req">*</span></label>
+            <input type="email"
+                   class="form-input"
+                   id="resetPassGmail"
+                   placeholder="contoh: namaanda@gmail.com"
+                   required
+                   autocomplete="email"
+                   autocapitalize="none"
+                   autocorrect="off"
+                   spellcheck="false">
+          </div>
+
+          <div id="resetPassError" style="display: none; background: #fff1f2; border: 1px solid #fecaca; color: #b91c1c; padding: 0.65rem 0.85rem; border-radius: 8px; font-size: 0.81rem; margin-bottom: 1rem; line-height: 1.45;">
+            <i class="fa-solid fa-circle-exclamation" style="margin-right: 5px;"></i>
+            <span id="resetPassErrorText">Terjadi kesalahan.</span>
+          </div>
+
+          <div id="resetPassSuccess" style="display: none; background: #ecfdf5; border: 1.5px solid #6ee7b7; color: #065f46; padding: 0.85rem 1rem; border-radius: 10px; font-size: 0.82rem; margin-bottom: 1rem; line-height: 1.5;">
+            <div style="font-weight: 800; margin-bottom: 4px;"><i class="fa-solid fa-circle-check" style="margin-right: 5px; color: #059669;"></i> Reset Kata Sandi Berhasil!</div>
+            <div id="resetPassSuccessText"></div>
+          </div>
+
+          <div style="display: flex; gap: 0.65rem; justify-content: flex-end; flex-wrap: wrap;">
+            <button type="button" class="btn-secondary" onclick="closeModal('modalResetPassword')" style="font-size: 0.84rem;">
+              Tutup
+            </button>
+            <button type="submit" class="btn-primary" id="btnSubmitResetPass" style="font-size: 0.84rem; background: linear-gradient(135deg, #0d9488 0%, #042f2e 100%);">
+              <i class="fa-solid fa-paper-plane"></i> Kirim Kata Sandi Baru ke Gmail
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </div>
