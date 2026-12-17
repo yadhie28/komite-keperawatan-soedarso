@@ -416,6 +416,9 @@
       localStorage.setItem('komite_auth_user', JSON.stringify(userObj));
     } catch (_) {}
 
+    // Catat aktivitas login ke server pusat (non-blocking, tidak menunda proses masuk)
+    recordVoterActivity('login', '', userObj);
+
     return {
       success: true,
       message: 'Login berhasil.',
@@ -984,6 +987,103 @@
     }
   }
 
+  const KEY_LOCAL_ACTIVITY = 'komkep_voter_activity_local';
+
+  function loadLocalActivityMap() {
+    try { return JSON.parse(localStorage.getItem(KEY_LOCAL_ACTIVITY) || '{}') || {}; } catch (_) { return {}; }
+  }
+
+  function saveLocalActivityMap(map) {
+    try { localStorage.setItem(KEY_LOCAL_ACTIVITY, JSON.stringify(map)); } catch (_) {}
+  }
+
+  function recordVoterActivity(jenis, target = '', explicitUser = null) {
+    try {
+      let user = explicitUser;
+      if (!user) {
+        const raw = localStorage.getItem('komite_auth_user');
+        user = raw ? JSON.parse(raw) : null;
+      }
+      const nip = normalizeId(user && (user.nip || user.id || user.username));
+      if (!nip || !jenis) return;
+
+      const nama = String((user && (user.name || user.nama)) || '').trim();
+      const unit = String((user && user.unit) || '').trim();
+      const cleanTarget = String(target || '').trim();
+
+      // Simpan cache lokal perangkat
+      const map = loadLocalActivityMap();
+      if (!map[nip]) {
+        map[nip] = {
+          sudah_login: false,
+          login_terakhir_wib: '',
+          jumlah_login: 0,
+          cv_dilihat: [],
+          video_diputar: []
+        };
+      }
+      const rec = map[nip];
+      rec.sudah_login = true;
+      if (jenis === 'login') {
+        rec.login_terakhir_wib = formatWibDate(new Date());
+        rec.jumlah_login = (rec.jumlah_login || 0) + 1;
+      } else if (jenis === 'lihat_cv' && cleanTarget && !rec.cv_dilihat.includes(cleanTarget)) {
+        rec.cv_dilihat.push(cleanTarget);
+      } else if (jenis === 'putar_video' && cleanTarget && !rec.video_diputar.includes(cleanTarget)) {
+        rec.video_diputar.push(cleanTarget);
+      }
+      saveLocalActivityMap(map);
+
+      // Kirim ke server pusat Google Apps Script (non-blocking)
+      if (isCentralBackendActive()) {
+        callCentralApi('catat_aktivitas', {
+          nip,
+          nama,
+          unit,
+          jenis,
+          target: cleanTarget
+        }).catch(() => {});
+      }
+    } catch (_) {}
+  }
+
+  async function getActivityMonitoringRekap() {
+    if (isCentralBackendActive()) {
+      try {
+        const res = await callCentralApi('rekap_pantauan', {});
+        if (res && res.ok) {
+          return {
+            ok: true,
+            source: 'central',
+            needsDeploy: false,
+            waktu_server: res.waktu_server || '',
+            summary: res.summary || {},
+            records_map: res.records_map || {}
+          };
+        }
+        if (res && res.pesan && /tidak dikenal/i.test(res.pesan)) {
+          return {
+            ok: false,
+            source: 'local',
+            needsDeploy: true,
+            message: 'Server Google Apps Script belum diperbarui dengan aksi rekap_pantauan. Salin ulang apps-script/SimulasiTahap2.gs dan klik Deploy versi baru.',
+            summary: {},
+            records_map: loadLocalActivityMap()
+          };
+        }
+      } catch (err) {
+        console.warn('[Pantauan] Gagal memuat rekap_pantauan dari server pusat:', err);
+      }
+    }
+    return {
+      ok: true,
+      source: 'local',
+      needsDeploy: false,
+      summary: {},
+      records_map: loadLocalActivityMap()
+    };
+  }
+
   window.SupabaseKomkep = {
     init: function () { enforceNonPengurusPasswordResetEpoch(); },
     enforceNonPengurusPasswordResetEpoch,
@@ -997,6 +1097,8 @@
     isValidGmail,
     getGmail,
     setGmail,
+    recordVoterActivity,
+    getActivityMonitoringRekap,
     checkElectionSchedule,
     getVoterRecord,
     getVoterRecordAsync,

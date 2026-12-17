@@ -934,7 +934,9 @@
           Akses: <strong>${escapeHtml(roleInfo)}</strong> &bull;
           Partisipasi: <strong>${rekap.metrics?.total_voted || 0} / ${rekap.metrics?.total_dpt || 717}</strong> pemilih.
         </div>
+        <div id="pemilihanPantauanAktivitasRoot" style="margin-bottom: 1.25rem;"></div>
       `;
+      renderActivityMonitoringWidget(votersMap);
     }
     if (statusTextEl) {
       statusTextEl.innerHTML = `<span style="color: ${sched.isOpen ? '#059669' : '#d97706'}; font-weight: 800;"><i class="fa-solid fa-circle-dot"></i> ${escapeHtml(sched.statusText)}</span>`;
@@ -967,6 +969,260 @@
           </tr>
         `;
       }).join('');
+    }
+  }
+
+  const activityMonitorState = {
+    loading: false,
+    data: null,
+    search: '',
+    unitFilter: '',
+    statusFilter: 'all'
+  };
+
+  async function renderActivityMonitoringWidget(votersMap = {}, forceFetch = false) {
+    const root = document.getElementById('pemilihanPantauanAktivitasRoot');
+    if (!root) return;
+    if (!isPengurusKomite(getActivePortalUser())) {
+      root.innerHTML = '';
+      return;
+    }
+
+    if (!activityMonitorState.data || forceFetch) {
+      activityMonitorState.loading = true;
+      root.innerHTML = `<div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:12px;padding:1rem;font-size:0.84rem;color:#475569;"><i class="fa-solid fa-spinner fa-spin"></i> Memuat data Pantauan Aktivitas Pemilih (login, Gmail, ganti sandi, CV &amp; video)...</div>`;
+      try {
+        activityMonitorState.data = (window.SupabaseKomkep && typeof window.SupabaseKomkep.getActivityMonitoringRekap === 'function')
+          ? await window.SupabaseKomkep.getActivityMonitoringRekap()
+          : { ok: false, records_map: {}, summary: {} };
+      } catch (_) {
+        activityMonitorState.data = { ok: false, records_map: {}, summary: {} };
+      } finally {
+        activityMonitorState.loading = false;
+      }
+    }
+
+    const res = activityMonitorState.data || { records_map: {}, summary: {} };
+    const rmap = res.records_map || {};
+    const dpt = Array.isArray(window.KOMKEP_PEGAWAI_717) ? window.KOMKEP_PEGAWAI_717 : [];
+    const totalDpt = dpt.length || 717;
+
+    const merged = dpt.map((p) => {
+      const nip = String(p.id || '').replace(/\s+/g, '');
+      const rec = rmap[nip] || {};
+      const voted = Boolean(rec.sudah_memilih || votersMap[nip]);
+      const cvs = Array.isArray(rec.cv_dilihat) ? rec.cv_dilihat : [];
+      const vids = Array.isArray(rec.video_diputar) ? rec.video_diputar : [];
+      const sudahGmail = Boolean(rec.sudah_isi_gmail || rec.gmail);
+      const sudahPass = Boolean(rec.sudah_ganti_password);
+      const sudahLogin = Boolean(rec.sudah_login || sudahGmail || sudahPass || cvs.length || vids.length || voted);
+      return {
+        nip,
+        nama: p.nama || '-',
+        unit: p.unit || '-',
+        status: p.status || '-',
+        sudahLogin,
+        loginTerakhir: rec.login_terakhir_wib || '',
+        jumlahLogin: rec.jumlah_login || 0,
+        gmail: rec.gmail || '',
+        sudahGmail,
+        sudahPass,
+        cvs,
+        vids,
+        voted
+      };
+    });
+
+    const stats = {
+      login: merged.filter(x => x.sudahLogin).length,
+      gmail: merged.filter(x => x.sudahGmail).length,
+      pass: merged.filter(x => x.sudahPass).length,
+      cv: merged.filter(x => x.cvs.length > 0).length,
+      video: merged.filter(x => x.vids.length > 0).length,
+      voted: merged.filter(x => x.voted).length
+    };
+
+    const units = Array.from(new Set(merged.map(x => x.unit).filter(Boolean))).sort();
+    const q = activityMonitorState.search.trim().toLowerCase();
+    const uf = activityMonitorState.unitFilter;
+    const sf = activityMonitorState.statusFilter;
+
+    const filtered = merged.filter((x) => {
+      if (uf && x.unit !== uf) return false;
+      if (sf === 'sudah_login' && !x.sudahLogin) return false;
+      if (sf === 'belum_login' && x.sudahLogin) return false;
+      if (sf === 'sudah_gmail' && !x.sudahGmail) return false;
+      if (sf === 'sudah_pass' && !x.sudahPass) return false;
+      if (sf === 'sudah_cv' && x.cvs.length === 0) return false;
+      if (sf === 'sudah_video' && x.vids.length === 0) return false;
+      if (sf === 'sudah_memilih' && !x.voted) return false;
+      if (q && !`${x.nama} ${x.nip} ${x.unit} ${x.gmail}`.toLowerCase().includes(q)) return false;
+      return true;
+    });
+
+    const badge = (ok, yesTxt, noTxt = 'Belum') => ok
+      ? `<span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:0.72rem;font-weight:700;background:#dcfce7;color:#166534;">✓ ${escapeHtml(yesTxt)}</span>`
+      : `<span style="display:inline-block;padding:2px 7px;border-radius:999px;font-size:0.72rem;font-weight:600;background:#f1f5f9;color:#64748b;">${escapeHtml(noTxt)}</span>`;
+
+    const deployWarn = res.needsDeploy
+      ? `<div style="background:#fffbeb;border:1px solid #f59e0b;border-radius:8px;padding:0.65rem 0.85rem;margin-bottom:0.85rem;font-size:0.8rem;color:#92400e;">
+           <i class="fa-solid fa-triangle-exclamation"></i> <strong>Perlu 1× Deploy Ulang Google Apps Script:</strong> Salin kode terbaru <code>apps-script/SimulasiTahap2.gs</code> ke Apps Script lalu pilih <em>Terapkan → Kelola deployment → Edit → Versi baru</em> agar data lintas-perangkat aktif.
+         </div>`
+      : '';
+
+    root.innerHTML = `
+      <div style="background:#ffffff;border:1.5px solid #cbd5e1;border-radius:14px;padding:1.15rem;box-shadow:0 2px 8px rgba(15,23,42,0.04);">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0.75rem;margin-bottom:0.9rem;">
+          <div>
+            <h4 style="margin:0;font-size:0.98rem;color:#0f172a;"><i class="fa-solid fa-chart-line" style="color:#0d9488;"></i> Pantauan Aktivitas Pemilih (Khusus Pengurus / Panitia)</h4>
+            <div style="font-size:0.78rem;color:#64748b;margin-top:2px;">Memantau akun yang login, isi Gmail, ganti password, buka CV calon, dan putar video visi-misi (tanpa menampilkan pilihan suara / asas LUBER).</div>
+          </div>
+          <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+            <button type="button" id="btnRefreshPantauanAktivitas" class="btn-secondary" style="padding:0.4rem 0.8rem;font-size:0.78rem;font-weight:700;"><i class="fa-solid fa-rotate"></i> Muat Ulang</button>
+            <button type="button" id="btnExportPantauanCsv" class="btn-primary" style="padding:0.4rem 0.8rem;font-size:0.78rem;font-weight:700;"><i class="fa-solid fa-file-csv"></i> Unduh CSV (${filtered.length})</button>
+          </div>
+        </div>
+
+        ${deployWarn}
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:0.6rem;margin-bottom:0.95rem;">
+          <div style="padding:0.7rem;border-radius:10px;background:#f8fafc;border:1px solid #e2e8f0;">
+            <div style="font-size:0.7rem;font-weight:700;color:#64748b;">SUDAH LOGIN</div>
+            <div style="font-size:1.3rem;font-weight:800;color:#0f172a;">${stats.login} <span style="font-size:0.75rem;font-weight:600;color:#64748b;">/ ${totalDpt}</span></div>
+          </div>
+          <div style="padding:0.7rem;border-radius:10px;background:#eff6ff;border:1px solid #bfdbfe;">
+            <div style="font-size:0.7rem;font-weight:700;color:#1d4ed8;">ISI GMAIL</div>
+            <div style="font-size:1.3rem;font-weight:800;color:#1e40af;">${stats.gmail}</div>
+          </div>
+          <div style="padding:0.7rem;border-radius:10px;background:#ecfdf5;border:1px solid #a7f3d0;">
+            <div style="font-size:0.7rem;font-weight:700;color:#047857;">GANTI PASSWORD</div>
+            <div style="font-size:1.3rem;font-weight:800;color:#065f46;">${stats.pass}</div>
+          </div>
+          <div style="padding:0.7rem;border-radius:10px;background:#fdf4ff;border:1px solid #f0abfc;">
+            <div style="font-size:0.7rem;font-weight:700;color:#86198f;">LIHAT CV CALON</div>
+            <div style="font-size:1.3rem;font-weight:800;color:#701a75;">${stats.cv}</div>
+          </div>
+          <div style="padding:0.7rem;border-radius:10px;background:#fff7ed;border:1px solid #fed7aa;">
+            <div style="font-size:0.7rem;font-weight:700;color:#c2410c;">PUTAR VIDEO</div>
+            <div style="font-size:1.3rem;font-weight:800;color:#9a3412;">${stats.video}</div>
+          </div>
+          <div style="padding:0.7rem;border-radius:10px;background:#f0fdfa;border:1px solid #99f6e4;">
+            <div style="font-size:0.7rem;font-weight:700;color:#0f766e;">SUDAH MEMILIH</div>
+            <div style="font-size:1.3rem;font-weight:800;color:#115e59;">${stats.voted}</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:0.5rem;flex-wrap:wrap;margin-bottom:0.8rem;">
+          <input id="pantauanSearchInput" type="search" value="${escapeHtml(activityMonitorState.search)}" placeholder="Cari nama, NIP, unit, atau Gmail..." style="flex:1;min-width:190px;padding:0.45rem 0.7rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.82rem;">
+          <select id="pantauanUnitSelect" style="padding:0.45rem 0.7rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.82rem;max-width:210px;">
+            <option value="">Semua Unit Kerja</option>
+            ${units.map(u => `<option value="${escapeHtml(u)}" ${uf === u ? 'selected' : ''}>${escapeHtml(u)}</option>`).join('')}
+          </select>
+          <select id="pantauanStatusSelect" style="padding:0.45rem 0.7rem;border:1px solid #cbd5e1;border-radius:8px;font-size:0.82rem;">
+            <option value="all" ${sf === 'all' ? 'selected' : ''}>Semua Status (${merged.length})</option>
+            <option value="sudah_login" ${sf === 'sudah_login' ? 'selected' : ''}>Sudah Login (${stats.login})</option>
+            <option value="belum_login" ${sf === 'belum_login' ? 'selected' : ''}>Belum Login (${merged.length - stats.login})</option>
+            <option value="sudah_gmail" ${sf === 'sudah_gmail' ? 'selected' : ''}>Sudah Isi Gmail (${stats.gmail})</option>
+            <option value="sudah_pass" ${sf === 'sudah_pass' ? 'selected' : ''}>Sudah Ganti Password (${stats.pass})</option>
+            <option value="sudah_cv" ${sf === 'sudah_cv' ? 'selected' : ''}>Sudah Lihat CV (${stats.cv})</option>
+            <option value="sudah_video" ${sf === 'sudah_video' ? 'selected' : ''}>Sudah Putar Video (${stats.video})</option>
+            <option value="sudah_memilih" ${sf === 'sudah_memilih' ? 'selected' : ''}>Sudah Memilih (${stats.voted})</option>
+          </select>
+        </div>
+
+        <div style="max-height:360px;overflow:auto;border:1px solid #e2e8f0;border-radius:10px;">
+          <table style="width:100%;border-collapse:collapse;font-size:0.79rem;">
+            <thead style="position:sticky;top:0;background:#f1f5f9;z-index:1;">
+              <tr>
+                <th style="padding:0.55rem;text-align:center;border-bottom:1px solid #cbd5e1;">No</th>
+                <th style="padding:0.55rem;text-align:left;border-bottom:1px solid #cbd5e1;">Nama &amp; Unit</th>
+                <th style="padding:0.55rem;text-align:center;border-bottom:1px solid #cbd5e1;">Login</th>
+                <th style="padding:0.55rem;text-align:left;border-bottom:1px solid #cbd5e1;">Gmail</th>
+                <th style="padding:0.55rem;text-align:center;border-bottom:1px solid #cbd5e1;">Ganti Sandi</th>
+                <th style="padding:0.55rem;text-align:center;border-bottom:1px solid #cbd5e1;">Lihat CV</th>
+                <th style="padding:0.55rem;text-align:center;border-bottom:1px solid #cbd5e1;">Video Visi-Misi</th>
+                <th style="padding:0.55rem;text-align:center;border-bottom:1px solid #cbd5e1;">Memilih</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered.slice(0, 200).map((x, idx) => `
+                <tr style="border-bottom:1px solid #f1f5f9;">
+                  <td style="padding:0.5rem;text-align:center;color:#64748b;">${idx + 1}</td>
+                  <td style="padding:0.5rem;">
+                    <div style="font-weight:700;color:#0f172a;">${escapeHtml(x.nama)}</div>
+                    <div style="font-size:0.72rem;color:#64748b;">${escapeHtml(x.unit)}</div>
+                  </td>
+                  <td style="padding:0.5rem;text-align:center;">
+                    ${badge(x.sudahLogin, x.jumlahLogin > 0 ? `${x.jumlahLogin}×` : 'Ya')}
+                    ${x.loginTerakhir ? `<div style="font-size:0.68rem;color:#64748b;margin-top:2px;">${escapeHtml(x.loginTerakhir)}</div>` : ''}
+                  </td>
+                  <td style="padding:0.5rem;font-size:0.74rem;color:${x.sudahGmail ? '#0f172a' : '#94a3b8'};">${x.sudahGmail ? escapeHtml(x.gmail) : 'Belum diisi'}</td>
+                  <td style="padding:0.5rem;text-align:center;">${badge(x.sudahPass, 'Sudah')}</td>
+                  <td style="padding:0.5rem;text-align:center;" title="${escapeHtml(x.cvs.join(', '))}">${badge(x.cvs.length > 0, `${x.cvs.length} calon`)}</td>
+                  <td style="padding:0.5rem;text-align:center;" title="${escapeHtml(x.vids.join(', '))}">${badge(x.vids.length > 0, `${x.vids.length} video`)}</td>
+                  <td style="padding:0.5rem;text-align:center;">${badge(x.voted, 'Sudah')}</td>
+                </tr>
+              `).join('') || `<tr><td colspan="8" style="padding:1.2rem;text-align:center;color:#64748b;">Tidak ada data yang cocok dengan filter.</td></tr>`}
+            </tbody>
+          </table>
+        </div>
+        ${filtered.length > 200 ? `<div style="font-size:0.74rem;color:#64748b;margin-top:0.45rem;">Menampilkan 200 baris pertama dari ${filtered.length} hasil. Gunakan filter/pencarian atau klik <strong>Unduh CSV</strong> untuk seluruh data.</div>` : ''}
+      </div>
+    `;
+
+    const btnRef = document.getElementById('btnRefreshPantauanAktivitas');
+    if (btnRef) btnRef.addEventListener('click', () => renderActivityMonitoringWidget(votersMap, true));
+
+    const searchEl = document.getElementById('pantauanSearchInput');
+    if (searchEl) {
+      searchEl.addEventListener('input', (e) => {
+        activityMonitorState.search = e.target.value || '';
+        renderActivityMonitoringWidget(votersMap, false);
+        const el2 = document.getElementById('pantauanSearchInput');
+        if (el2) { el2.focus(); el2.setSelectionRange(el2.value.length, el2.value.length); }
+      });
+    }
+    const unitEl = document.getElementById('pantauanUnitSelect');
+    if (unitEl) {
+      unitEl.addEventListener('change', (e) => {
+        activityMonitorState.unitFilter = e.target.value || '';
+        renderActivityMonitoringWidget(votersMap, false);
+      });
+    }
+    const statusEl = document.getElementById('pantauanStatusSelect');
+    if (statusEl) {
+      statusEl.addEventListener('change', (e) => {
+        activityMonitorState.statusFilter = e.target.value || 'all';
+        renderActivityMonitoringWidget(votersMap, false);
+      });
+    }
+    const btnCsv = document.getElementById('btnExportPantauanCsv');
+    if (btnCsv) {
+      btnCsv.addEventListener('click', () => {
+        const csvEsc = (v) => `"${String(v == null ? '' : v).replace(/"/g, '""')}"`;
+        const lines = [
+          ['No', 'Nama', 'Unit', 'Sudah Login', 'Login Terakhir', 'Gmail', 'Ganti Password', 'CV Dilihat', 'Video Diputar', 'Sudah Memilih'].join(',')
+        ];
+        filtered.forEach((x, i) => {
+          lines.push([
+            i + 1,
+            csvEsc(x.nama),
+            csvEsc(x.unit),
+            x.sudahLogin ? 'Ya' : 'Belum',
+            csvEsc(x.loginTerakhir),
+            csvEsc(x.gmail),
+            x.sudahPass ? 'Sudah' : 'Belum',
+            csvEsc(x.cvs.join('; ')),
+            csvEsc(x.vids.join('; ')),
+            x.voted ? 'Sudah' : 'Belum'
+          ].join(','));
+        });
+        const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'pantauan_aktivitas_pemilih_komkep.csv';
+        a.click();
+      });
     }
   }
 
@@ -1111,6 +1367,9 @@
     openCandidateCv: function (candId) {
       const c = state.candidates.find(item => item.id === candId);
       if (!c) return;
+      if (window.SupabaseKomkep && typeof window.SupabaseKomkep.recordVoterActivity === 'function') {
+        window.SupabaseKomkep.recordVoterActivity('lihat_cv', c.name || candId);
+      }
       const cv = c.cv || {};
       const pendidikan = Array.isArray(cv.pendidikan) ? cv.pendidikan : [];
       const pekerjaan = Array.isArray(cv.pekerjaan) ? cv.pekerjaan : [];
@@ -1267,6 +1526,9 @@
       const embedTitle = el.dataset.embedTitle || 'Video Paparan Visi & Misi Calon';
       const provider = el.dataset.provider || 'youtube';
       if (!embedUrl) return;
+      if (window.SupabaseKomkep && typeof window.SupabaseKomkep.recordVoterActivity === 'function') {
+        window.SupabaseKomkep.recordVoterActivity('putar_video', embedTitle);
+      }
       el.dataset.loaded = '1';
       el.style.cursor = 'default';
       el.innerHTML = '';

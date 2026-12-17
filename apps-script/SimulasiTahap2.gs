@@ -15,9 +15,11 @@
  * ============================================================================
  */
 
-var TAB_PEMILIH = 'PEMILIH';
-var TAB_SUARA   = 'SUARA';
-var TAB_AKUN    = 'AKUN';
+var TAB_PEMILIH   = 'PEMILIH';
+var TAB_SUARA     = 'SUARA';
+var TAB_AKUN      = 'AKUN';
+var TAB_AKTIVITAS = 'AKTIVITAS';
+var DEFAULT_PASS_HASH = 'b3b21041d6775add44aa44c10820f6623254e5192e485bd4cb9614428a2bac59';
 var WAKTU_BUKA  = '2026-12-18T09:00:00+07:00';
 var WAKTU_TUTUP = '2026-12-19T09:00:00+07:00';
 var CALON_SAH   = ['calon-01', 'calon-02', 'calon-03', 'calon-04', 'calon-05', 'calon-06', 'cand-1', 'cand-2', 'cand-3', 'cand-abstain'];
@@ -44,7 +46,16 @@ function getOrCreateSheets_() {
     shAkun.appendRow(['nip', 'hash_sandi', 'gmail', 'waktu_update']);
     shAkun.getRange('A:A').setNumberFormat('@');
   }
-  return { pemilih: shPemilih, suara: shSuara, akun: shAkun };
+  var shAktivitas = ss.getSheetByName(TAB_AKTIVITAS);
+  if (!shAktivitas) {
+    shAktivitas = ss.insertSheet(TAB_AKTIVITAS);
+    shAktivitas.appendRow([
+      'nip', 'nama', 'unit', 'login_pertama_wib', 'login_terakhir_wib',
+      'jumlah_login', 'cv_dilihat', 'video_diputar', 'waktu_update_iso'
+    ]);
+    shAktivitas.getRange('A:A').setNumberFormat('@');
+  }
+  return { pemilih: shPemilih, suara: shSuara, akun: shAkun, aktivitas: shAktivitas };
 }
 
 function jsonOut_(obj) {
@@ -223,6 +234,12 @@ function doPost(e) {
     }
     if (aksi === 'reset_password') {
       return handleResetPassword_(body);
+    }
+    if (aksi === 'catat_aktivitas') {
+      return handleCatatAktivitas_(body);
+    }
+    if (aksi === 'rekap_pantauan') {
+      return handleRekapPantauan_();
     }
     if (aksi === 'reset') {
       return handleReset_(body);
@@ -532,6 +549,184 @@ function handleResetPassword_(body) {
   } finally {
     lock.releaseLock();
   }
+}
+
+function mergeUniqueList_(csvStr, item) {
+  var cleanItem = String(item || '').trim();
+  var parts = String(csvStr || '')
+    .split(',')
+    .map(function (s) { return s.trim(); })
+    .filter(function (s) { return Boolean(s); });
+  if (cleanItem && parts.indexOf(cleanItem) === -1) {
+    parts.push(cleanItem);
+  }
+  return parts.join(', ');
+}
+
+function handleCatatAktivitas_(body) {
+  var nip = normalizeId_(body.nip);
+  var jenis = String(body.jenis || '').trim().toLowerCase(); // 'login' | 'lihat_cv' | 'putar_video'
+  var target = String(body.target || '').trim();
+  if (!nip || !jenis) {
+    return jsonOut_({ ok: false, pesan: 'Parameter nip dan jenis aktivitas wajib diisi.' });
+  }
+
+  var lock = LockService.getScriptLock();
+  lock.waitLock(15000);
+  try {
+    var sh = getOrCreateSheets_().aktivitas;
+    var rows = sh.getDataRange().getValues();
+    var now = new Date();
+    var nowIso = now.toISOString();
+    var nowWib = formatWaktuWib_(now);
+    var nama = String(body.nama || '').trim();
+    var unit = String(body.unit || '').trim();
+
+    var rowIdx = -1;
+    var cur = null;
+    for (var i = 1; i < rows.length; i++) {
+      if (normalizeId_(rows[i][0]) === nip) {
+        rowIdx = i + 1;
+        cur = rows[i];
+        break;
+      }
+    }
+
+    var finalNama = nama || (cur ? String(cur[1] || '') : '');
+    var finalUnit = unit || (cur ? String(cur[2] || '') : '');
+    var loginPertama = cur ? String(cur[3] || '') : '';
+    var loginTerakhir = cur ? String(cur[4] || '') : '';
+    var jumlahLogin = cur ? (parseInt(cur[5], 10) || 0) : 0;
+    var cvDilihat = cur ? String(cur[6] || '') : '';
+    var videoDiputar = cur ? String(cur[7] || '') : '';
+
+    if (jenis === 'login') {
+      if (!loginPertama) loginPertama = nowWib;
+      loginTerakhir = nowWib;
+      jumlahLogin += 1;
+    } else if (jenis === 'lihat_cv') {
+      if (!loginPertama) loginPertama = nowWib;
+      cvDilihat = mergeUniqueList_(cvDilihat, target || 'CV');
+    } else if (jenis === 'putar_video') {
+      if (!loginPertama) loginPertama = nowWib;
+      videoDiputar = mergeUniqueList_(videoDiputar, target || 'Video');
+    }
+
+    var newRow = [nip, finalNama, finalUnit, loginPertama, loginTerakhir, jumlahLogin, cvDilihat, videoDiputar, nowIso];
+    if (rowIdx === -1) {
+      rowIdx = sh.getLastRow() + 1;
+    }
+    sh.getRange(rowIdx, 1, 1, 9).setNumberFormats([['@', '@', '@', '@', '@', '0', '@', '@', '@']]);
+    sh.getRange(rowIdx, 1, 1, 9).setValues([newRow]);
+
+    return jsonOut_({
+      ok: true,
+      nip: nip,
+      jenis: jenis,
+      waktu_wib: nowWib
+    });
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+function handleRekapPantauan_() {
+  var sheets = getOrCreateSheets_();
+  var akunRows = sheets.akun.getDataRange().getValues();
+  var aktRows = sheets.aktivitas.getDataRange().getValues();
+  var pemRows = sheets.pemilih.getDataRange().getValues();
+
+  var recordsMap = {};
+  function ensureRec(nip) {
+    if (!recordsMap[nip]) {
+      recordsMap[nip] = {
+        sudah_login: false,
+        login_pertama_wib: '',
+        login_terakhir_wib: '',
+        jumlah_login: 0,
+        gmail: '',
+        sudah_isi_gmail: false,
+        sudah_ganti_password: false,
+        cv_dilihat: [],
+        video_diputar: [],
+        sudah_memilih: false
+      };
+    }
+    return recordsMap[nip];
+  }
+
+  // 1. Dari tab AKUN (Gmail & status ganti password — TANPA mengirim hash sandi)
+  for (var i = 1; i < akunRows.length; i++) {
+    var nipA = normalizeId_(akunRows[i][0]);
+    if (!nipA) continue;
+    var recA = ensureRec(nipA);
+    var hash = String(akunRows[i][1] || '').trim();
+    var gmail = String(akunRows[i][2] || '').trim().toLowerCase();
+    if (gmail) {
+      recA.gmail = gmail;
+      recA.sudah_isi_gmail = true;
+      recA.sudah_login = true;
+    }
+    if (hash && hash !== DEFAULT_PASS_HASH) {
+      recA.sudah_ganti_password = true;
+      recA.sudah_login = true;
+    }
+  }
+
+  // 2. Dari tab AKTIVITAS (login, lihat CV, putar video)
+  for (var j = 1; j < aktRows.length; j++) {
+    var nipB = normalizeId_(aktRows[j][0]);
+    if (!nipB) continue;
+    var recB = ensureRec(nipB);
+    var lp = String(aktRows[j][3] || '').trim();
+    var lt = String(aktRows[j][4] || '').trim();
+    var jl = parseInt(aktRows[j][5], 10) || 0;
+    var cvs = String(aktRows[j][6] || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    var vids = String(aktRows[j][7] || '').split(',').map(function (s) { return s.trim(); }).filter(Boolean);
+    if (lp || lt || jl > 0 || cvs.length > 0 || vids.length > 0) {
+      recB.sudah_login = true;
+    }
+    if (lp) recB.login_pertama_wib = lp;
+    if (lt) recB.login_terakhir_wib = lt;
+    recB.jumlah_login = Math.max(recB.jumlah_login, jl);
+    recB.cv_dilihat = cvs;
+    recB.video_diputar = vids;
+  }
+
+  // 3. Dari tab PEMILIH (status sudah memilih saja, TANPA pilihan calon -> Asas LUBER)
+  for (var k = 1; k < pemRows.length; k++) {
+    var nipC = normalizeId_(pemRows[k][0]);
+    if (!nipC) continue;
+    var recC = ensureRec(nipC);
+    recC.sudah_memilih = true;
+    recC.sudah_login = true;
+  }
+
+  var keys = Object.keys(recordsMap);
+  var sum = {
+    sudah_login: 0,
+    sudah_isi_gmail: 0,
+    sudah_ganti_password: 0,
+    sudah_lihat_cv: 0,
+    sudah_putar_video: 0,
+    sudah_memilih: 0
+  };
+  for (var m = 0; m < keys.length; m++) {
+    var r = recordsMap[keys[m]];
+    if (r.sudah_login) sum.sudah_login++;
+    if (r.sudah_isi_gmail) sum.sudah_isi_gmail++;
+    if (r.sudah_ganti_password) sum.sudah_ganti_password++;
+    if (r.cv_dilihat.length > 0) sum.sudah_lihat_cv++;
+    if (r.video_diputar.length > 0) sum.sudah_putar_video++;
+    if (r.sudah_memilih) sum.sudah_memilih++;
+  }
+
+  return jsonOut_({
+    ok: true,
+    waktu_server: new Date().toISOString(),
+    summary: sum,
+    records_map: recordsMap
+  });
 }
 
 function handleReset_(body) {
