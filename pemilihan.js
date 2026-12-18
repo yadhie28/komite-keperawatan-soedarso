@@ -608,7 +608,13 @@
 
     const user = getActivePortalUser();
     const isPanitia = isPengurusKomite(user);
-    const canSeeBreakdown = Boolean(rekap.resultsAvailable || isPanitia);
+    // Rincian perolehan suara per calon (rekap berjalan & hasil akhir) HANYA tampil di akun Panitia
+    const canSeeBreakdown = Boolean(isPanitia);
+
+    const leaderCard = document.getElementById('pemilihanCardLeaderAfterClose');
+    if (leaderCard && !isPanitia) {
+      leaderCard.style.display = 'none';
+    }
 
     // Tombol 'Cetak Berita Acara Resmi (A4)' & 'Kirim ke Email Komite' HANYA ditampilkan untuk Panitia Ad Hoc
     const panitiaActionsWrap = document.getElementById('pemilihanPanitiaHasilActions');
@@ -634,9 +640,9 @@
       barsBox.innerHTML = `
         <div style="text-align: center; padding: 2rem 1rem; color: #475569;">
           <i class="fa-solid fa-lock" style="font-size: 2rem; color: #0d9488; margin-bottom: 0.75rem;"></i>
-          <div style="font-size: 1rem; font-weight: 800; color: #0f172a;">Perolehan Suara Per Calon Masih Disegel</div>
+          <div style="font-size: 1rem; font-weight: 800; color: #0f172a;">Rekapitulasi Perolehan Suara Khusus Akun Panitia</div>
           <div style="font-size: 0.85rem; margin-top: 0.35rem;">
-            Hasil rekapitulasi akan tampil otomatis setelah jadwal pemilihan resmi selesai.
+            Rincian perolehan suara per calon hanya ditampilkan pada akun Panitia Pemilihan sesuai SK Direktur. Pemilih dapat memantau jumlah partisipasi DPT di atas.
           </div>
         </div>
       `;
@@ -1302,6 +1308,10 @@
   }
 
   async function exportResultsCsv() {
+    if (!isPengurusKomite(getActivePortalUser())) {
+      notify('Fungsi Unduh Hasil Rekapitulasi (CSV) hanya tersedia untuk 7 Anggota Panitia Ad Hoc sesuai SK Direktur.', 'warning');
+      return;
+    }
     const rekap = await window.SupabaseKomkep.getElectionRekap(state.election.id);
     const voteMap = {};
     (rekap.rekap_kandidat || []).forEach(r => { voteMap[r.candidate_id] = r.votes; });
