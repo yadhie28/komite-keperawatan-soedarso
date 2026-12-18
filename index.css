@@ -7718,3 +7718,608 @@ table th,
 .cari-id-code {
   font-variant-numeric: tabular-nums;
 }
+
+/* ==========================================================================
+   INFOGRAFIS REAL-TIME PARTISIPASI PEMILIH & SEBARAN UNIT (HASIL REKAPITULASI)
+   ========================================================================== */
+.komkep-turnout-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 16px;
+  padding: 1.35rem 1.5rem;
+  box-shadow: var(--shadow-sm);
+  font-variant-numeric: tabular-nums;
+}
+
+.komkep-turnout-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  padding-bottom: 1rem;
+  margin-bottom: 1.15rem;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.komkep-turnout-title {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: var(--text-main);
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+}
+
+.komkep-turnout-sub {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  margin-top: 0.25rem;
+}
+
+.komkep-live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+
+.komkep-live-pill.is-local {
+  background: #fffbeb;
+  color: #92400e;
+  border-color: #fde68a;
+}
+
+.komkep-live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55);
+  animation: komkepLivePulse 2s infinite;
+}
+
+.komkep-live-pill.is-local .komkep-live-dot {
+  background: #f59e0b;
+  animation: none;
+}
+
+@keyframes komkepLivePulse {
+  0% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
+  70% { box-shadow: 0 0 0 7px rgba(16, 185, 129, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0); }
+}
+
+.komkep-turnout-head-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+
+.komkep-turnout-ts {
+  font-size: 0.73rem;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+}
+
+.komkep-turnout-refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 5px 11px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-app);
+  color: var(--text-main);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.komkep-turnout-refresh:hover {
+  border-color: #0d9488;
+  color: #0d5f5b;
+}
+
+.komkep-turnout-refresh.is-spinning i {
+  animation: komkepSpin 0.8s linear infinite;
+}
+
+@keyframes komkepSpin {
+  to { transform: rotate(360deg); }
+}
+
+.komkep-turnout-overview {
+  display: grid;
+  grid-template-columns: minmax(260px, 1fr) minmax(260px, 1.15fr);
+  gap: 1.15rem;
+  margin-bottom: 1.25rem;
+}
+
+.komkep-turnout-panel {
+  background: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  border-radius: 13px;
+  padding: 1rem 1.1rem;
+}
+
+.komkep-turnout-donut-wrap {
+  display: flex;
+  align-items: center;
+  gap: 1.15rem;
+  flex-wrap: wrap;
+}
+
+.komkep-turnout-donut {
+  position: relative;
+  width: 126px;
+  height: 126px;
+  flex-shrink: 0;
+}
+
+.komkep-turnout-donut svg {
+  width: 126px;
+  height: 126px;
+  transform: rotate(-90deg);
+}
+
+.komkep-turnout-donut-center {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  pointer-events: none;
+}
+
+.komkep-turnout-donut-pct {
+  font-family: var(--font-heading);
+  font-size: 1.38rem;
+  font-weight: 900;
+  color: #0d5f5b;
+  line-height: 1.05;
+}
+
+.komkep-turnout-donut-lbl {
+  font-size: 0.66rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-top: 2px;
+}
+
+.komkep-turnout-legend {
+  flex: 1;
+  min-width: 160px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.komkep-turnout-legend-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  font-size: 0.8rem;
+}
+
+.komkep-turnout-legend-key {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-muted);
+  font-weight: 600;
+}
+
+.komkep-turnout-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+  flex-shrink: 0;
+}
+
+.komkep-turnout-legend-val {
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.komkep-quorum-box {
+  margin-top: 0.65rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 9px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.komkep-quorum-badge {
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.komkep-quorum-badge.is-ok {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.komkep-quorum-badge.is-pending {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.komkep-turnout-panel-title {
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--text-muted);
+  margin-bottom: 0.65rem;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.komkep-cat-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  margin-bottom: 0.9rem;
+}
+
+.komkep-cat-item {
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.6rem 0.75rem;
+}
+
+.komkep-cat-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.35rem;
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-main);
+  margin-bottom: 0.35rem;
+}
+
+.komkep-cat-meta {
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.komkep-mini-track {
+  height: 7px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.komkep-mini-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.komkep-top-units-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.42rem;
+}
+
+.komkep-top-unit-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  font-size: 0.77rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 8px;
+  padding: 0.4rem 0.65rem;
+}
+
+.komkep-top-unit-name {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-width: 0;
+  font-weight: 700;
+  color: var(--text-main);
+}
+
+.komkep-top-unit-name span:last-child {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.komkep-top-rank {
+  width: 20px;
+  height: 20px;
+  border-radius: 6px;
+  background: #ccfbf1;
+  color: #0f766e;
+  font-size: 0.7rem;
+  font-weight: 900;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.komkep-top-unit-count {
+  font-weight: 800;
+  color: #0d5f5b;
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+
+.komkep-turnout-controls {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+  margin-bottom: 0.85rem;
+}
+
+.komkep-turnout-pills {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+}
+
+.komkep-turnout-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-muted);
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.15s ease;
+}
+
+.komkep-turnout-pill:hover {
+  border-color: #0d9488;
+  color: var(--text-main);
+}
+
+.komkep-turnout-pill.is-active {
+  background: #0d5f5b;
+  border-color: #0d5f5b;
+  color: #ffffff;
+}
+
+.komkep-turnout-search-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.komkep-turnout-search,
+.komkep-turnout-sort {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-surface);
+  color: var(--text-main);
+  font-size: 0.78rem;
+  font-family: var(--font-body);
+}
+
+.komkep-turnout-search {
+  min-width: 190px;
+}
+
+.komkep-unit-bars-scroll {
+  max-height: 410px;
+  overflow-y: auto;
+  padding-right: 4px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+  gap: 0.65rem;
+}
+
+.komkep-unit-bar-card {
+  background: var(--bg-app);
+  border: 1px solid var(--border-subtle);
+  border-radius: 10px;
+  padding: 0.65rem 0.8rem;
+  transition: border-color 0.15s ease;
+}
+
+.komkep-unit-bar-card.is-my-unit {
+  border-color: #0d9488;
+  box-shadow: 0 0 0 1px rgba(13, 148, 136, 0.25);
+}
+
+.komkep-unit-bar-card.is-complete {
+  border-color: #10b981;
+}
+
+.komkep-unit-bar-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.42rem;
+}
+
+.komkep-unit-bar-name {
+  font-size: 0.78rem;
+  font-weight: 800;
+  color: var(--text-main);
+  line-height: 1.3;
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-wrap: wrap;
+}
+
+.komkep-unit-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.komkep-my-unit-tag {
+  font-size: 0.64rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #ccfbf1;
+  color: #0f766e;
+  text-transform: uppercase;
+}
+
+.komkep-unit-bar-stat {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.komkep-unit-bar-frac {
+  font-size: 0.76rem;
+  font-weight: 800;
+  color: var(--text-main);
+}
+
+.komkep-unit-bar-pct {
+  font-size: 0.69rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 6px;
+  background: var(--border-subtle);
+  color: var(--text-muted);
+}
+
+.komkep-unit-bar-pct.has-votes {
+  background: #ccfbf1;
+  color: #0f766e;
+}
+
+.komkep-unit-bar-pct.is-full {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.komkep-unit-bar-track {
+  height: 8px;
+  border-radius: 999px;
+  background: var(--border-subtle);
+  overflow: hidden;
+}
+
+.komkep-unit-bar-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+.komkep-turnout-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 1.75rem 1rem;
+  color: var(--text-muted);
+  font-size: 0.83rem;
+  background: var(--bg-app);
+  border: 1px dashed var(--border-strong);
+  border-radius: 10px;
+}
+
+[data-theme="dark"] .komkep-live-pill {
+  background: rgba(16, 185, 129, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(16, 185, 129, 0.35);
+}
+
+[data-theme="dark"] .komkep-live-pill.is-local {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fcd34d;
+  border-color: rgba(245, 158, 11, 0.35);
+}
+
+[data-theme="dark"] .komkep-turnout-donut-pct,
+[data-theme="dark"] .komkep-top-unit-count {
+  color: #2dd4bf;
+}
+
+[data-theme="dark"] .komkep-top-rank,
+[data-theme="dark"] .komkep-my-unit-tag,
+[data-theme="dark"] .komkep-unit-bar-pct.has-votes {
+  background: rgba(20, 184, 166, 0.2);
+  color: #5eead4;
+}
+
+[data-theme="dark"] .komkep-unit-bar-pct.is-full,
+[data-theme="dark"] .komkep-quorum-badge.is-ok {
+  background: rgba(16, 185, 129, 0.2);
+  color: #6ee7b7;
+}
+
+[data-theme="dark"] .komkep-quorum-badge.is-pending {
+  background: rgba(245, 158, 11, 0.2);
+  color: #fcd34d;
+}
+
+@media (max-width: 780px) {
+  .komkep-turnout-card {
+    padding: 1rem 1.05rem;
+  }
+  .komkep-turnout-overview {
+    grid-template-columns: 1fr;
+  }
+  .komkep-unit-bars-scroll {
+    grid-template-columns: 1fr;
+    max-height: 360px;
+  }
+  .komkep-turnout-search {
+    width: 100%;
+    min-width: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .komkep-live-dot,
+  .komkep-turnout-refresh.is-spinning i {
+    animation: none !important;
+  }
+  .komkep-mini-fill,
+  .komkep-unit-bar-fill {
+    transition: none !important;
+  }
+}

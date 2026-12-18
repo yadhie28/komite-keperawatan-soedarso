@@ -692,7 +692,397 @@
     }
   }
 
-  async function renderResults(sched) {
+  const turnoutUiState = {
+    filter: 'auto', // 'auto' | 'active' | 'all' | 'zero' | 'full'
+    sort: 'votes_desc', // 'votes_desc' | 'pct_desc' | 'name_asc'
+    search: '',
+    lastStats: null,
+    lastRekap: null,
+    lastUpdatedAt: null,
+    isRefreshing: false,
+    pollTimer: null
+  };
+
+  function formatJamWib(dateObj) {
+    try {
+      return new Intl.DateTimeFormat('id-ID', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit',
+        hour12: false,
+        timeZone: 'Asia/Jakarta'
+      }).format(dateObj || new Date()).replace(/\./g, ':') + ' WIB';
+    } catch {
+      const d = dateObj || new Date();
+      return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')} WIB`;
+    }
+  }
+
+  function buildTurnoutStats(rekap) {
+    const pegawaiList = Array.isArray(window.KOMKEP_PEGAWAI_717) ? window.KOMKEP_PEGAWAI_717 : [];
+    const votersMap = (rekap && rekap.voters_map && typeof rekap.voters_map === 'object') ? rekap.voters_map : {};
+
+    const normalizedVoters = {};
+    Object.keys(votersMap).forEach(k => {
+      const clean = String(k || '').replace(/\s+/g, '');
+      if (clean) normalizedVoters[clean] = votersMap[k];
+    });
+
+    const unitMap = new Map();
+    const catMap = {
+      Perawat: { label: 'Perawat', total: 0, voted: 0, color: '#0d9488' },
+      Bidan: { label: 'Bidan', total: 0, voted: 0, color: '#d97706' }
+    };
+    const matchedIds = new Set();
+
+    pegawaiList.forEach(p => {
+      const cleanId = String(p && p.id ? p.id : '').replace(/\s+/g, '');
+      const unitName = String(p && p.unit ? p.unit : 'Unit Lainnya').trim() || 'Unit Lainnya';
+      const katRaw = String(p && p.kat ? p.kat : '').trim().toLowerCase();
+      const katKey = katRaw.includes('bidan') ? 'Bidan' : 'Perawat';
+
+      if (!unitMap.has(unitName)) {
+        unitMap.set(unitName, { unit: unitName, total: 0, voted: 0, pct: 0 });
+      }
+      const entry = unitMap.get(unitName);
+      entry.total += 1;
+      catMap[katKey].total += 1;
+
+      if (cleanId && normalizedVoters[cleanId]) {
+        entry.voted += 1;
+        catMap[katKey].voted += 1;
+        matchedIds.add(cleanId);
+      }
+    });
+
+    // Sertakan suara tambahan bila ada pemilih di luar daftar manifest lokal agar total tetap sinkron
+    let unmappedCount = 0;
+    Object.keys(normalizedVoters).forEach(id => {
+      if (!matchedIds.has(id)) unmappedCount += 1;
+    });
+    if (unmappedCount > 0) {
+      unitMap.set('UNIT LAINNYA / NON-DPT', {
+        unit: 'UNIT LAINNYA / NON-DPT',
+        total: unmappedCount,
+        voted: unmappedCount,
+        pct: 100
+      });
+    }
+
+    const units = Array.from(unitMap.values()).map(u => ({
+      ...u,
+      pct: u.total > 0 ? Number(((u.voted / u.total) * 100).toFixed(1)) : 0
+    }));
+
+    const totalDpt = rekap?.metrics?.total_dpt || pegawaiList.length || 717;
+    const totalVoted = rekap?.metrics?.total_voted ?? Object.keys(normalizedVoters).length;
+    const remaining = Math.max(0, totalDpt - totalVoted);
+    const pct = totalDpt > 0 ? Number(((totalVoted / totalDpt) * 100).toFixed(1)) : 0;
+    const quorumTarget = totalDpt > 0 ? Math.floor(totalDpt / 2) + 1 : 0;
+    const quorumReached = totalVoted >= quorumTarget;
+    const quorumNeeded = Math.max(0, quorumTarget - totalVoted);
+
+    const activeUnits = units.filter(u => u.voted > 0);
+    const fullUnits = units.filter(u => u.total > 0 && u.voted >= u.total);
+    const zeroUnits = units.filter(u => u.voted === 0);
+
+    const topUnits = [...activeUnits]
+      .sort((a, b) => (b.voted - a.voted) || (b.pct - a.pct) || a.unit.localeCompare(b.unit, 'id'))
+      .slice(0, 5);
+
+    const categories = Object.values(catMap).map(c => ({
+      ...c,
+      pct: c.total > 0 ? Number(((c.voted / c.total) * 100).toFixed(1)) : 0
+    }));
+
+    return {
+      totalDpt,
+      totalVoted,
+      remaining,
+      pct,
+      quorumTarget,
+      quorumReached,
+      quorumNeeded,
+      units,
+      totalUnits: units.length,
+      activeUnitsCount: activeUnits.length,
+      fullUnitsCount: fullUnits.length,
+      zeroUnitsCount: zeroUnits.length,
+      topUnits,
+      categories,
+      isCentral: Boolean(rekap && rekap.isCentral)
+    };
+  }
+
+  function resolveEffectiveTurnoutFilter(stats) {
+    if (turnoutUiState.filter !== 'auto') return turnoutUiState.filter;
+    return stats.activeUnitsCount > 0 ? 'active' : 'all';
+  }
+
+  function renderTurnoutUnitList() {
+    const listEl = document.getElementById('pemilihanTurnoutUnitList');
+    const summaryEl = document.getElementById('pemilihanTurnoutListMeta');
+    const stats = turnoutUiState.lastStats;
+    if (!listEl || !stats) return;
+
+    const effectiveFilter = resolveEffectiveTurnoutFilter(stats);
+    const query = String(turnoutUiState.search || '').trim().toLowerCase();
+    const user = getActivePortalUser();
+    const myUnit = String(user && user.unit ? user.unit : '').trim().toUpperCase();
+
+    let filtered = stats.units.filter(u => {
+      if (effectiveFilter === 'active' && u.voted <= 0) return false;
+      if (effectiveFilter === 'zero' && u.voted > 0) return false;
+      if (effectiveFilter === 'full' && !(u.total > 0 && u.voted >= u.total)) return false;
+      if (query && !u.unit.toLowerCase().includes(query)) return false;
+      return true;
+    });
+
+    if (turnoutUiState.sort === 'pct_desc') {
+      filtered.sort((a, b) => (b.pct - a.pct) || (b.voted - a.voted) || a.unit.localeCompare(b.unit, 'id'));
+    } else if (turnoutUiState.sort === 'name_asc') {
+      filtered.sort((a, b) => a.unit.localeCompare(b.unit, 'id'));
+    } else {
+      filtered.sort((a, b) => (b.voted - a.voted) || (b.pct - a.pct) || a.unit.localeCompare(b.unit, 'id'));
+    }
+
+    if (summaryEl) {
+      summaryEl.textContent = `Menampilkan ${filtered.length} dari ${stats.totalUnits} unit/ruangan`;
+    }
+
+    if (filtered.length === 0) {
+      const emptyMsg = query
+        ? `Tidak ditemukan unit dengan kata kunci "${escapeHtml(turnoutUiState.search)}".`
+        : (effectiveFilter === 'active'
+          ? 'Belum ada unit yang mencatat pemilih masuk.'
+          : (effectiveFilter === 'full'
+            ? 'Belum ada unit yang mencapai partisipasi 100%.'
+            : 'Seluruh unit sudah memiliki pemilih yang menggunakan hak suaranya.'));
+      listEl.innerHTML = `<div class="komkep-turnout-empty"><i class="fa-solid fa-hospital" style="margin-right: 6px; color: #0d9488;"></i>${emptyMsg}</div>`;
+      return;
+    }
+
+    listEl.innerHTML = filtered.map(u => {
+      const isMyUnit = Boolean(myUnit && u.unit.toUpperCase() === myUnit);
+      const isFull = u.total > 0 && u.voted >= u.total;
+      const barWidth = Math.min(100, Math.max(0, u.pct));
+      const dotColor = isFull ? '#10b981' : (u.voted > 0 ? '#0d9488' : '#cbd5e1');
+      const fillColor = isFull ? '#10b981' : (u.pct >= 50 ? '#0d9488' : '#14b8a6');
+      const pctCls = isFull ? 'is-full' : (u.voted > 0 ? 'has-votes' : '');
+      const cardCls = `${isMyUnit ? ' is-my-unit' : ''}${isFull ? ' is-complete' : ''}`;
+      return `
+        <div class="komkep-unit-bar-card${cardCls}">
+          <div class="komkep-unit-bar-top">
+            <div class="komkep-unit-bar-name">
+              <span class="komkep-unit-dot" style="background: ${dotColor};"></span>
+              <span>${escapeHtml(u.unit)}</span>
+              ${isMyUnit ? '<span class="komkep-my-unit-tag">Unit Anda</span>' : ''}
+            </div>
+            <div class="komkep-unit-bar-stat">
+              <span class="komkep-unit-bar-frac">${u.voted}/${u.total}</span>
+              <span class="komkep-unit-bar-pct ${pctCls}">${u.pct.toFixed(1)}%</span>
+            </div>
+          </div>
+          <div class="komkep-unit-bar-track" role="progressbar" aria-valuenow="${barWidth}" aria-valuemin="0" aria-valuemax="100" aria-label="${escapeHtml(u.unit)}">
+            <div class="komkep-unit-bar-fill" style="width: ${barWidth}%; background: ${fillColor};"></div>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  function renderTurnoutInfographic(rekap) {
+    const root = document.getElementById('pemilihanTurnoutInfographic');
+    if (!root) return;
+
+    const stats = buildTurnoutStats(rekap);
+    turnoutUiState.lastStats = stats;
+    turnoutUiState.lastRekap = rekap;
+    turnoutUiState.lastUpdatedAt = new Date();
+
+    const effectiveFilter = resolveEffectiveTurnoutFilter(stats);
+    const radius = 50;
+    const circumference = 2 * Math.PI * radius;
+    const clampedPct = Math.min(100, Math.max(0, stats.pct));
+    const dashOffset = circumference * (1 - clampedPct / 100);
+
+    const liveLabel = stats.isCentral ? 'Real-Time Server Pusat' : 'Real-Time Lokal';
+    const liveCls = stats.isCentral ? '' : ' is-local';
+    const spinCls = turnoutUiState.isRefreshing ? ' is-spinning' : '';
+
+    const topUnitsHtml = stats.topUnits.length > 0
+      ? stats.topUnits.map((u, idx) => `
+          <div class="komkep-top-unit-row">
+            <div class="komkep-top-unit-name">
+              <span class="komkep-top-rank">${idx + 1}</span>
+              <span title="${escapeHtml(u.unit)}">${escapeHtml(u.unit)}</span>
+            </div>
+            <span class="komkep-top-unit-count">${u.voted}/${u.total} (${u.pct.toFixed(0)}%)</span>
+          </div>
+        `).join('')
+      : `<div style="font-size: 0.78rem; color: var(--text-muted); padding: 0.65rem 0.75rem; background: var(--bg-surface); border: 1px dashed var(--border-strong); border-radius: 8px; text-align: center;">
+           Belum ada suara masuk. Sebaran unit teraktif akan tampil otomatis begitu pemilih mulai menggunakan hak suaranya.
+         </div>`;
+
+    const categoriesHtml = stats.categories.map(c => `
+      <div class="komkep-cat-item">
+        <div class="komkep-cat-top">
+          <span>${escapeHtml(c.label)}</span>
+          <span class="komkep-cat-meta">${c.voted}/${c.total} (${c.pct.toFixed(1)}%)</span>
+        </div>
+        <div class="komkep-mini-track">
+          <div class="komkep-mini-fill" style="width: ${Math.min(100, c.pct)}%; background: ${c.color};"></div>
+        </div>
+      </div>
+    `).join('');
+
+    const pillBtn = (key, label, count) => `
+      <button type="button"
+              class="komkep-turnout-pill${effectiveFilter === key ? ' is-active' : ''}"
+              onclick="window.PemilihanKomkep.setTurnoutFilter('${key}')">
+        ${label} (${count})
+      </button>
+    `;
+
+    root.innerHTML = `
+      <div class="komkep-turnout-head">
+        <div>
+          <div class="komkep-turnout-title">
+            <i class="fa-solid fa-chart-simple" style="color: #0d9488;"></i>
+            <span>Infografis Real-Time Pengguna Suara &amp; Sebaran Unit</span>
+            <span class="komkep-live-pill${liveCls}">
+              <span class="komkep-live-dot"></span> ${liveLabel}
+            </span>
+          </div>
+          <div class="komkep-turnout-sub">
+            Gambaran langsung jumlah pemilih yang telah menyalurkan hak suara beserta sebaran unit/ruangan tanpa menampilkan pilihan calon.
+          </div>
+        </div>
+        <div class="komkep-turnout-head-right">
+          <span class="komkep-turnout-ts" id="pemilihanTurnoutUpdatedAt">Diperbarui ${formatJamWib(turnoutUiState.lastUpdatedAt)}</span>
+          <button type="button" class="komkep-turnout-refresh${spinCls}" onclick="window.PemilihanKomkep.refreshResultsRealtime()" title="Muat ulang data partisipasi terbaru">
+            <i class="fa-solid fa-arrows-rotate"></i> Perbarui
+          </button>
+        </div>
+      </div>
+
+      <div class="komkep-turnout-overview">
+        <div class="komkep-turnout-panel">
+          <div class="komkep-turnout-panel-title">
+            <i class="fa-solid fa-bullseye" style="color: #0d9488;"></i> Capaian Partisipasi Pemilih
+          </div>
+          <div class="komkep-turnout-donut-wrap">
+            <div class="komkep-turnout-donut" aria-label="Partisipasi pemilih ${stats.pct.toFixed(1)} persen">
+              <svg viewBox="0 0 120 120">
+                <circle cx="60" cy="60" r="${radius}" fill="none" stroke="var(--border-subtle)" stroke-width="12"></circle>
+                <circle cx="60" cy="60" r="${radius}" fill="none" stroke="#0d9488" stroke-width="12"
+                        stroke-linecap="round"
+                        stroke-dasharray="${circumference.toFixed(2)}"
+                        stroke-dashoffset="${dashOffset.toFixed(2)}"
+                        style="transition: stroke-dashoffset 0.45s ease;"></circle>
+              </svg>
+              <div class="komkep-turnout-donut-center">
+                <div class="komkep-turnout-donut-pct">${stats.pct.toFixed(1)}%</div>
+                <div class="komkep-turnout-donut-lbl">Partisipasi</div>
+              </div>
+            </div>
+            <div class="komkep-turnout-legend">
+              <div class="komkep-turnout-legend-row">
+                <span class="komkep-turnout-legend-key"><span class="komkep-turnout-swatch" style="background: #0d9488;"></span>Sudah Memilih</span>
+                <span class="komkep-turnout-legend-val">${stats.totalVoted} pemilih</span>
+              </div>
+              <div class="komkep-turnout-legend-row">
+                <span class="komkep-turnout-legend-key"><span class="komkep-turnout-swatch" style="background: #cbd5e1;"></span>Belum Memilih</span>
+                <span class="komkep-turnout-legend-val">${stats.remaining} pemilih</span>
+              </div>
+              <div class="komkep-turnout-legend-row">
+                <span class="komkep-turnout-legend-key"><span class="komkep-turnout-swatch" style="background: #d97706;"></span>Unit Berpartisipasi</span>
+                <span class="komkep-turnout-legend-val">${stats.activeUnitsCount} / ${stats.totalUnits} unit</span>
+              </div>
+              <div class="komkep-turnout-legend-row">
+                <span class="komkep-turnout-legend-key"><span class="komkep-turnout-swatch" style="background: #10b981;"></span>Unit Tuntas 100%</span>
+                <span class="komkep-turnout-legend-val">${stats.fullUnitsCount} unit</span>
+              </div>
+            </div>
+          </div>
+          <div class="komkep-quorum-box">
+            <span>Ambang Kuorum (&gt;50% DPT, Pasal 19 ayat 3): <strong>${stats.quorumTarget} pemilih</strong></span>
+            <span class="komkep-quorum-badge ${stats.quorumReached ? 'is-ok' : 'is-pending'}">
+              ${stats.quorumReached ? 'Kuorum Tercapai' : `Kurang ${stats.quorumNeeded} suara lagi`}
+            </span>
+          </div>
+        </div>
+
+        <div class="komkep-turnout-panel">
+          <div class="komkep-turnout-panel-title">
+            <i class="fa-solid fa-user-nurse" style="color: #0d9488;"></i> Partisipasi per Profesi &amp; 5 Unit Teraktif
+          </div>
+          <div class="komkep-cat-grid">${categoriesHtml}</div>
+          <div class="komkep-top-units-list">${topUnitsHtml}</div>
+        </div>
+      </div>
+
+      <div class="komkep-turnout-controls">
+        <div class="komkep-turnout-pills">
+          ${pillBtn('active', 'Sudah Memilih', stats.activeUnitsCount)}
+          ${pillBtn('all', 'Semua Unit', stats.totalUnits)}
+          ${pillBtn('full', 'Tuntas 100%', stats.fullUnitsCount)}
+          ${pillBtn('zero', 'Belum Ada Suara', stats.zeroUnitsCount)}
+        </div>
+        <div class="komkep-turnout-search-wrap">
+          <input type="search"
+                 id="pemilihanTurnoutSearchInput"
+                 class="komkep-turnout-search"
+                 placeholder="Cari nama unit / ruangan..."
+                 value="${escapeHtml(turnoutUiState.search)}"
+                 oninput="window.PemilihanKomkep.setTurnoutSearch(this.value)">
+          <select class="komkep-turnout-sort"
+                  aria-label="Urutkan unit"
+                  onchange="window.PemilihanKomkep.setTurnoutSort(this.value)">
+            <option value="votes_desc"${turnoutUiState.sort === 'votes_desc' ? ' selected' : ''}>Suara Terbanyak</option>
+            <option value="pct_desc"${turnoutUiState.sort === 'pct_desc' ? ' selected' : ''}>Persentase Tertinggi</option>
+            <option value="name_asc"${turnoutUiState.sort === 'name_asc' ? ' selected' : ''}>Nama Unit (A–Z)</option>
+          </select>
+        </div>
+      </div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.55rem; font-size: 0.74rem; color: var(--text-muted); flex-wrap: wrap; gap: 0.4rem;">
+        <span id="pemilihanTurnoutListMeta"></span>
+        <span>Pembaruan otomatis setiap 20 detik saat tab Hasil Rekapitulasi dibuka</span>
+      </div>
+
+      <div id="pemilihanTurnoutUnitList" class="komkep-unit-bars-scroll"></div>
+    `;
+
+    renderTurnoutUnitList();
+  }
+
+  function syncResultsRealtimePolling() {
+    if (turnoutUiState.pollTimer) {
+      clearInterval(turnoutUiState.pollTimer);
+      turnoutUiState.pollTimer = null;
+    }
+    if (state.activeSubTab !== 'hasil') return;
+
+    turnoutUiState.pollTimer = setInterval(() => {
+      if (state.activeSubTab !== 'hasil') {
+        clearInterval(turnoutUiState.pollTimer);
+        turnoutUiState.pollTimer = null;
+        return;
+      }
+      if (document.visibilityState === 'hidden') return;
+      const evotingPane = document.getElementById('pane-evoting');
+      if (evotingPane && !evotingPane.classList.contains('active') && evotingPane.offsetParent === null) return;
+      // Jangan ganggu pengguna yang sedang mengetik di kotak pencarian unit
+      const searchEl = document.getElementById('pemilihanTurnoutSearchInput');
+      if (searchEl && document.activeElement === searchEl) return;
+      if (!turnoutUiState.isRefreshing) {
+        renderResults(getSchedule(), { silent: true });
+      }
+    }, 20000);
+  }
+
+  async function renderResults(sched, opts = {}) {
     const mDpt = document.getElementById('pemilihanMetricTotalDpt');
     const mTotal = document.getElementById('pemilihanMetricTotalVotes');
     const barsBox = document.getElementById('pemilihanResultsBars');
@@ -701,9 +1091,15 @@
     const user = getActivePortalUser();
     const isPanitia = syncPanitiaHasilActionsVisibility(user);
 
-    const rekap = window.SupabaseKomkep && typeof window.SupabaseKomkep.getElectionRekap === 'function'
-      ? await window.SupabaseKomkep.getElectionRekap(state.election.id)
-      : { metrics: { total_dpt: 717, total_voted: 0 }, rekap_kandidat: [], resultsAvailable: false };
+    turnoutUiState.isRefreshing = true;
+    let rekap;
+    try {
+      rekap = window.SupabaseKomkep && typeof window.SupabaseKomkep.getElectionRekap === 'function'
+        ? await window.SupabaseKomkep.getElectionRekap(state.election.id)
+        : { metrics: { total_dpt: 717, total_voted: 0 }, voters_map: {}, rekap_kandidat: [], resultsAvailable: false };
+    } finally {
+      turnoutUiState.isRefreshing = false;
+    }
 
     const totalDpt = rekap.metrics?.total_dpt || 717;
     const totalVoted = rekap.metrics?.total_voted || 0;
@@ -711,6 +1107,11 @@
 
     if (mDpt) mDpt.textContent = `${totalDpt} Pemilih`;
     if (mTotal) mTotal.textContent = `${totalVoted} Pemilih (${pct}%)`;
+
+    renderTurnoutInfographic(rekap);
+    if (!opts.silent) {
+      syncResultsRealtimePolling();
+    }
 
     // Rincian perolehan suara per calon (rekap berjalan & hasil akhir) HANYA tampil di akun Panitia
     const canSeeBreakdown = Boolean(isPanitia);
@@ -1421,7 +1822,30 @@
         return;
       }
       state.activeSubTab = tabId;
+      syncResultsRealtimePolling();
       renderAll();
+    },
+    refreshResultsRealtime: async function () {
+      if (turnoutUiState.isRefreshing) return;
+      const btn = document.querySelector('#pemilihanTurnoutInfographic .komkep-turnout-refresh');
+      if (btn) btn.classList.add('is-spinning');
+      await renderResults(getSchedule(), { silent: true });
+      const btnAfter = document.querySelector('#pemilihanTurnoutInfographic .komkep-turnout-refresh');
+      if (btnAfter) btnAfter.classList.remove('is-spinning');
+    },
+    setTurnoutFilter: function (mode) {
+      turnoutUiState.filter = mode || 'all';
+      if (turnoutUiState.lastRekap) {
+        renderTurnoutInfographic(turnoutUiState.lastRekap);
+      }
+    },
+    setTurnoutSort: function (sortBy) {
+      turnoutUiState.sort = sortBy || 'votes_desc';
+      renderTurnoutUnitList();
+    },
+    setTurnoutSearch: function (query) {
+      turnoutUiState.search = String(query || '');
+      renderTurnoutUnitList();
     },
     enterBoothFlow: function () {
       state.activeSubTab = 'voting';
