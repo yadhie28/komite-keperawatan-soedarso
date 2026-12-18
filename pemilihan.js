@@ -148,6 +148,35 @@
     return Boolean(user.isPanitiaAdHoc === true || PANITIA_ADHOC_NIPS.includes(cleanId));
   }
 
+  function isSimulationMode() {
+    const cfg = window.KOMKEP_CONFIG || {};
+    if (typeof cfg.IS_SIMULASI === 'boolean') return cfg.IS_SIMULASI;
+    const lbl = `${cfg.LABEL_PEMILIHAN || ''} ${cfg.JADWAL_LABEL || ''}`.toUpperCase();
+    return lbl.includes('SIMULASI');
+  }
+
+  function getOfficialVotingScheduleLabel() {
+    const cfg = window.KOMKEP_CONFIG || {};
+    return cfg.JADWAL_PEMUNGUTAN_RESMI_LABEL || 'Senin, 21 Desember 2026 pukul 09.00 WIB – Selasa, 22 Desember 2026 pukul 09.00 WIB';
+  }
+
+  function buildSimulationNoticeHtml() {
+    const officialSched = escapeHtml(getOfficialVotingScheduleLabel());
+    return `
+      <div style="font-weight: 800; color: #92400e; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+        <i class="fa-solid fa-triangle-exclamation" style="color: #d97706;"></i>
+        PEMBERITAHUAN: INI ADALAH SIMULASI PEMUNGUTAN SUARA
+      </div>
+      <div>
+        Suara yang Anda berikan saat ini merupakan <strong>uji coba sistem (simulasi)</strong> dan <strong>tidak dihitung</strong> sebagai hasil pemilihan resmi.
+      </div>
+      <div style="margin-top: 6px; padding-top: 6px; border-top: 1px dashed #fcd34d; font-weight: 700; color: #92400e;">
+        <i class="fa-solid fa-calendar-check"></i> Jadwal Pemungutan Suara Resmi:<br>
+        <span style="color: #0f172a;">${officialSched}</span>
+      </div>
+    `;
+  }
+
   function getSchedule() {
     if (window.SupabaseKomkep && typeof window.SupabaseKomkep.checkElectionSchedule === 'function') {
       return window.SupabaseKomkep.checkElectionSchedule();
@@ -197,11 +226,45 @@
     }, 1000);
   }
 
+  function syncPanitiaHasilActionsVisibility(userParam) {
+    const user = userParam !== undefined ? userParam : getActivePortalUser();
+    const isPanitia = isPengurusKomite(user);
+    const panitiaActionsWrap = document.getElementById('pemilihanPanitiaHasilActions');
+    const btnBA = document.getElementById('btnCetakBeritaAcaraHasil');
+    const btnEmail = document.getElementById('btnKirimEmailHasil');
+
+    if (panitiaActionsWrap) {
+      panitiaActionsWrap.style.setProperty('display', isPanitia ? 'flex' : 'none', 'important');
+      panitiaActionsWrap.hidden = !isPanitia;
+      panitiaActionsWrap.setAttribute('aria-hidden', isPanitia ? 'false' : 'true');
+    }
+    if (btnBA) {
+      btnBA.style.setProperty('display', isPanitia ? 'inline-flex' : 'none', 'important');
+      btnBA.hidden = !isPanitia;
+      btnBA.setAttribute('aria-hidden', isPanitia ? 'false' : 'true');
+      btnBA.disabled = !isPanitia;
+      btnBA.style.cursor = isPanitia ? 'pointer' : 'not-allowed';
+      btnBA.style.opacity = isPanitia ? '1' : '0.65';
+      btnBA.style.background = isPanitia ? '#0d5f5b' : '#94a3b8';
+    }
+    if (btnEmail) {
+      btnEmail.style.setProperty('display', isPanitia ? 'inline-flex' : 'none', 'important');
+      btnEmail.hidden = !isPanitia;
+      btnEmail.setAttribute('aria-hidden', isPanitia ? 'false' : 'true');
+      btnEmail.disabled = !isPanitia;
+      btnEmail.style.cursor = isPanitia ? 'pointer' : 'not-allowed';
+      btnEmail.style.opacity = isPanitia ? '1' : '0.65';
+    }
+    return isPanitia;
+  }
+
   async function renderAll() {
     const sched = getSchedule();
     state.lastOpenState = sched.isOpen;
     // Sinkronkan status suara pemilih dari server pusat bila aktif
     const user = getActivePortalUser();
+    // Kunci segera tombol Cetak Berita Acara & Kirim ke Email Komite sebelum request async
+    syncPanitiaHasilActionsVisibility(user);
     if (user && window.SupabaseKomkep && typeof window.SupabaseKomkep.getVoterRecordAsync === 'function') {
       await window.SupabaseKomkep.getVoterRecordAsync(user.id_login || user.nip || user.username);
     }
@@ -516,6 +579,17 @@
     if (nameEl) nameEl.textContent = cand.name;
     if (unitEl) unitEl.textContent = cand.unit;
 
+    const simNotice = document.getElementById('modalVoteSimulasiNotice');
+    if (simNotice) {
+      if (isSimulationMode() && !isPengurusKomite(user)) {
+        simNotice.innerHTML = buildSimulationNoticeHtml();
+        simNotice.style.display = 'block';
+      } else {
+        simNotice.innerHTML = '';
+        simNotice.style.display = 'none';
+      }
+    }
+
     const modal = document.getElementById('modalKonfirmasiVoting');
     if (modal) {
       modal.classList.add('active');
@@ -546,7 +620,14 @@
       return;
     }
 
-    notify('Suara rahasia Anda berhasil direkam! Akses penuh Portal Komite Keperawatan kini terbuka.', 'success');
+    if (isSimulationMode() && !isPengurusKomite(user)) {
+      notify(
+        `Suara SIMULASI Anda berhasil direkam. Perhatian: ini adalah uji coba sistem — pemungutan suara resmi dilaksanakan pada ${getOfficialVotingScheduleLabel()}.`,
+        'info'
+      );
+    } else {
+      notify('Suara rahasia Anda berhasil direkam! Akses penuh Portal Komite Keperawatan kini terbuka.', 'success');
+    }
     if (typeof window.onMandatoryVoteCompleted === 'function') {
       window.onMandatoryVoteCompleted();
     }
@@ -567,11 +648,34 @@
     const idEl = document.getElementById('slipNipPemilih');
     const uEl = document.getElementById('slipUnitPemilih');
     const wEl = document.getElementById('slipWaktuPemilihan');
+    const statusEl = document.getElementById('slipStatusVerif');
+    const simNoticeEl = document.getElementById('slipSimulasiNotice');
+    const footerEl = document.getElementById('slipFooterNote');
+
     if (tEl) tEl.textContent = receipt.kode_bukti || '-';
     if (nEl) nEl.textContent = user?.name || '-';
     if (idEl) idEl.textContent = cleanId;
     if (uEl) uEl.textContent = user?.unit || 'RSUD dr. Soedarso';
     if (wEl) wEl.textContent = receipt.waktu_wib || '-';
+
+    const showNonPanitiaSimNotice = isSimulationMode() && !isPengurusKomite(user);
+    if (statusEl) {
+      statusEl.textContent = showNonPanitiaSimNotice ? 'Bukti Partisipasi Simulasi' : 'Bukti Suara Tercatat';
+    }
+    if (simNoticeEl) {
+      if (showNonPanitiaSimNotice) {
+        simNoticeEl.innerHTML = buildSimulationNoticeHtml();
+        simNoticeEl.style.display = 'block';
+      } else {
+        simNoticeEl.innerHTML = '';
+        simNoticeEl.style.display = 'none';
+      }
+    }
+    if (footerEl) {
+      footerEl.textContent = showNonPanitiaSimNotice
+        ? 'Kartu ini merupakan tanda terima partisipasi SIMULASI. Mohon gunakan kembali hak suara Anda pada jadwal pemungutan suara resmi di atas.'
+        : 'Simpan kartu ini sebagai bukti bahwa Anda telah berpartisipasi dalam pemungutan suara resmi Komite Keperawatan RSUD dr. Soedarso.';
+    }
 
     const modal = document.getElementById('modalSlipBuktiSuara');
     if (modal) {
@@ -592,8 +696,10 @@
     const mDpt = document.getElementById('pemilihanMetricTotalDpt');
     const mTotal = document.getElementById('pemilihanMetricTotalVotes');
     const barsBox = document.getElementById('pemilihanResultsBars');
-    const btnBA = document.getElementById('btnCetakBeritaAcaraHasil');
-    const btnEmail = document.getElementById('btnKirimEmailHasil');
+
+    // Terapkan segera visibilitas tombol khusus Panitia sebelum fetch rekap
+    const user = getActivePortalUser();
+    const isPanitia = syncPanitiaHasilActionsVisibility(user);
 
     const rekap = window.SupabaseKomkep && typeof window.SupabaseKomkep.getElectionRekap === 'function'
       ? await window.SupabaseKomkep.getElectionRekap(state.election.id)
@@ -606,8 +712,6 @@
     if (mDpt) mDpt.textContent = `${totalDpt} Pemilih`;
     if (mTotal) mTotal.textContent = `${totalVoted} Pemilih (${pct}%)`;
 
-    const user = getActivePortalUser();
-    const isPanitia = isPengurusKomite(user);
     // Rincian perolehan suara per calon (rekap berjalan & hasil akhir) HANYA tampil di akun Panitia
     const canSeeBreakdown = Boolean(isPanitia);
 
@@ -616,24 +720,8 @@
       leaderCard.style.display = 'none';
     }
 
-    // Tombol 'Cetak Berita Acara Resmi (A4)' & 'Kirim ke Email Komite' HANYA ditampilkan untuk Panitia Ad Hoc
-    const panitiaActionsWrap = document.getElementById('pemilihanPanitiaHasilActions');
-    if (panitiaActionsWrap) {
-      panitiaActionsWrap.style.display = isPanitia ? 'flex' : 'none';
-    }
-    if (btnBA) {
-      btnBA.style.display = isPanitia ? 'flex' : 'none';
-      btnBA.disabled = !isPanitia;
-      btnBA.style.cursor = isPanitia ? 'pointer' : 'not-allowed';
-      btnBA.style.opacity = isPanitia ? '1' : '0.65';
-      btnBA.style.background = isPanitia ? '#0d5f5b' : '#94a3b8';
-    }
-    if (btnEmail) {
-      btnEmail.style.display = isPanitia ? 'flex' : 'none';
-      btnEmail.disabled = !isPanitia;
-      btnEmail.style.cursor = isPanitia ? 'pointer' : 'not-allowed';
-      btnEmail.style.opacity = isPanitia ? '1' : '0.65';
-    }
+    // Pastikan ulang tombol 'Cetak Berita Acara Resmi (A4)' & 'Kirim ke Email Komite' HANYA untuk Panitia Ad Hoc
+    syncPanitiaHasilActionsVisibility(user);
 
     if (!barsBox) return;
     if (!canSeeBreakdown) {

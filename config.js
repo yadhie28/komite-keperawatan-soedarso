@@ -20,10 +20,12 @@
 
     // Satu sumber kebenaran jadwal pemilihan/simulasi (Zona Waktu Asia/Jakarta, UTC+7)
     PEMILIHAN_AKTIF: true,
+    IS_SIMULASI: true,
     WAKTU_BUKA_DEFAULT: '2026-12-18T09:00:00+07:00',
     WAKTU_TUTUP_DEFAULT: '2026-12-19T09:00:00+07:00',
     JADWAL_LABEL: 'Simulasi Pemungutan Suara: 18 Desember 2026 pukul 09.00 WIB – 19 Desember 2026 pukul 09.00 WIB',
     LABEL_PEMILIHAN: 'SIMULASI PEMUNGUTAN SUARA KETUA KOMITE KEPERAWATAN (2027–2030)',
+    JADWAL_PEMUNGUTAN_RESMI_LABEL: 'Senin, 21 Desember 2026 pukul 09.00 WIB – Selasa, 22 Desember 2026 pukul 09.00 WIB',
 
     // Setel TAMPILKAN_CALON: true untuk menampilkan daftar 6 calon & video visi misi (Click-to-Play / Lazy Embed)
     TAMPILKAN_CALON: true,

@@ -2689,11 +2689,11 @@
           <div style="font-size: 0.82rem; font-weight: 700; color: #475569;">
             <i class="fa-solid fa-chart-pie" style="color: #0d5f5b;"></i> Status Partisipasi &amp; Rekapitulasi Pemilihan
           </div>
-          <div id="pemilihanPanitiaHasilActions" style="display: none; gap: 0.5rem; flex-wrap: wrap;">
-            <button type="button" id="btnCetakBeritaAcaraHasil" class="btn-primary" disabled onclick="window.PemilihanKomkep.openBeritaAcaraModal()" style="font-size: 0.8rem; padding: 6px 14px; background: #94a3b8; border: none; font-weight: 800; border-radius: 8px; display: none; align-items: center; gap: 0.4rem; cursor: not-allowed; opacity: 0.65;">
+          <div id="pemilihanPanitiaHasilActions" hidden aria-hidden="true" style="display: none !important; gap: 0.5rem; flex-wrap: wrap;">
+            <button type="button" id="btnCetakBeritaAcaraHasil" class="btn-primary" hidden aria-hidden="true" disabled onclick="window.PemilihanKomkep.openBeritaAcaraModal()" style="font-size: 0.8rem; padding: 6px 14px; background: #94a3b8; border: none; font-weight: 800; border-radius: 8px; display: none !important; align-items: center; gap: 0.4rem; cursor: not-allowed; opacity: 0.65;">
               <i class="fa-solid fa-file-signature"></i> Cetak Berita Acara Resmi (A4)
             </button>
-            <button type="button" id="btnKirimEmailHasil" class="btn-secondary" disabled onclick="window.PemilihanKomkep.sendEmailLaporan()" style="font-size: 0.8rem; padding: 6px 12px; background: #f1f5f9; color: #64748b; border: 1.5px solid #cbd5e1; font-weight: 700; border-radius: 8px; display: none; align-items: center; gap: 0.4rem; cursor: not-allowed; opacity: 0.65;">
+            <button type="button" id="btnKirimEmailHasil" class="btn-secondary" hidden aria-hidden="true" disabled onclick="window.PemilihanKomkep.sendEmailLaporan()" style="font-size: 0.8rem; padding: 6px 12px; background: #f1f5f9; color: #64748b; border: 1.5px solid #cbd5e1; font-weight: 700; border-radius: 8px; display: none !important; align-items: center; gap: 0.4rem; cursor: not-allowed; opacity: 0.65;">
               <i class="fa-solid fa-envelope"></i> Kirim ke Email Komite
             </button>
           </div>
@@ -6988,6 +6988,8 @@
           </div>
         </div>
 
+        <div id="modalVoteSimulasiNotice" style="display: none; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 0.85rem 1rem; margin-bottom: 1rem; font-size: 0.78rem; color: #78350f; line-height: 1.5;"></div>
+
         <p style="font-size: 0.78rem; color: #64748b; line-height: 1.5; text-align: center; margin-bottom: 1.25rem;">
           Apakah Anda yakin ingin memberikan suara kepada calon tersebut? Pilihan tidak dapat diubah kembali setelah disimpan.
         </p>
@@ -7179,7 +7181,9 @@
           </table>
         </div>
 
-        <p style="font-size: 0.75rem; color: #64748b; line-height: 1.5; text-align: center; margin-bottom: 1.25rem;">
+        <div id="slipSimulasiNotice" style="display: none; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: 12px; padding: 0.9rem 1rem; margin-bottom: 1rem; font-size: 0.8rem; color: #78350f; line-height: 1.5;"></div>
+
+        <p id="slipFooterNote" style="font-size: 0.75rem; color: #64748b; line-height: 1.5; text-align: center; margin-bottom: 1.25rem;">
           Simpan kartu ini sebagai bukti bahwa Anda telah berpartisipasi dalam pemungutan suara resmi Komite Keperawatan RSUD dr. Soedarso.
         </p>
 
@@ -7311,24 +7315,6 @@
           <span class="wajib-voting-countdown-pill">
             <i class="fa-regular fa-clock"></i> Sisa Waktu: <strong id="wajibVoteCountdown">--:--:--</strong>
           </span>
-        </div>
-
-        <div class="wajib-voting-icon-ring">
-          <i class="fa-solid fa-check-to-slot"></i>
-        </div>
-
-        <h2 id="wajibVotingTitle" class="wajib-voting-title">
-          Saatnya Menggunakan Hak Suara Anda!
-        </h2>
-        <p class="wajib-voting-subtitle">
-          Pemilihan Ketua Komite Keperawatan RSUD dr. Soedarso Pontianak (Periode 2027–2030)
-        </p>
-      </div>
-
-      <div class="wajib-voting-body">
-        <!-- Progress 3 Langkah Wajib -->
-        <div class="wajib-voting-steps">
-          <div class="wajib-step done">
             <span class="wajib-step-circle"><i class="fa-solid fa-check"></i></span>
             <span class="wajib-step-label">1. Login Portal</span>
           </div>
@@ -7384,13 +7370,13 @@
   </div>
 
   <!-- Scripts -->
-  <script src="config.js?v=20261216c"></script>
+  <script src="config.js?v=20261218-simulasi1"></script>
   <script src="data_pegawai_manifest.js?v=20261125b"></script>
   <script src="supabase_client.js?v=20261217-pantauan1"></script>
   <script src="logo_asset.js?v=20261124n"></script>
   <script src="data.js?v=20261211c"></script>
   <script src="app.js?v=20261216a"></script>
-  <script src="pemilihan.js?v=20261218-panitiaonly1"></script>
+  <script src="pemilihan.js?v=20261218-simulasi2"></script>
   <script src="elogbook.js?v=20261211c"></script>
 
   <!-- MODAL: KEBIJAKAN PRIVASI & PERLINDUNGAN DATA (UU PDP NO. 27/2022) -->
