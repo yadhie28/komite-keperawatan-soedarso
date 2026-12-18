@@ -906,8 +906,6 @@
     const clampedPct = Math.min(100, Math.max(0, stats.pct));
     const dashOffset = circumference * (1 - clampedPct / 100);
 
-    const liveLabel = stats.isCentral ? 'Real-Time Server Pusat' : 'Real-Time Lokal';
-    const liveCls = stats.isCentral ? '' : ' is-local';
     const spinCls = turnoutUiState.isRefreshing ? ' is-spinning' : '';
 
     const topUnitsHtml = stats.topUnits.length > 0
@@ -924,18 +922,6 @@
            Belum ada suara masuk. Sebaran unit teraktif akan tampil otomatis begitu pemilih mulai menggunakan hak suaranya.
          </div>`;
 
-    const categoriesHtml = stats.categories.map(c => `
-      <div class="komkep-cat-item">
-        <div class="komkep-cat-top">
-          <span>${escapeHtml(c.label)}</span>
-          <span class="komkep-cat-meta">${c.voted}/${c.total} (${c.pct.toFixed(1)}%)</span>
-        </div>
-        <div class="komkep-mini-track">
-          <div class="komkep-mini-fill" style="width: ${Math.min(100, c.pct)}%; background: ${c.color};"></div>
-        </div>
-      </div>
-    `).join('');
-
     const pillBtn = (key, label, count) => `
       <button type="button"
               class="komkep-turnout-pill${effectiveFilter === key ? ' is-active' : ''}"
@@ -950,12 +936,9 @@
           <div class="komkep-turnout-title">
             <i class="fa-solid fa-chart-simple" style="color: #0d9488;"></i>
             <span>Infografis Real-Time Pengguna Suara &amp; Sebaran Unit</span>
-            <span class="komkep-live-pill${liveCls}">
-              <span class="komkep-live-dot"></span> ${liveLabel}
-            </span>
           </div>
           <div class="komkep-turnout-sub">
-            Gambaran langsung jumlah pemilih yang telah menyalurkan hak suara beserta sebaran unit/ruangan tanpa menampilkan pilihan calon.
+            Gambaran jumlah pemilih yang telah menyalurkan hak suara beserta sebaran unit/ruangan.
           </div>
         </div>
         <div class="komkep-turnout-head-right">
@@ -1015,9 +998,8 @@
 
         <div class="komkep-turnout-panel">
           <div class="komkep-turnout-panel-title">
-            <i class="fa-solid fa-user-nurse" style="color: #0d9488;"></i> Partisipasi per Profesi &amp; 5 Unit Teraktif
+            <i class="fa-solid fa-ranking-star" style="color: #0d9488;"></i> 5 Unit Teraktif
           </div>
-          <div class="komkep-cat-grid">${categoriesHtml}</div>
           <div class="komkep-top-units-list">${topUnitsHtml}</div>
         </div>
       </div>
