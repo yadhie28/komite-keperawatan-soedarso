@@ -3657,40 +3657,51 @@
           </div>
 
           <div id="settingsPasswordFieldsWrap">
-            <!-- Pemberitahuan Login Pertama: Wajib Ganti Sandi & Isi Gmail Pribadi -->
+            <!-- Pemberitahuan Login Pertama: Wajib Ganti Sandi Portal & Isi Alamat Gmail Kontak -->
             <div id="settingsWajibNotice" style="display: none; background: #fffbeb; border: 1.5px solid #f59e0b; border-radius: var(--radius-md); padding: 0.9rem 1rem; margin-bottom: 1rem;">
               <div style="display: flex; gap: 0.7rem; align-items: flex-start;">
                 <i class="fa-solid fa-triangle-exclamation" style="color: #d97706; font-size: 1.2rem; margin-top: 2px;"></i>
                 <div style="font-size: 0.84rem; color: #78350f; line-height: 1.5;">
-                  <strong>Langkah wajib saat pertama kali masuk.</strong><br>
-                  Silakan (1) isi <strong>akun Gmail pribadi</strong> Anda, (2) ganti kata sandi awal Anda dengan kata sandi baru, dan (3) centang persetujuan Kebijakan Privasi. Menu lain akan terbuka setelah langkah ini selesai.
+                  <strong>Langkah wajib saat pertama kali masuk Portal:</strong><br>
+                  (1) Tulis <strong>alamat Gmail kontak</strong> Anda saja (<strong>tanpa</strong> password Gmail), (2) ganti kata sandi awal <strong>Portal Komite</strong> (<code>soedarso2026</code>) dengan kata sandi baru khusus Portal, lalu (3) centang persetujuan Kebijakan Privasi.
                 </div>
               </div>
             </div>
 
-            <!-- Gmail Pribadi: media komunikasi Pengurus Komite <-> Perawat/Bidan -->
-            <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.15rem; margin-bottom: 1.25rem;">
-              <h4 style="font-size: 0.88rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.5rem; display: flex; align-items: center; gap: 0.4rem;">
-                <i class="fa-brands fa-google" style="color: #ea4335;"></i> Akun Gmail Pribadi (Media Komunikasi)
+            <!-- Bagian 1: Alamat Email Kontak (Hanya alamat email, bukan login Google) -->
+            <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.15rem; margin-bottom: 1.15rem;">
+              <h4 style="font-size: 0.88rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.45rem; display: flex; align-items: center; gap: 0.45rem;">
+                <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: #0d5f5b; color: #fff; font-size: 0.75rem; font-weight: 800;">1</span>
+                <span>Alamat Gmail Kontak <span style="font-weight: 600; color: var(--text-muted);">(Hanya Alamat Email)</span></span>
               </h4>
-              <div style="font-size: 0.76rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 0.65rem;">
-                Gmail ini dipakai untuk komunikasi antara Pengurus Komite Keperawatan dan perawat/bidan (undangan, hasil kredensial, notifikasi penggantian kata sandi otomatis, serta pemulihan jika lupa kata sandi).
+              <div style="font-size: 0.77rem; color: var(--text-muted); line-height: 1.45; margin-bottom: 0.65rem;">
+                Dipakai untuk mengirim notifikasi kredensial dan pemulihan jika lupa sandi Portal.
+                <strong style="color: #065f46;">Portal ini tidak pernah meminta password Gmail Anda.</strong>
               </div>
               <div class="form-group" style="margin-bottom: 0;">
-                <label class="form-label" style="font-size: 0.8rem;">Alamat Gmail <span class="req">*</span></label>
+                <label class="form-label" style="font-size: 0.8rem;">Alamat Gmail Aktif <span class="req">*</span></label>
                 <input type="email" class="form-input" id="settingsGmailPribadi" placeholder="contoh: namaanda@gmail.com" autocomplete="email">
               </div>
             </div>
 
-            <div style="background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 1.15rem; margin-bottom: 1.25rem;">
-              <h4 style="font-size: 0.88rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.85rem; display: flex; align-items: center; gap: 0.4rem;">
-                <i class="fa-solid fa-shield-halved" style="color: var(--primary-600);"></i> Perbarui Kata Sandi Akun
+            <!-- Bagian 2: Kata Sandi Khusus Portal Komite Keperawatan -->
+            <div style="background: var(--bg-surface); border: 1.5px solid #99f6e4; border-radius: var(--radius-md); padding: 1.15rem; margin-bottom: 1.25rem;">
+              <h4 style="font-size: 0.88rem; font-weight: 800; color: var(--text-main); margin-bottom: 0.55rem; display: flex; align-items: center; gap: 0.45rem;">
+                <span style="display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 999px; background: #0d5f5b; color: #fff; font-size: 0.75rem; font-weight: 800;">2</span>
+                <span>Kata Sandi Khusus Portal Komite Keperawatan</span>
               </h4>
 
+              <div style="background: #ecfdf5; border: 1px solid #a7f3d0; border-radius: 8px; padding: 0.65rem 0.85rem; margin-bottom: 0.9rem; font-size: 0.78rem; color: #065f46; line-height: 1.45; display: flex; gap: 0.55rem; align-items: flex-start;">
+                <i class="fa-solid fa-shield-halved" style="color: #059669; margin-top: 2px;"></i>
+                <div>
+                  <strong>Bukan password Gmail/email pribadi Anda.</strong> Buat kata sandi baru yang berbeda khusus untuk masuk ke Portal Komite Keperawatan RSUD dr. Soedarso (mengganti sandi bawaan <code>soedarso2026</code>).
+                </div>
+              </div>
+
               <div class="form-group" style="margin-bottom: 0.85rem;">
-                <label class="form-label" style="font-size: 0.8rem;">Kata Sandi Saat Ini / Default</label>
+                <label class="form-label" style="font-size: 0.8rem;">Kata Sandi Portal Saat Ini <span style="font-weight: 500; color: var(--text-muted);">(sandi awal: <code>soedarso2026</code>)</span></label>
                 <div class="input-with-toggle">
-                  <input type="password" class="form-input" id="settingsCurrentPass" placeholder="Masukkan sandi saat ini">
+                  <input type="password" class="form-input" id="settingsCurrentPass" placeholder="Masukkan sandi Portal saat ini (mis. soedarso2026)" autocomplete="off">
                   <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('settingsCurrentPass')" title="Lihat/Sembunyikan Sandi">
                     <i class="fa-solid fa-eye"></i>
                   </button>
@@ -3699,9 +3710,9 @@
 
               <div class="form-grid-2" style="margin-bottom: 0.85rem;">
                 <div class="form-group">
-                  <label class="form-label" style="font-size: 0.8rem;">Kata Sandi Baru <span class="req">*</span></label>
+                  <label class="form-label" style="font-size: 0.8rem;">Kata Sandi Baru Portal Komite <span class="req">*</span></label>
                   <div class="input-with-toggle">
-                    <input type="password" class="form-input" id="settingsNewPass" placeholder="Min. 8 karakter, huruf & angka" oninput="checkPasswordStrength(this.value)">
+                    <input type="password" class="form-input" id="settingsNewPass" placeholder="Buat sandi baru khusus Portal (min. 8 karakter)" autocomplete="new-password" oninput="checkPasswordStrength(this.value)">
                     <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('settingsNewPass')" title="Lihat/Sembunyikan Sandi">
                       <i class="fa-solid fa-eye"></i>
                     </button>
@@ -3715,9 +3726,9 @@
                 </div>
 
                 <div class="form-group">
-                  <label class="form-label" style="font-size: 0.8rem;">Konfirmasi Sandi Baru <span class="req">*</span></label>
+                  <label class="form-label" style="font-size: 0.8rem;">Ulangi Kata Sandi Baru Portal <span class="req">*</span></label>
                   <div class="input-with-toggle">
-                    <input type="password" class="form-input" id="settingsConfirmPass" placeholder="Ulangi kata sandi baru">
+                    <input type="password" class="form-input" id="settingsConfirmPass" placeholder="Ketik ulang sandi baru Portal" autocomplete="new-password">
                     <button type="button" class="btn-toggle-eye" onclick="togglePasswordVisibility('settingsConfirmPass')" title="Lihat/Sembunyikan Sandi">
                       <i class="fa-solid fa-eye"></i>
                     </button>
@@ -3733,7 +3744,7 @@
               </div>
               <div style="display: flex; justify-content: flex-end; margin-top: 1rem;">
                 <button type="button" class="btn-primary" onclick="simpanPengaturanPassword()" style="font-size: 0.85rem; padding: 0.55rem 1.25rem;">
-                  <i class="fa-solid fa-floppy-disk"></i> Simpan Gmail &amp; Kata Sandi
+                  <i class="fa-solid fa-floppy-disk"></i> Simpan Pengaturan Akun Portal
                 </button>
               </div>
             </div>
