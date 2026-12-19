@@ -14,7 +14,7 @@
 (function () {
   'use strict';
 
-  const SIMULATION_ELECTION_ID = 'e1ec7100-2026-1124-0000-000000000002';
+  const SIMULATION_ELECTION_ID = (window.KOMKEP_CONFIG && window.KOMKEP_CONFIG.ELECTION_ID) || 'e1ec7100-2026-1221-0000-202720300001';
 
   const DEFAULT_GRADIENTS = [
     'linear-gradient(135deg, #0d5f5b 0%, #0f766e 100%)',
@@ -58,7 +58,7 @@
     const cfg = window.KOMKEP_CONFIG || {};
     const shouldShow = Boolean(cfg.TAMPILKAN_CALON || cfg.PEMILIHAN_AKTIF);
     if (!shouldShow || !Array.isArray(cfg.CALON_RESMI)) return [];
-    return cfg.CALON_RESMI
+    const list = cfg.CALON_RESMI
       .filter(c => c && (String(c.name || '').trim() !== '' || cfg.TAMPILKAN_CALON))
       .map((c, idx) => {
         const rawNum = Number(c.number);
@@ -77,6 +77,10 @@
           badgeColor: c.badgeColor || DEFAULT_BADGE_COLORS[idx % DEFAULT_BADGE_COLORS.length]
         };
       });
+    if (list.length > 0 && list.every(hasBallotNumber)) {
+      list.sort((a, b) => a.number - b.number);
+    }
+    return list;
   }
 
   const CANDIDATES_RESMI = getConfiguredCandidates();

@@ -20,8 +20,8 @@ var TAB_SUARA     = 'SUARA';
 var TAB_AKUN      = 'AKUN';
 var TAB_AKTIVITAS = 'AKTIVITAS';
 var DEFAULT_PASS_HASH = 'b3b21041d6775add44aa44c10820f6623254e5192e485bd4cb9614428a2bac59';
-var WAKTU_BUKA  = '2026-12-18T09:00:00+07:00';
-var WAKTU_TUTUP = '2026-12-19T09:00:00+07:00';
+var WAKTU_BUKA  = '2026-12-21T09:00:00+07:00';
+var WAKTU_TUTUP = '2026-12-22T09:00:00+07:00';
 var CALON_SAH   = ['calon-01', 'calon-02', 'calon-03', 'calon-04', 'calon-05', 'calon-06', 'cand-1', 'cand-2', 'cand-3', 'cand-abstain'];
 var SALT_PEPPER = 'rsds_soedarso_salt_2026';
 var EMAIL_KOMITE = 'komitekeperawatanrsds2023@gmail.com';
@@ -207,7 +207,7 @@ function makeReceiptCode_() {
 function doGet() {
   return jsonOut_({
     ok: true,
-    layanan: 'E-Voting Simulasi Tahap 2 Komite Keperawatan RSUD dr. Soedarso',
+    layanan: 'E-Voting Resmi Pemilihan Ketua Komite Keperawatan RSUD dr. Soedarso (2027–2030)',
     waktu_server: new Date().toISOString()
   });
 }
@@ -280,10 +280,10 @@ function handlePilih_(body) {
     var start = new Date(WAKTU_BUKA);
     var end = new Date(WAKTU_TUTUP);
     if (now < start) {
-      return jsonOut_({ ok: false, kode: 'SCHEDULE_CLOSED', pesan: 'Bilik suara simulasi baru dibuka pada 18 Desember 2026 pukul 09.00 WIB.' });
+      return jsonOut_({ ok: false, kode: 'SCHEDULE_CLOSED', pesan: 'Bilik suara resmi baru dibuka pada Senin, 21 Desember 2026 pukul 09.00 WIB.' });
     }
     if (now >= end) {
-      return jsonOut_({ ok: false, kode: 'SCHEDULE_CLOSED', pesan: 'Simulasi pemungutan suara telah ditutup pada 19 Desember 2026 pukul 09.00 WIB.' });
+      return jsonOut_({ ok: false, kode: 'SCHEDULE_CLOSED', pesan: 'Pemungutan suara resmi telah ditutup pada Selasa, 22 Desember 2026 pukul 09.00 WIB.' });
     }
 
     var nip = normalizeId_(body.nip);
@@ -299,7 +299,7 @@ function handlePilih_(body) {
         return jsonOut_({
           ok: false,
           kode: 'ALREADY_VOTED',
-          pesan: 'Akun ini sudah menggunakan hak suara pada Simulasi Tahap 2.',
+          pesan: 'Akun ini sudah menggunakan hak suara pada Pemilihan Ketua Komite Keperawatan Periode 2027–2030.',
           receipt: {
             kode_bukti: String(rows[i][1] || ''),
             waktu_iso: String(rows[i][2] || ''),

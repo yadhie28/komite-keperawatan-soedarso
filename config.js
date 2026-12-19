@@ -18,25 +18,27 @@
     // Isi dengan URL /exec hasil deploy google_apps_script_pensiun_pengurus.js (kosongkan jika belum dideploy).
     GAS_PENSIUN_URL: 'https://script.google.com/macros/s/AKfycbzDGTzvHbHute9qIEmXQsbKgrEvDI69fOIATs0_xBovlpgZpR8iBc73tEDUItmwk9hs/exec',
 
-    // Satu sumber kebenaran jadwal pemilihan/simulasi (Zona Waktu Asia/Jakarta, UTC+7)
+    // Satu sumber kebenaran jadwal pemilihan resmi (Zona Waktu Asia/Jakarta, UTC+7)
     PEMILIHAN_AKTIF: true,
-    IS_SIMULASI: true,
-    WAKTU_BUKA_DEFAULT: '2026-12-18T09:00:00+07:00',
-    WAKTU_TUTUP_DEFAULT: '2026-12-19T09:00:00+07:00',
-    JADWAL_LABEL: 'Simulasi Pemungutan Suara: 18 Desember 2026 pukul 09.00 WIB – 19 Desember 2026 pukul 09.00 WIB',
-    LABEL_PEMILIHAN: 'SIMULASI PEMUNGUTAN SUARA KETUA KOMITE KEPERAWATAN (2027–2030)',
+    IS_SIMULASI: false,
+    ELECTION_ID: 'e1ec7100-2026-1221-0000-202720300001',
+    WAKTU_BUKA_DEFAULT: '2026-12-21T09:00:00+07:00',
+    WAKTU_TUTUP_DEFAULT: '2026-12-22T09:00:00+07:00',
+    JADWAL_LABEL: 'Pemungutan Suara Resmi: Senin, 21 Desember 2026 pukul 09.00 WIB – Selasa, 22 Desember 2026 pukul 09.00 WIB',
+    LABEL_PEMILIHAN: 'PEMUNGUTAN SUARA RESMI KETUA KOMITE KEPERAWATAN (2027–2030)',
     JADWAL_PEMUNGUTAN_RESMI_LABEL: 'Senin, 21 Desember 2026 pukul 09.00 WIB – Selasa, 22 Desember 2026 pukul 09.00 WIB',
 
     // Setel TAMPILKAN_CALON: true untuk menampilkan daftar 6 calon & video visi misi (Click-to-Play / Lazy Embed)
     TAMPILKAN_CALON: true,
 
     // Daftar 6 Calon Ketua Komite Keperawatan yang bersedia
-    // Catatan: number masih null karena nomor urut belum ditetapkan panitia (isi angka 1..6 setelah pengundian).
+    // Nomor urut 01-06 ditetapkan berdasarkan Berita Acara Pengundian Nomor Urut (14 Desember 2026)
+    // Hash Audit SHA-256: a56e934cc0886eff8bd73a0e3ffca866253ba954bf8f45935e281eddae72080f
     // Teks visi/misi dihapus dari kartu profil dan digantikan CV resmi (bagian Daftar Riwayat Hidup saja).
     CALON_RESMI: [
       {
         id: 'calon-01',
-        number: null,
+        number: 4,
         name: 'Alfonsus Agus Ainaro Simamora, S.Kep., Ners, M.H.',
         nip: '199308012020121021',
         unit: 'HCU Umum',
@@ -92,7 +94,7 @@
       },
       {
         id: 'calon-02',
-        number: null,
+        number: 5,
         name: 'Ns. Febianty Dwi Kozanti, S.Kep.',
         nip: '198902112014022002',
         unit: 'Kerapu',
@@ -135,7 +137,7 @@
       },
       {
         id: 'calon-03',
-        number: null,
+        number: 3,
         name: 'Ns. Nurmila Sari, S.Kep., M.Kep.',
         nip: '198004012006042025',
         unit: 'Poli Perawatan Luka dan Stoma',
@@ -186,7 +188,7 @@
       },
       {
         id: 'calon-04',
-        number: null,
+        number: 6,
         name: 'Randy Pratama, S.Kep., Ners',
         nip: '199301292023211007',
         unit: 'HCU Umum',
@@ -225,7 +227,7 @@
       },
       {
         id: 'calon-05',
-        number: null,
+        number: 2,
         name: 'Sugi Ujiana, S.Kep., Ners, M.Kep.',
         nip: '197306161996032003',
         unit: 'MPP / Instalasi Rawat Inap',
@@ -272,7 +274,7 @@
       },
       {
         id: 'calon-06',
-        number: null,
+        number: 1,
         name: 'Wisnu Kartika Sari, S.Kep., Ners',
         nip: '198206282015022001',
         unit: 'ICU',
