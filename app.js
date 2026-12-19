@@ -702,11 +702,6 @@ function openAccountSettingsModal(isMandatory = false) {
     : '');
   const gmailInput = document.getElementById('settingsGmailPribadi');
   if (gmailInput) gmailInput.value = savedGmail || '';
-  const gmailLink = document.getElementById('settingsGmailKomiteLink');
-  if (gmailLink && u.name) {
-    const subj = encodeURIComponent(`Komunikasi Komite Keperawatan - ${u.name} (${u.nip || '-'})`);
-    gmailLink.href = `https://mail.google.com/mail/?view=cm&fs=1&to=komitekeperawatanrsds2023@gmail.com&su=${subj}`;
-  }
 
   // Header identity elements
   const avatarEl = document.getElementById('settingsUserAvatar');
