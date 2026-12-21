@@ -23,6 +23,11 @@ var DEFAULT_PASS_HASH = 'b3b21041d6775add44aa44c10820f6623254e5192e485bd4cb96144
 var WAKTU_BUKA  = '2026-12-21T09:00:00+07:00';
 var WAKTU_TUTUP = '2026-12-22T09:00:00+07:00';
 var CALON_SAH   = ['calon-01', 'calon-02', 'calon-03', 'calon-04', 'calon-05', 'calon-06', 'cand-1', 'cand-2', 'cand-3', 'cand-abstain'];
+var CALON_RESMI_IDS = ['calon-01', 'calon-02', 'calon-03', 'calon-04', 'calon-05', 'calon-06'];
+var ANON_SNAPSHOT_BATCH = 25;
+var ANON_SNAPSHOT_MIN_BATCH_TIME = 5;
+var ANON_SNAPSHOT_MAX_AGE_MS = 60 * 60 * 1000;
+var PROP_ANON_SNAPSHOT = 'KOMKEP_ANON_RANK_SNAPSHOT_V1';
 var SALT_PEPPER = 'rsds_soedarso_salt_2026';
 var EMAIL_KOMITE = 'komitekeperawatanrsds2023@gmail.com';
 var PORTAL_URL   = 'https://yadhie28.github.io/komite-keperawatan-soedarso/';
@@ -220,6 +225,9 @@ function doPost(e) {
     if (aksi === 'rekap') {
       return handleRekap_();
     }
+    if (aksi === 'rekap_pantauan_publik') {
+      return handleRekapPantauanPublik_();
+    }
     if (aksi === 'cek_pemilih') {
       return handleCekPemilih_(body);
     }
@@ -382,6 +390,111 @@ function handleRekap_() {
     voters_map: votersMap,
     rekap_kandidat: rekap,
     waktu_server: new Date().toISOString()
+  });
+}
+
+/**
+ * Rekap khusus halaman pantauan publik (pantau.html):
+ * - TIDAK mengirim candidate_id maupun kode_bukti pemilih.
+ * - Peringkat anonim menggunakan snapshot berkala (diperbarui hanya tiap kelipatan
+ *   ANON_SNAPSHOT_BATCH suara baru, atau tiap 60 menit jika minimal 5 suara baru masuk,
+ *   atau setelah pemungutan suara ditutup) sehingga 1 suara baru tidak langsung menggeser tampilan.
+ * - Hanya mengirim persentase bulat (tanpa angka suara eksak per baris).
+ */
+function handleRekapPantauanPublik_() {
+  var sheets = getOrCreateSheets_();
+  var pRows = sheets.pemilih.getDataRange().getValues();
+  var sRows = sheets.suara.getDataRange().getValues();
+
+  var votersMap = {};
+  for (var i = 1; i < pRows.length; i++) {
+    var nip = normalizeId_(pRows[i][0]);
+    if (nip) votersMap[nip] = 1;
+  }
+  var totalVoted = Object.keys(votersMap).length;
+
+  var counts = {};
+  for (var j = 1; j < sRows.length; j++) {
+    var cid = String(sRows[j][1] || '').trim();
+    if (cid) counts[cid] = (counts[cid] || 0) + 1;
+  }
+
+  // Ambil HANYA angka terurut dari 6 calon resmi, langsung buang seluruh candidate_id
+  var sortedCounts = CALON_RESMI_IDS.map(function (cid) {
+    return counts[cid] || 0;
+  }).sort(function (a, b) {
+    return b - a;
+  });
+  var liveTotal = sortedCounts.reduce(function (acc, v) { return acc + v; }, 0);
+
+  var nowMs = Date.now();
+  var tutupMs = new Date(WAKTU_TUTUP).getTime();
+  var isClosed = !isNaN(tutupMs) && nowMs >= tutupMs;
+
+  var props = PropertiesService.getScriptProperties();
+  var snap = null;
+  try {
+    var rawSnap = props.getProperty(PROP_ANON_SNAPSHOT);
+    if (rawSnap) snap = JSON.parse(rawSnap);
+  } catch (_) {
+    snap = null;
+  }
+
+  var needRefresh = false;
+  if (!snap || !Array.isArray(snap.counts) || snap.counts.length !== CALON_RESMI_IDS.length) {
+    needRefresh = true;
+  } else if (liveTotal < (Number(snap.total_votes) || 0)) {
+    needRefresh = true;
+  } else if (isClosed && liveTotal !== (Number(snap.total_votes) || 0)) {
+    needRefresh = true;
+  } else {
+    var diffVotes = liveTotal - (Number(snap.total_votes) || 0);
+    var ageMs = nowMs - (Number(snap.updated_ms) || 0);
+    if (diffVotes >= ANON_SNAPSHOT_BATCH) {
+      needRefresh = true;
+    } else if (ageMs >= ANON_SNAPSHOT_MAX_AGE_MS && diffVotes >= ANON_SNAPSHOT_MIN_BATCH_TIME) {
+      needRefresh = true;
+    }
+  }
+
+  if (needRefresh) {
+    snap = {
+      total_votes: liveTotal,
+      counts: sortedCounts,
+      updated_iso: new Date(nowMs).toISOString(),
+      updated_ms: nowMs
+    };
+    try {
+      props.setProperty(PROP_ANON_SNAPSHOT, JSON.stringify(snap));
+    } catch (_) {}
+  }
+
+  var snapTotal = Number(snap.total_votes) || 0;
+  var peringkat = [];
+  for (var k = 0; k < snap.counts.length; k++) {
+    var v = Number(snap.counts[k]) || 0;
+    var rank = (k > 0 && v === Number(snap.counts[k - 1])) ? peringkat[k - 1].rank : (k + 1);
+    var pctBulat = snapTotal > 0 ? Math.round((v / snapTotal) * 100) : 0;
+    peringkat.push({
+      rank: rank,
+      pct_bulat: pctBulat
+    });
+  }
+
+  return jsonOut_({
+    ok: true,
+    total_voted: totalVoted,
+    voters_map: votersMap,
+    peringkat_anonim_snapshot: {
+      total_suara_snapshot: snapTotal,
+      diperbarui_iso: snap.updated_iso,
+      batch_suara: ANON_SNAPSHOT_BATCH,
+      min_suara_berkala: ANON_SNAPSHOT_MIN_BATCH_TIME,
+      interval_menit: Math.round(ANON_SNAPSHOT_MAX_AGE_MS / 60000),
+      final: isClosed,
+      peringkat: peringkat
+    },
+    waktu_server: new Date(nowMs).toISOString()
   });
 }
 

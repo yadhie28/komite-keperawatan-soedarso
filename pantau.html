@@ -765,6 +765,94 @@
       background: var(--emerald);
     }
 
+    /* Anonymous Candidate Ranking (seragam tanpa warna/identitas pembeda) */
+    .anon-rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .anon-rank-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      background: var(--surface-soft);
+    }
+
+    .anon-rank-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+      margin-bottom: 7px;
+      flex-wrap: wrap;
+    }
+
+    .anon-rank-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .anon-rank-pos {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .anon-rank-mask {
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .anon-rank-val {
+      font-size: 0.84rem;
+      font-weight: 800;
+      color: var(--text);
+      white-space: nowrap;
+    }
+
+    .anon-rank-bar {
+      height: 8px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .anon-rank-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: #475569;
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .anon-rank-note {
+      margin-top: 12px;
+      font-size: 0.75rem;
+      color: var(--text-soft);
+      line-height: 1.5;
+    }
+
+    .anon-rank-notice {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: var(--radius-md);
+      background: var(--amber-soft);
+      border: 1px solid var(--amber-border);
+      color: #92400e;
+      font-size: 0.8rem;
+      line-height: 1.5;
+    }
+
+    .anon-rank-notice strong {
+      font-weight: 700;
+    }
+
     .empty-state {
       grid-column: 1 / -1;
       text-align: center;
@@ -856,8 +944,9 @@
 
       <div class="hero-copy">
         <h1>Pantauan Publik Partisipasi DPT</h1>
-        <p>Pemilihan Ketua Komite Keperawatan Periode 2027–2030. Halaman ini hanya memuat agregat jumlah pemilih yang
-          sudah menggunakan suara dan sebaran per unit/ruangan.</p>
+        <p>Pemilihan Ketua Komite Keperawatan Periode 2027–2030. Halaman ini memuat agregat jumlah pemilih yang sudah
+          menggunakan suara, sebaran per unit/ruangan, dan peringkat perolehan suara secara anonim tanpa identitas
+          calon.</p>
       </div>
 
       <div class="schedule-bar">
@@ -952,6 +1041,24 @@
       </div>
     </section>
 
+    <!-- Peringkat Perolehan Suara Anonim (Tanpa Identitas Calon) -->
+    <section class="card" id="anonRankSection" aria-label="Peringkat perolehan suara anonim">
+      <div class="card-header" style="margin-bottom:12px;">
+        <div>
+          <h2 class="card-title">Peringkat Perolehan Suara Sementara (Anonim)</h2>
+          <p class="card-subtitle" id="anonRankSubtitle">Diurutkan dari suara terbanyak ke terendah tanpa nomor urut,
+            nama, unit, atau warna pembeda calon.</p>
+        </div>
+      </div>
+      <div class="anon-rank-list" id="anonRankList">
+        <div class="empty-state">Sedang memuat peringkat perolehan suara...</div>
+      </div>
+      <div class="anon-rank-notice" role="note">
+        <strong>Informasi:</strong> Identitas calon akan terlihat secara terbuka setelah waktu pemungutan suara selesai
+        (Selasa, 22 Desember 2026 pukul 09.00 WIB).
+      </div>
+    </section>
+
     <!-- Bagikan via WhatsApp -->
     <section class="share-strip" aria-label="Bagikan tautan pantauan">
       <div class="share-text">
@@ -1004,8 +1111,8 @@
   </main>
 
   <footer class="footer">
-    Halaman publik ini tidak menampilkan identitas pemilih perorangan (NIP/NIK/nama/kode bukti) maupun rincian perolehan
-    suara masing-masing calon.
+    Halaman publik ini tidak menampilkan identitas pemilih perorangan (NIP/NIK/nama/kode bukti) maupun identitas calon
+    (nomor urut, nama, unit, atau warna pembeda).
     <br />
     Data bersumber langsung dari Server Pusat E-Voting Panitia Pemilihan Ketua Komite Keperawatan RSUD dr. Soedarso
     Pontianak.
@@ -1184,6 +1291,86 @@
           .sort((a, b) => (b.voted - a.voted) || (b.pct - a.pct) || a.unit.localeCompare(b.unit, 'id'))
           .slice(0, 5);
 
+        // Gunakan snapshot peringkat anonim dari server (rekap_pantauan_publik).
+        // Jika server belum dideploy dengan aksi baru, gunakan fallback batch-snapshot lokal (kelipatan 25 suara / 60 mnt min 5 suara).
+        let anonSnapshot = null;
+        if (apiData && apiData.peringkat_anonim_snapshot && Array.isArray(apiData.peringkat_anonim_snapshot.peringkat)) {
+          anonSnapshot = apiData.peringkat_anonim_snapshot;
+        } else {
+          const officialIds = (Array.isArray(cfg.CALON_RESMI) && cfg.CALON_RESMI.length > 0)
+            ? cfg.CALON_RESMI.map((c) => String(c && c.id ? c.id : '').trim()).filter(Boolean)
+            : ['calon-01', 'calon-02', 'calon-03', 'calon-04', 'calon-05', 'calon-06'];
+          const countById = new Map();
+          const rawRekap = Array.isArray(apiData && apiData.rekap_kandidat) ? apiData.rekap_kandidat : [];
+          rawRekap.forEach((row) => {
+            const cid = String(row && row.candidate_id ? row.candidate_id : '').trim();
+            if (cid && officialIds.includes(cid)) {
+              countById.set(cid, Math.max(0, Number(row.votes) || 0));
+            }
+          });
+          const sortedCounts = officialIds
+            .map((cid) => countById.get(cid) || 0)
+            .sort((a, b) => b - a);
+          const liveTotal = sortedCounts.reduce((acc, v) => acc + v, 0);
+
+          const SNAP_KEY = 'KOMKEP_PANTAU_ANON_SNAPSHOT_V1';
+          const BATCH_SIZE = 25;
+          const MIN_BATCH_TIME = 5;
+          const MAX_AGE_MS = 60 * 60 * 1000;
+          const nowMs = Date.now();
+          const isClosed = nowMs >= WAKTU_TUTUP.getTime();
+          let snap = null;
+          try {
+            const rawLocal = localStorage.getItem(SNAP_KEY);
+            if (rawLocal) snap = JSON.parse(rawLocal);
+          } catch (_) {
+            snap = null;
+          }
+
+          let needRefresh = false;
+          if (!snap || !Array.isArray(snap.counts) || snap.counts.length !== officialIds.length) {
+            needRefresh = true;
+          } else if (liveTotal < (Number(snap.total_votes) || 0)) {
+            needRefresh = true;
+          } else if (isClosed && liveTotal !== (Number(snap.total_votes) || 0)) {
+            needRefresh = true;
+          } else {
+            const diffVotes = liveTotal - (Number(snap.total_votes) || 0);
+            const ageMs = nowMs - (Number(snap.updated_ms) || 0);
+            if (diffVotes >= BATCH_SIZE || (ageMs >= MAX_AGE_MS && diffVotes >= MIN_BATCH_TIME)) {
+              needRefresh = true;
+            }
+          }
+
+          if (needRefresh) {
+            snap = {
+              total_votes: liveTotal,
+              counts: sortedCounts,
+              updated_iso: new Date(nowMs).toISOString(),
+              updated_ms: nowMs
+            };
+            try { localStorage.setItem(SNAP_KEY, JSON.stringify(snap)); } catch (_) {}
+          }
+
+          const snapTotal = Number(snap.total_votes) || 0;
+          const peringkat = [];
+          snap.counts.forEach((v, idx) => {
+            const rank = (idx > 0 && v === snap.counts[idx - 1]) ? peringkat[idx - 1].rank : (idx + 1);
+            const pctBulat = snapTotal > 0 ? Math.round((v / snapTotal) * 100) : 0;
+            peringkat.push({ rank, pct_bulat: pctBulat });
+          });
+
+          anonSnapshot = {
+            total_suara_snapshot: snapTotal,
+            diperbarui_iso: snap.updated_iso,
+            batch_suara: BATCH_SIZE,
+            min_suara_berkala: MIN_BATCH_TIME,
+            interval_menit: 60,
+            final: isClosed,
+            peringkat
+          };
+        }
+
         return {
           totalDpt,
           totalVoted,
@@ -1197,7 +1384,8 @@
           activeUnitsCount: activeUnits.length,
           fullUnitsCount: fullUnits.length,
           zeroUnitsCount: zeroUnits.length,
-          topUnits
+          topUnits,
+          anonSnapshot
         };
       }
 
@@ -1226,6 +1414,45 @@
           qBadge.className = 'badge badge-pending tabular';
           qBadge.textContent = `Kurang ${stats.quorumNeeded.toLocaleString('id-ID')} suara lagi`;
           qFill.className = 'progress-fill is-amber';
+        }
+
+        // Peringkat Perolehan Suara Anonim (snapshot berkala & persentase bulat, tanpa identitas calon)
+        const anonList = el('anonRankList');
+        const anonSub = el('anonRankSubtitle');
+        const snap = stats.anonSnapshot;
+        if (anonList && snap && Array.isArray(snap.peringkat)) {
+          if ((Number(snap.total_suara_snapshot) || 0) <= 0) {
+            anonSub.textContent = 'Belum ada suara masuk pada kotak suara.';
+            anonList.innerHTML = '<div class="empty-state">Belum ada perolehan suara yang masuk.</div>';
+          } else {
+            const snapTime = snap.diperbarui_iso ? formatWib(snap.diperbarui_iso) : '-';
+            const batchInfo = snap.final
+              ? 'Snapshot akhir setelah pemungutan ditutup'
+              : `Diperbarui berkala tiap kelipatan ${snap.batch_suara || 25} suara baru (atau tiap ${snap.interval_menit || 60} menit min. ${snap.min_suara_berkala || 5} suara)`;
+            anonSub.textContent = `Snapshot terakhir: ${snapTime} · ${batchInfo}.`;
+            const countRankFreq = {};
+            snap.peringkat.forEach((r) => {
+              countRankFreq[r.rank] = (countRankFreq[r.rank] || 0) + 1;
+            });
+            anonList.innerHTML = snap.peringkat.map((item) => {
+              const tieLabel = countRankFreq[item.rank] > 1 ? ' · Seri' : '';
+              const pctVal = Math.min(100, Math.max(0, Number(item.pct_bulat) || 0));
+              return `
+                <div class="anon-rank-row">
+                  <div class="anon-rank-top">
+                    <div class="anon-rank-left">
+                      <span class="anon-rank-pos tabular">Peringkat #${item.rank}${tieLabel}</span>
+                      <span class="anon-rank-mask">Identitas Dirahasiakan</span>
+                    </div>
+                    <div class="anon-rank-val tabular">~${pctVal}%</div>
+                  </div>
+                  <div class="anon-rank-bar">
+                    <div class="anon-rank-bar-fill" style="width:${pctVal}%;"></div>
+                  </div>
+                </div>
+              `;
+            }).join('');
+          }
         }
 
         // Top 5 Units
@@ -1330,15 +1557,26 @@
             throw new Error('URL Server Pusat belum dikonfigurasi.');
           }
 
-          const res = await fetch(GAS_URL, {
+          let res = await fetch(GAS_URL, {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-            body: JSON.stringify({ aksi: 'rekap' }),
+            body: JSON.stringify({ aksi: 'rekap_pantauan_publik' }),
             cache: 'no-store'
           });
 
           if (!res.ok) throw new Error('HTTP ' + res.status);
-          const data = await res.json();
+          let data = await res.json();
+          // Fallback otomatis jika Apps Script belum dideploy ulang dengan aksi rekap_pantauan_publik
+          if (!data || (!data.ok && /tidak dikenal/i.test(String(data.pesan || '')))) {
+            res = await fetch(GAS_URL, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify({ aksi: 'rekap' }),
+              cache: 'no-store'
+            });
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            data = await res.json();
+          }
           if (!data || !data.ok) throw new Error(data?.pesan || 'Respons server tidak valid.');
 
           const stats = aggregateTurnout(data);
@@ -1388,7 +1626,7 @@
           'Masuk bilik suara E-Voting:',
           EVOTING_URL,
           '',
-          '_Catatan: Halaman pantauan ini tidak menampilkan identitas pemilih maupun perolehan suara calon._'
+          '_Catatan: Halaman pantauan ini tidak menampilkan identitas pemilih maupun identitas calon._'
         ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('\n');
       }
 
