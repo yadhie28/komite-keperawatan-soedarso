@@ -1,0 +1,1444 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pantauan Partisipasi DPT — E-Voting Komite Keperawatan RSUD dr. Soedarso</title>
+  <meta name="description" content="Pantauan publik jumlah DPT yang telah menggunakan hak suara pada Pemilihan Ketua Komite Keperawatan RSUD dr. Soedarso Periode 2027–2030. Tanpa menampilkan pilihan calon maupun identitas pemilih." />
+  <meta name="theme-color" content="#0f766e" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="id_ID" />
+  <meta property="og:url" content="https://yadhie28.github.io/komite-keperawatan-soedarso/pantau.html" />
+  <meta property="og:title" content="Pantauan Partisipasi DPT — E-Voting Komite Keperawatan 2027–2030" />
+  <meta property="og:description" content="Pantau langsung jumlah pemilih (DPT) yang telah menggunakan suara, status kuorum, dan partisipasi per unit/ruangan RSUD dr. Soedarso. Bebas identitas & tanpa perolehan suara calon." />
+  <meta property="og:image" content="https://yadhie28.github.io/komite-keperawatan-soedarso/hero_banner.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Pantauan Partisipasi DPT — E-Voting Komite Keperawatan 2027–2030" />
+  <meta name="twitter:description" content="Rekap jumlah DPT yang telah menggunakan hak suara secara terbuka dan aman (asas LUBER & JURDIL)." />
+  <meta name="twitter:image" content="https://yadhie28.github.io/komite-keperawatan-soedarso/hero_banner.jpg" />
+
+  <link rel="icon" type="image/png" href="./logo_komite_256.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --text-soft: #64748b;
+      --teal: #0d9488;
+      --teal-dark: #0f766e;
+      --teal-deep: #115e59;
+      --teal-soft: #f0fdfa;
+      --teal-border: #99f6e4;
+      --amber: #d97706;
+      --amber-soft: #fffbeb;
+      --amber-border: #fde68a;
+      --emerald: #059669;
+      --emerald-soft: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --rose: #be123c;
+      --rose-soft: #fff1f2;
+      --rose-border: #fecdd3;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased;
+      line-height: 1.5;
+    }
+
+    .tabular {
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #115e59 58%, #0d9488 100%);
+      color: #ffffff;
+      padding: 20px 16px 28px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .topbar::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 85% 15%, rgba(255, 255, 255, 0.14), transparent 45%);
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, 0.94);
+      padding: 5px 8px;
+      border-radius: 10px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+    }
+
+    .logo-strip img {
+      height: 26px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .brand-title {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.9);
+      line-height: 1.25;
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: rgba(255, 255, 255, 0.72);
+    }
+
+    .live-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+      backdrop-filter: blur(6px);
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ade80;
+      box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.25);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    .live-dot.is-wait {
+      background: #fbbf24;
+      box-shadow: 0 0 0 3px rgba(251, 191, 36, 0.25);
+    }
+
+    .live-dot.is-done {
+      background: #cbd5e1;
+      box-shadow: none;
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.65; transform: scale(0.92); }
+    }
+
+    .hero-copy {
+      margin-top: 18px;
+    }
+
+    .hero-copy h1 {
+      margin: 0;
+      font-size: clamp(1.35rem, 3.6vw, 1.85rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+
+    .hero-copy p {
+      margin: 6px 0 0;
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 680px;
+    }
+
+    .schedule-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      background: rgba(15, 23, 42, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 12px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+    }
+
+    .schedule-bar strong {
+      color: #fde68a;
+    }
+
+    /* Main Content */
+    main.container {
+      padding: 0 16px 40px;
+      margin-top: -16px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-md);
+      padding: 20px;
+      margin-bottom: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      margin: 0;
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--text);
+    }
+
+    .card-subtitle {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--text-soft);
+    }
+
+    /* Controls */
+    .controls-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 10px;
+      padding: 8px 13px;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      transition: background 0.15s, border-color 0.15s, transform 0.1s;
+    }
+
+    .btn:hover {
+      background: var(--surface-soft);
+      border-color: #94a3b8;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-wa {
+      background: #16a34a;
+      border-color: #15803d;
+      color: #ffffff;
+    }
+
+    .btn-wa:hover {
+      background: #15803d;
+      border-color: #166534;
+    }
+
+    .btn-teal {
+      background: var(--teal-dark);
+      border-color: var(--teal-deep);
+      color: #ffffff;
+    }
+
+    .btn-teal:hover {
+      background: var(--teal-deep);
+    }
+
+    .btn.is-active {
+      background: var(--teal-soft);
+      border-color: var(--teal);
+      color: var(--teal-deep);
+    }
+
+    /* Summary Grid */
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 200px 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    @media (max-width: 640px) {
+      .overview-grid {
+        grid-template-columns: 1fr;
+        justify-items: center;
+      }
+      .stats-column {
+        width: 100%;
+      }
+    }
+
+    .donut-wrap {
+      position: relative;
+      width: 184px;
+      height: 184px;
+      display: grid;
+      place-items: center;
+    }
+
+    .donut-svg {
+      width: 184px;
+      height: 184px;
+      transform: rotate(-90deg);
+    }
+
+    .donut-track {
+      fill: none;
+      stroke: #e2e8f0;
+      stroke-width: 16;
+    }
+
+    .donut-fill {
+      fill: none;
+      stroke: url(#tealGrad);
+      stroke-width: 16;
+      stroke-linecap: round;
+      transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .donut-center {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 16px;
+    }
+
+    .donut-pct {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--teal-deep);
+      line-height: 1.05;
+      letter-spacing: -0.03em;
+    }
+
+    .donut-label {
+      margin-top: 4px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .kpi-box {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .kpi-box.is-primary {
+      background: var(--teal-soft);
+      border-color: var(--teal-border);
+    }
+
+    .kpi-key {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .swatch {
+      width: 9px;
+      height: 9px;
+      border-radius: 3px;
+      display: inline-block;
+      flex-shrink: 0;
+    }
+
+    .kpi-val {
+      margin-top: 4px;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.15;
+    }
+
+    .kpi-box.is-primary .kpi-val {
+      color: var(--teal-deep);
+    }
+
+    .kpi-note {
+      margin-top: 2px;
+      font-size: 0.72rem;
+      color: var(--text-soft);
+    }
+
+    /* Quorum Box */
+    .quorum-box {
+      margin-top: 16px;
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+    }
+
+    .quorum-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 0.82rem;
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+    }
+
+    .badge-ok {
+      background: var(--emerald-soft);
+      color: #065f46;
+      border-color: var(--emerald-border);
+    }
+
+    .badge-pending {
+      background: var(--amber-soft);
+      color: #92400e;
+      border-color: var(--amber-border);
+    }
+
+    .progress-track {
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      position: relative;
+      overflow: visible;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #0d9488, #14b8a6);
+      transition: width 0.6s ease;
+    }
+
+    .progress-fill.is-amber {
+      background: linear-gradient(90deg, #d97706, #f59e0b);
+    }
+
+    .progress-fill.is-ok {
+      background: linear-gradient(90deg, #059669, #10b981);
+    }
+
+    .quorum-marker {
+      position: absolute;
+      top: -4px;
+      bottom: -4px;
+      left: 50%;
+      width: 2px;
+      background: #0f172a;
+      border-radius: 2px;
+    }
+
+    .quorum-marker::after {
+      content: '50%';
+      position: absolute;
+      top: -17px;
+      left: 50%;
+      transform: translateX(-50%);
+      font-size: 0.65rem;
+      font-weight: 800;
+      color: #334155;
+      background: var(--surface-soft);
+      padding: 0 3px;
+    }
+
+    /* Share Banner */
+    .share-strip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      background: #f0fdf4;
+      border: 1px solid #bbf7d0;
+      border-radius: var(--radius-lg);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+    }
+
+    .share-text {
+      font-size: 0.85rem;
+      color: #14532d;
+    }
+
+    .share-text strong {
+      display: block;
+      font-size: 0.9rem;
+    }
+
+    /* Status Alert */
+    .status-banner {
+      display: none;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: var(--radius-md);
+      font-size: 0.82rem;
+      margin-bottom: 14px;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+    }
+
+    .status-banner.is-show {
+      display: flex;
+    }
+
+    .status-banner.is-error {
+      background: var(--rose-soft);
+      border-color: var(--rose-border);
+      color: var(--rose);
+    }
+
+    .status-banner.is-warn {
+      background: var(--amber-soft);
+      border-color: var(--amber-border);
+      color: #92400e;
+    }
+
+    /* Top Units */
+    .top-units-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+      gap: 10px;
+    }
+
+    .top-unit-card {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+
+    .top-unit-rank {
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--teal-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .top-unit-name {
+      margin-top: 2px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-unit-val {
+      margin-top: 4px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      color: var(--teal-deep);
+    }
+
+    /* Filter Toolbar */
+    .toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .pill-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text-muted);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.76rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .pill:hover {
+      border-color: var(--teal);
+      color: var(--teal-deep);
+    }
+
+    .pill.is-active {
+      background: var(--teal-dark);
+      border-color: var(--teal-dark);
+      color: #ffffff;
+    }
+
+    .search-input {
+      flex: 1 1 200px;
+      max-width: 280px;
+      padding: 7px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-strong);
+      font-family: inherit;
+      font-size: 0.82rem;
+      color: var(--text);
+      background: var(--surface);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(13, 148, 136, 0.14);
+    }
+
+    /* Unit List */
+    .unit-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    @media (max-width: 680px) {
+      .unit-list {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .unit-row {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+      background: var(--surface);
+    }
+
+    .unit-row.is-full {
+      border-color: var(--emerald-border);
+      background: var(--emerald-soft);
+    }
+
+    .unit-row-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .unit-name {
+      font-size: 0.82rem;
+      font-weight: 700;
+      color: var(--text);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .unit-meta {
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .unit-bar {
+      height: 7px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .unit-bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--teal);
+    }
+
+    .unit-row.is-full .unit-bar-fill {
+      background: var(--emerald);
+    }
+
+    .empty-state {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 24px 12px;
+      font-size: 0.85rem;
+      color: var(--text-soft);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-md);
+    }
+
+    .updated-meta {
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--text-soft);
+      padding: 12px 16px 24px;
+      line-height: 1.6;
+    }
+
+    .footer strong {
+      color: var(--text-muted);
+    }
+
+    .spin {
+      display: inline-block;
+      animation: spin 0.9s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #0f172a;
+      color: #ffffff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, transform 0.2s;
+      z-index: 50;
+    }
+
+    .toast.is-show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="container">
+      <div class="brand-row">
+        <div class="brand-left">
+          <div class="logo-strip" aria-label="Logo RSUD dr. Soedarso dan Komite Keperawatan">
+            <img src="./logo_kalbar.png" alt="Logo Pemprov Kalbar" />
+            <img src="./logo_soedarso.png" alt="Logo RSUD dr. Soedarso" />
+            <img src="./logo_komite.png" alt="Logo Komite Keperawatan" />
+          </div>
+          <div>
+            <div class="brand-title">Komite Keperawatan RSUD dr. Soedarso</div>
+            <div class="brand-sub">Pontianak, Provinsi Kalimantan Barat</div>
+          </div>
+        </div>
+        <div class="live-pill" id="stagePill">
+          <span class="live-dot is-wait" id="stageDot"></span>
+          <span id="stageText">Memuat jadwal...</span>
+        </div>
+      </div>
+
+      <div class="hero-copy">
+        <h1>Pantauan Publik Partisipasi DPT</h1>
+        <p>Pemilihan Ketua Komite Keperawatan Periode 2027–2030. Halaman ini hanya memuat agregat jumlah pemilih yang sudah menggunakan suara dan sebaran per unit/ruangan.</p>
+      </div>
+
+      <div class="schedule-bar">
+        <div>
+          Jadwal Resmi: <strong>Senin, 21 Des 2026 (09.00 WIB) – Selasa, 22 Des 2026 (09.00 WIB)</strong>
+        </div>
+        <div class="tabular" id="countdownText">Menghitung waktu...</div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Ringkasan Utama -->
+    <section class="card" aria-label="Ringkasan partisipasi DPT">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Ringkasan Penggunaan Hak Suara</h2>
+          <div class="updated-meta">
+            <span id="lastUpdated">Memuat data dari server pusat...</span>
+            <span id="sourceBadge"></span>
+          </div>
+        </div>
+        <div class="controls-row">
+          <button type="button" class="btn is-active" id="btnAutoRefresh" title="Aktif/nonaktifkan pembaruan otomatis tiap 30 detik">
+            <span id="autoRefreshLabel">Auto: 30 dtk</span>
+          </button>
+          <button type="button" class="btn" id="btnRefresh">
+            <span id="refreshIcon" aria-hidden="true">↻</span>
+            <span>Muat Ulang</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="status-banner" id="statusBanner" role="status"></div>
+
+      <div class="overview-grid">
+        <div class="donut-wrap" aria-label="Persentase partisipasi DPT">
+          <svg class="donut-svg" viewBox="0 0 184 184">
+            <defs>
+              <linearGradient id="tealGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stop-color="#0d9488" />
+                <stop offset="100%" stop-color="#0f766e" />
+              </linearGradient>
+            </defs>
+            <circle class="donut-track" cx="92" cy="92" r="76" />
+            <circle class="donut-fill" id="donutFill" cx="92" cy="92" r="76" stroke-dasharray="477.52" stroke-dashoffset="477.52" />
+          </svg>
+          <div class="donut-center">
+            <div class="donut-pct tabular" id="pctValue">0.0%</div>
+            <div class="donut-label">Partisipasi DPT</div>
+          </div>
+        </div>
+
+        <div class="stats-column">
+          <div class="kpi-grid">
+            <div class="kpi-box is-primary">
+              <div class="kpi-key"><span class="swatch" style="background:#0d9488;"></span>Sudah Memilih</div>
+              <div class="kpi-val tabular" id="kpiVoted">–</div>
+              <div class="kpi-note tabular" id="kpiTotalNote">dari 717 DPT</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-key"><span class="swatch" style="background:#cbd5e1;"></span>Belum Memilih</div>
+              <div class="kpi-val tabular" id="kpiRemaining">–</div>
+              <div class="kpi-note">pemilih DPT tersisa</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-key"><span class="swatch" style="background:#d97706;"></span>Unit Berpartisipasi</div>
+              <div class="kpi-val tabular" id="kpiActiveUnits">–</div>
+              <div class="kpi-note tabular" id="kpiTotalUnitsNote">dari 65 unit/ruangan</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-key"><span class="swatch" style="background:#059669;"></span>Unit Tuntas 100%</div>
+              <div class="kpi-val tabular" id="kpiFullUnits">–</div>
+              <div class="kpi-note">seluruh DPT unit memilih</div>
+            </div>
+          </div>
+
+          <div class="quorum-box">
+            <div class="quorum-top">
+              <span>Ambang Kuorum (&gt;50% DPT, Pasal 19 ayat 3): <strong class="tabular" id="quorumTarget">359 pemilih</strong></span>
+              <span class="badge badge-pending tabular" id="quorumBadge">Menunggu data</span>
+            </div>
+            <div class="progress-track">
+              <div class="progress-fill is-amber" id="quorumFill" style="width: 0%;"></div>
+              <div class="quorum-marker" aria-hidden="true"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bagikan via WhatsApp -->
+    <section class="share-strip" aria-label="Bagikan tautan pantauan">
+      <div class="share-text">
+        <strong>Bagikan Pantauan ke Grup WhatsApp Unit/Ruangan</strong>
+        Kirim ringkasan partisipasi terbaru beserta tautan publik ini agar rekan perawat & bidan dapat memantau tanpa login.
+      </div>
+      <div class="controls-row">
+        <button type="button" class="btn btn-wa" id="btnShareWa">Bagikan ke WhatsApp</button>
+        <button type="button" class="btn" id="btnCopyLink">Salin Tautan</button>
+        <a class="btn btn-teal" href="./#evoting">Masuk Bilik E-Voting</a>
+      </div>
+    </section>
+
+    <!-- Top 5 Unit -->
+    <section class="card" id="topUnitsSection" style="display:none;" aria-label="Unit paling aktif">
+      <div class="card-header" style="margin-bottom:12px;">
+        <div>
+          <h2 class="card-title">5 Unit dengan Jumlah Pemilih Terbanyak</h2>
+          <p class="card-subtitle">Diurutkan berdasarkan jumlah pemilih yang sudah menggunakan hak suara.</p>
+        </div>
+      </div>
+      <div class="top-units-grid" id="topUnitsGrid"></div>
+    </section>
+
+    <!-- Rekap Per Unit -->
+    <section class="card" aria-label="Partisipasi per unit/ruangan">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Rekapitulasi Partisipasi per Unit / Ruangan</h2>
+          <p class="card-subtitle" id="unitSummary">Memuat daftar unit/ruangan...</p>
+        </div>
+      </div>
+
+      <div class="toolbar">
+        <div class="pill-group" role="tablist" aria-label="Filter unit">
+          <button type="button" class="pill is-active" data-filter="all">Semua Unit</button>
+          <button type="button" class="pill" data-filter="active">Sudah Memilih</button>
+          <button type="button" class="pill" data-filter="full">Tuntas 100%</button>
+          <button type="button" class="pill" data-filter="zero">Belum Ada Suara</button>
+        </div>
+        <input type="search" class="search-input" id="unitSearch" placeholder="Cari nama unit atau ruangan..." aria-label="Cari nama unit atau ruangan" />
+      </div>
+
+      <div class="unit-list" id="unitList">
+        <div class="empty-state">Sedang memuat data partisipasi per unit...</div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <strong>Prinsip LUBER &amp; JURDIL:</strong> Halaman publik ini tidak menampilkan identitas pemilih perorangan (NIP/NIK/nama/kode bukti) maupun rincian perolehan suara masing-masing calon.
+    <br />
+    Data bersumber langsung dari Server Pusat E-Voting Panitia Pemilihan Ketua Komite Keperawatan RSUD dr. Soedarso Pontianak.
+  </footer>
+
+  <div class="toast" id="toast" role="alert"></div>
+
+  <script src="./config.js"></script>
+  <script src="./data_pegawai_manifest.js"></script>
+  <script>
+    (function () {
+      'use strict';
+
+      const PUBLIC_URL = 'https://yadhie28.github.io/komite-keperawatan-soedarso/pantau.html';
+      const EVOTING_URL = 'https://yadhie28.github.io/komite-keperawatan-soedarso/#evoting';
+      const CIRCUMFERENCE = 2 * Math.PI * 76; // 477.522
+      const AUTO_REFRESH_MS = 30000;
+
+      const cfg = window.KOMKEP_CONFIG || {};
+      const GAS_URL = String(cfg.GAS_EXEC_URL || '').trim();
+      const WAKTU_BUKA = new Date(cfg.WAKTU_BUKA_DEFAULT || '2026-12-21T09:00:00+07:00');
+      const WAKTU_TUTUP = new Date(cfg.WAKTU_TUTUP_DEFAULT || '2026-12-22T09:00:00+07:00');
+
+      const state = {
+        stats: null,
+        filter: 'all',
+        filterTouched: false,
+        search: '',
+        autoRefresh: true,
+        timerId: null,
+        countdownId: null,
+        loading: false,
+        serverTime: null
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const t = el('toast');
+        t.textContent = msg;
+        t.classList.add('is-show');
+        clearTimeout(showToast._tid);
+        showToast._tid = setTimeout(() => t.classList.remove('is-show'), 2600);
+      }
+
+      function escapeHtml(str) {
+        return String(str === null || str === undefined ? '' : str)
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatWib(dateInput) {
+        const d = dateInput instanceof Date ? dateInput : new Date(dateInput);
+        if (isNaN(d.getTime())) return '-';
+        try {
+          return new Intl.DateTimeFormat('id-ID', {
+            timeZone: 'Asia/Jakarta',
+            day: '2-digit',
+            month: 'short',
+            year: 'numeric',
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit',
+            hour12: false
+          }).format(d) + ' WIB';
+        } catch (_) {
+          return d.toLocaleString('id-ID') + ' WIB';
+        }
+      }
+
+      function formatDuration(ms) {
+        const totalSec = Math.max(0, Math.floor(ms / 1000));
+        const h = Math.floor(totalSec / 3600);
+        const m = Math.floor((totalSec % 3600) / 60);
+        const s = totalSec % 60;
+        const pad = (n) => String(n).padStart(2, '0');
+        return `${pad(h)}:${pad(m)}:${pad(s)}`;
+      }
+
+      function updateScheduleBanner() {
+        const now = Date.now();
+        const stageDot = el('stageDot');
+        const stageText = el('stageText');
+        const cd = el('countdownText');
+
+        if (now < WAKTU_BUKA.getTime()) {
+          stageDot.className = 'live-dot is-wait';
+          stageText.textContent = 'Belum Dibuka';
+          cd.textContent = 'Dibuka dalam ' + formatDuration(WAKTU_BUKA.getTime() - now);
+        } else if (now < WAKTU_TUTUP.getTime()) {
+          stageDot.className = 'live-dot';
+          stageText.textContent = 'Pemungutan Berlangsung';
+          cd.textContent = 'Sisa waktu ' + formatDuration(WAKTU_TUTUP.getTime() - now);
+        } else {
+          stageDot.className = 'live-dot is-done';
+          stageText.textContent = 'Pemungutan Ditutup';
+          cd.textContent = 'Periode pemungutan suara telah berakhir';
+        }
+      }
+
+      function setBanner(kind, message) {
+        const banner = el('statusBanner');
+        if (!message) {
+          banner.className = 'status-banner';
+          banner.textContent = '';
+          return;
+        }
+        banner.className = 'status-banner is-show ' + (kind === 'error' ? 'is-error' : 'is-warn');
+        banner.textContent = message;
+      }
+
+      function aggregateTurnout(apiData) {
+        const pegawaiList = Array.isArray(window.KOMKEP_PEGAWAI_717) ? window.KOMKEP_PEGAWAI_717 : [];
+        const rawMap = (apiData && apiData.voters_map && typeof apiData.voters_map === 'object') ? apiData.voters_map : {};
+
+        // Hanya simpan Set ID di memori untuk mencocokkan unit; jangan pernah simpan/render NIP atau kode bukti ke DOM.
+        const votedSet = new Set();
+        Object.keys(rawMap).forEach((k) => {
+          const clean = String(k || '').replace(/[^a-zA-Z0-9]/g, '').trim();
+          if (clean) votedSet.add(clean);
+        });
+
+        const unitMap = new Map();
+        const matched = new Set();
+
+        pegawaiList.forEach((p) => {
+          const cleanId = String(p && p.id ? p.id : '').replace(/[^a-zA-Z0-9]/g, '').trim();
+          const unitName = String(p && p.unit ? p.unit : 'Unit Lainnya').trim() || 'Unit Lainnya';
+
+          if (!unitMap.has(unitName)) {
+            unitMap.set(unitName, { unit: unitName, total: 0, voted: 0, pct: 0 });
+          }
+          const u = unitMap.get(unitName);
+          u.total += 1;
+
+          if (cleanId && votedSet.has(cleanId)) {
+            u.voted += 1;
+            matched.add(cleanId);
+          }
+        });
+
+        let unmapped = 0;
+        votedSet.forEach((id) => {
+          if (!matched.has(id)) unmapped += 1;
+        });
+        if (unmapped > 0) {
+          unitMap.set('UNIT LAINNYA', {
+            unit: 'UNIT LAINNYA',
+            total: unmapped,
+            voted: unmapped,
+            pct: 100
+          });
+        }
+
+        const units = Array.from(unitMap.values()).map((u) => ({
+          ...u,
+          pct: u.total > 0 ? Number(((u.voted / u.total) * 100).toFixed(1)) : 0
+        }));
+
+        const totalDpt = pegawaiList.length || 717;
+        const totalVoted = typeof apiData?.total_voted === 'number' ? apiData.total_voted : votedSet.size;
+        const remaining = Math.max(0, totalDpt - totalVoted);
+        const pct = totalDpt > 0 ? Number(((totalVoted / totalDpt) * 100).toFixed(1)) : 0;
+        const quorumTarget = Math.floor(totalDpt / 2) + 1;
+        const quorumReached = totalVoted >= quorumTarget;
+        const quorumNeeded = Math.max(0, quorumTarget - totalVoted);
+
+        const activeUnits = units.filter((u) => u.voted > 0);
+        const fullUnits = units.filter((u) => u.total > 0 && u.voted >= u.total);
+        const zeroUnits = units.filter((u) => u.voted === 0);
+
+        const topUnits = [...activeUnits]
+          .sort((a, b) => (b.voted - a.voted) || (b.pct - a.pct) || a.unit.localeCompare(b.unit, 'id'))
+          .slice(0, 5);
+
+        return {
+          totalDpt,
+          totalVoted,
+          remaining,
+          pct,
+          quorumTarget,
+          quorumReached,
+          quorumNeeded,
+          units,
+          totalUnits: units.length,
+          activeUnitsCount: activeUnits.length,
+          fullUnitsCount: fullUnits.length,
+          zeroUnitsCount: zeroUnits.length,
+          topUnits
+        };
+      }
+
+      function renderSummary(stats) {
+        const clamped = Math.min(100, Math.max(0, stats.pct));
+        const offset = CIRCUMFERENCE * (1 - clamped / 100);
+        el('donutFill').setAttribute('stroke-dashoffset', offset.toFixed(2));
+        el('pctValue').textContent = stats.pct.toFixed(1) + '%';
+
+        el('kpiVoted').textContent = stats.totalVoted.toLocaleString('id-ID');
+        el('kpiTotalNote').textContent = `dari ${stats.totalDpt.toLocaleString('id-ID')} DPT`;
+        el('kpiRemaining').textContent = stats.remaining.toLocaleString('id-ID');
+        el('kpiActiveUnits').textContent = stats.activeUnitsCount.toLocaleString('id-ID');
+        el('kpiTotalUnitsNote').textContent = `dari ${stats.totalUnits.toLocaleString('id-ID')} unit/ruangan`;
+        el('kpiFullUnits').textContent = stats.fullUnitsCount.toLocaleString('id-ID');
+
+        el('quorumTarget').textContent = `${stats.quorumTarget.toLocaleString('id-ID')} pemilih`;
+        const qBadge = el('quorumBadge');
+        const qFill = el('quorumFill');
+        qFill.style.width = clamped + '%';
+        if (stats.quorumReached) {
+          qBadge.className = 'badge badge-ok tabular';
+          qBadge.textContent = 'Kuorum Tercapai';
+          qFill.className = 'progress-fill is-ok';
+        } else {
+          qBadge.className = 'badge badge-pending tabular';
+          qBadge.textContent = `Kurang ${stats.quorumNeeded.toLocaleString('id-ID')} suara lagi`;
+          qFill.className = 'progress-fill is-amber';
+        }
+
+        // Top 5 Units
+        const topSec = el('topUnitsSection');
+        const topGrid = el('topUnitsGrid');
+        if (stats.topUnits.length > 0) {
+          topSec.style.display = 'block';
+          topGrid.innerHTML = stats.topUnits.map((u, idx) => `
+            <div class="top-unit-card">
+              <div class="top-unit-rank">Peringkat #${idx + 1}</div>
+              <div class="top-unit-name" title="${escapeHtml(u.unit)}">${escapeHtml(u.unit)}</div>
+              <div class="top-unit-val tabular">${u.voted}/${u.total} (${u.pct.toFixed(1)}%)</div>
+            </div>
+          `).join('');
+        } else {
+          topSec.style.display = 'none';
+        }
+
+        // Auto-select filter 'active' once votes start coming in if user hasn't clicked manually
+        if (!state.filterTouched && stats.activeUnitsCount > 0) {
+          state.filter = 'active';
+          syncFilterPills();
+        }
+      }
+
+      function syncFilterPills() {
+        document.querySelectorAll('.pill[data-filter]').forEach((btn) => {
+          btn.classList.toggle('is-active', btn.dataset.filter === state.filter);
+        });
+      }
+
+      function renderUnits() {
+        const stats = state.stats;
+        if (!stats) return;
+
+        // Update pill counts
+        const counts = {
+          all: stats.totalUnits,
+          active: stats.activeUnitsCount,
+          full: stats.fullUnitsCount,
+          zero: stats.zeroUnitsCount
+        };
+        const labels = {
+          all: 'Semua Unit',
+          active: 'Sudah Memilih',
+          full: 'Tuntas 100%',
+          zero: 'Belum Ada Suara'
+        };
+        document.querySelectorAll('.pill[data-filter]').forEach((btn) => {
+          const f = btn.dataset.filter;
+          btn.textContent = `${labels[f]} (${counts[f]})`;
+        });
+
+        const q = state.search.trim().toLowerCase();
+        const filtered = stats.units
+          .filter((u) => {
+            if (state.filter === 'active' && u.voted <= 0) return false;
+            if (state.filter === 'full' && !(u.total > 0 && u.voted >= u.total)) return false;
+            if (state.filter === 'zero' && u.voted > 0) return false;
+            if (q && !u.unit.toLowerCase().includes(q)) return false;
+            return true;
+          })
+          .sort((a, b) => (b.pct - a.pct) || (b.voted - a.voted) || a.unit.localeCompare(b.unit, 'id'));
+
+        el('unitSummary').textContent = `Menampilkan ${filtered.length} dari ${stats.totalUnits} unit/ruangan`;
+
+        const listEl = el('unitList');
+        if (filtered.length === 0) {
+          listEl.innerHTML = `<div class="empty-state">${
+            state.filter === 'full'
+              ? 'Belum ada unit yang mencapai partisipasi 100%.'
+              : state.filter === 'active'
+                ? 'Belum ada unit yang mulai menggunakan hak suara.'
+                : 'Tidak ada unit yang cocok dengan pencarian Anda.'
+          }</div>`;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((u) => {
+          const isFull = u.total > 0 && u.voted >= u.total;
+          return `
+            <div class="unit-row ${isFull ? 'is-full' : ''}">
+              <div class="unit-row-top">
+                <div class="unit-name" title="${escapeHtml(u.unit)}">${escapeHtml(u.unit)}</div>
+                <div class="unit-meta tabular">${u.voted}/${u.total} · ${u.pct.toFixed(1)}%</div>
+              </div>
+              <div class="unit-bar">
+                <div class="unit-bar-fill" style="width:${Math.min(100, u.pct)}%;"></div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      async function fetchStats() {
+        if (state.loading) return;
+        state.loading = true;
+        const icon = el('refreshIcon');
+        icon.classList.add('spin');
+
+        try {
+          if (!/^https:\/\/script\.google\.com\/macros\/s\/.+\/exec$/i.test(GAS_URL)) {
+            throw new Error('URL Server Pusat belum dikonfigurasi.');
+          }
+
+          const res = await fetch(GAS_URL, {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({ aksi: 'rekap' }),
+            cache: 'no-store'
+          });
+
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (!data || !data.ok) throw new Error(data?.pesan || 'Respons server tidak valid.');
+
+          const stats = aggregateTurnout(data);
+          state.stats = stats;
+          state.serverTime = data.waktu_server || new Date().toISOString();
+
+          setBanner('', '');
+          renderSummary(stats);
+          renderUnits();
+
+          el('lastUpdated').textContent = 'Diperbarui: ' + formatWib(state.serverTime);
+          el('sourceBadge').innerHTML = '<span class="badge badge-ok" style="padding:2px 8px;font-size:0.7rem;">Terhubung Server Pusat</span>';
+        } catch (err) {
+          console.error('[pantau]', err);
+          if (!state.stats) {
+            const fallbackStats = aggregateTurnout({});
+            state.stats = fallbackStats;
+            renderSummary(fallbackStats);
+            renderUnits();
+          }
+          setBanner('error', 'Gagal memuat pembaruan terbaru dari server pusat. Periksa koneksi internet Anda lalu klik Muat Ulang.');
+          el('sourceBadge').innerHTML = '<span class="badge badge-pending" style="padding:2px 8px;font-size:0.7rem;">Gagal Sinkron</span>';
+        } finally {
+          state.loading = false;
+          icon.classList.remove('spin');
+        }
+      }
+
+      function buildWhatsAppMessage() {
+        const s = state.stats;
+        const header = '*Pantauan Partisipasi DPT — E-Voting Ketua Komite Keperawatan RSUD dr. Soedarso (2027–2030)*';
+        const jadwal = 'Jadwal: Senin, 21 Des 2026 (09.00 WIB) – Selasa, 22 Des 2026 (09.00 WIB)';
+        const angka = s
+          ? `• Sudah memilih: *${s.totalVoted} / ${s.totalDpt} DPT (${s.pct.toFixed(1)}%)*\n• Sisa belum memilih: ${s.remaining} pemilih\n• Unit berpartisipasi: ${s.activeUnitsCount} / ${s.totalUnits} unit\n• Kuorum (>50%, ${s.quorumTarget} suara): ${s.quorumReached ? 'Tercapai' : `Kurang ${s.quorumNeeded} suara lagi`}`
+          : 'Pantau langsung jumlah pemilih yang sudah menggunakan hak suara secara real-time.';
+        const waktu = state.serverTime ? `Update terakhir: ${formatWib(state.serverTime)}` : '';
+        return [
+          header,
+          jadwal,
+          '',
+          angka,
+          waktu,
+          '',
+          'Pantau langsung (publik, tanpa login):',
+          PUBLIC_URL,
+          '',
+          'Masuk bilik suara E-Voting:',
+          EVOTING_URL,
+          '',
+          '_Catatan: Sesuai asas LUBER & JURDIL, halaman pantauan tidak menampilkan identitas pemilih maupun perolehan suara calon._'
+        ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('\n');
+      }
+
+      function shareToWhatsApp() {
+        const text = buildWhatsAppMessage();
+        const url = 'https://wa.me/?text=' + encodeURIComponent(text);
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+
+      async function copyPublicLink() {
+        try {
+          await navigator.clipboard.writeText(PUBLIC_URL);
+          showToast('Tautan pantauan berhasil disalin');
+        } catch (_) {
+          const inp = document.createElement('input');
+          inp.value = PUBLIC_URL;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('Tautan pantauan berhasil disalin');
+        }
+      }
+
+      function startAutoRefresh() {
+        stopAutoRefresh();
+        if (!state.autoRefresh) return;
+        state.timerId = setInterval(fetchStats, AUTO_REFRESH_MS);
+      }
+
+      function stopAutoRefresh() {
+        if (state.timerId) {
+          clearInterval(state.timerId);
+          state.timerId = null;
+        }
+      }
+
+      // Bind events
+      el('btnRefresh').addEventListener('click', fetchStats);
+      el('btnAutoRefresh').addEventListener('click', () => {
+        state.autoRefresh = !state.autoRefresh;
+        el('btnAutoRefresh').classList.toggle('is-active', state.autoRefresh);
+        el('autoRefreshLabel').textContent = state.autoRefresh ? 'Auto: 30 dtk' : 'Auto: Nonaktif';
+        if (state.autoRefresh) {
+          startAutoRefresh();
+          showToast('Pembaruan otomatis diaktifkan');
+        } else {
+          stopAutoRefresh();
+          showToast('Pembaruan otomatis dijeda');
+        }
+      });
+
+      el('btnShareWa').addEventListener('click', shareToWhatsApp);
+      el('btnCopyLink').addEventListener('click', copyPublicLink);
+
+      document.querySelectorAll('.pill[data-filter]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.filterTouched = true;
+          state.filter = btn.dataset.filter;
+          syncFilterPills();
+          renderUnits();
+        });
+      });
+
+      el('unitSearch').addEventListener('input', (e) => {
+        state.search = e.target.value || '';
+        renderUnits();
+      });
+
+      // Init
+      updateScheduleBanner();
+      state.countdownId = setInterval(updateScheduleBanner, 1000);
+      fetchStats();
+      startAutoRefresh();
+    })();
+  </script>
+</body>
+</html>
