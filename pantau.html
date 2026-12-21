@@ -1,10 +1,12 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Pantauan Partisipasi DPT — E-Voting Komite Keperawatan RSUD dr. Soedarso</title>
-  <meta name="description" content="Pantauan publik jumlah DPT yang telah menggunakan hak suara pada Pemilihan Ketua Komite Keperawatan RSUD dr. Soedarso Periode 2027–2030. Tanpa menampilkan pilihan calon maupun identitas pemilih." />
+  <meta name="description"
+    content="Pantauan publik jumlah DPT yang telah menggunakan hak suara pada Pemilihan Ketua Komite Keperawatan RSUD dr. Soedarso Periode 2027–2030. Tanpa menampilkan pilihan calon maupun identitas pemilih." />
   <meta name="theme-color" content="#0f766e" />
 
   <!-- Open Graph / WhatsApp Preview -->
@@ -12,17 +14,20 @@
   <meta property="og:locale" content="id_ID" />
   <meta property="og:url" content="https://yadhie28.github.io/komite-keperawatan-soedarso/pantau.html" />
   <meta property="og:title" content="Pantauan Partisipasi DPT — E-Voting Komite Keperawatan 2027–2030" />
-  <meta property="og:description" content="Pantau langsung jumlah pemilih (DPT) yang telah menggunakan suara, status kuorum, dan partisipasi per unit/ruangan RSUD dr. Soedarso. Bebas identitas & tanpa perolehan suara calon." />
+  <meta property="og:description"
+    content="Pantau langsung jumlah pemilih (DPT) yang telah menggunakan suara, status kuorum, dan partisipasi per unit/ruangan RSUD dr. Soedarso. Bebas identitas & tanpa perolehan suara calon." />
   <meta property="og:image" content="https://yadhie28.github.io/komite-keperawatan-soedarso/hero_banner.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Pantauan Partisipasi DPT — E-Voting Komite Keperawatan 2027–2030" />
-  <meta name="twitter:description" content="Rekap jumlah DPT yang telah menggunakan hak suara secara terbuka dan aman." />
+  <meta name="twitter:description"
+    content="Rekap jumlah DPT yang telah menggunakan hak suara secara terbuka dan aman." />
   <meta name="twitter:image" content="https://yadhie28.github.io/komite-keperawatan-soedarso/hero_banner.jpg" />
 
   <link rel="icon" type="image/png" href="./logo_komite_256.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet" />
 
   <style>
     :root {
@@ -58,7 +63,8 @@
       box-sizing: border-box;
     }
 
-    html, body {
+    html,
+    body {
       margin: 0;
       padding: 0;
       background: var(--bg);
@@ -176,8 +182,17 @@
     }
 
     @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.65; transform: scale(0.92); }
+
+      0%,
+      100% {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      50% {
+        opacity: 0.65;
+        transform: scale(0.92);
+      }
     }
 
     .hero-copy {
@@ -329,6 +344,7 @@
         grid-template-columns: 1fr;
         justify-items: center;
       }
+
       .stats-column {
         width: 100%;
       }
@@ -787,7 +803,9 @@
     }
 
     @keyframes spin {
-      to { transform: rotate(360deg); }
+      to {
+        transform: rotate(360deg);
+      }
     }
 
     /* Toast */
@@ -815,6 +833,7 @@
     }
   </style>
 </head>
+
 <body>
   <header class="topbar">
     <div class="container">
@@ -837,7 +856,8 @@
 
       <div class="hero-copy">
         <h1>Pantauan Publik Partisipasi DPT</h1>
-        <p>Pemilihan Ketua Komite Keperawatan Periode 2027–2030. Halaman ini hanya memuat agregat jumlah pemilih yang sudah menggunakan suara dan sebaran per unit/ruangan.</p>
+        <p>Pemilihan Ketua Komite Keperawatan Periode 2027–2030. Halaman ini hanya memuat agregat jumlah pemilih yang
+          sudah menggunakan suara dan sebaran per unit/ruangan.</p>
       </div>
 
       <div class="schedule-bar">
@@ -861,7 +881,8 @@
           </div>
         </div>
         <div class="controls-row">
-          <button type="button" class="btn is-active" id="btnAutoRefresh" title="Aktif/nonaktifkan pembaruan otomatis tiap 30 detik">
+          <button type="button" class="btn is-active" id="btnAutoRefresh"
+            title="Aktif/nonaktifkan pembaruan otomatis tiap 30 detik">
             <span id="autoRefreshLabel">Auto: 30 dtk</span>
           </button>
           <button type="button" class="btn" id="btnRefresh">
@@ -883,7 +904,8 @@
               </linearGradient>
             </defs>
             <circle class="donut-track" cx="92" cy="92" r="76" />
-            <circle class="donut-fill" id="donutFill" cx="92" cy="92" r="76" stroke-dasharray="477.52" stroke-dashoffset="477.52" />
+            <circle class="donut-fill" id="donutFill" cx="92" cy="92" r="76" stroke-dasharray="477.52"
+              stroke-dashoffset="477.52" />
           </svg>
           <div class="donut-center">
             <div class="donut-pct tabular" id="pctValue">0.0%</div>
@@ -917,7 +939,8 @@
 
           <div class="quorum-box">
             <div class="quorum-top">
-              <span>Ambang Kuorum (&gt;50% DPT, Pasal 19 ayat 3): <strong class="tabular" id="quorumTarget">359 pemilih</strong></span>
+              <span>Ambang Kuorum (&gt;50% DPT, Pasal 19 ayat 3): <strong class="tabular" id="quorumTarget">359
+                  pemilih</strong></span>
               <span class="badge badge-pending tabular" id="quorumBadge">Menunggu data</span>
             </div>
             <div class="progress-track">
@@ -933,7 +956,8 @@
     <section class="share-strip" aria-label="Bagikan tautan pantauan">
       <div class="share-text">
         <strong>Bagikan Pantauan ke Grup WhatsApp Unit/Ruangan</strong>
-        Kirim ringkasan partisipasi terbaru beserta tautan publik ini agar rekan perawat & bidan dapat memantau tanpa login.
+        Kirim ringkasan partisipasi terbaru beserta tautan publik ini agar rekan perawat & bidan dapat memantau tanpa
+        login.
       </div>
       <div class="controls-row">
         <button type="button" class="btn btn-wa" id="btnShareWa">Bagikan ke WhatsApp</button>
@@ -969,7 +993,8 @@
           <button type="button" class="pill" data-filter="full">Tuntas 100%</button>
           <button type="button" class="pill" data-filter="zero">Belum Ada Suara</button>
         </div>
-        <input type="search" class="search-input" id="unitSearch" placeholder="Cari nama unit atau ruangan..." aria-label="Cari nama unit atau ruangan" />
+        <input type="search" class="search-input" id="unitSearch" placeholder="Cari nama unit atau ruangan..."
+          aria-label="Cari nama unit atau ruangan" />
       </div>
 
       <div class="unit-list" id="unitList">
@@ -979,9 +1004,11 @@
   </main>
 
   <footer class="footer">
-    Halaman publik ini tidak menampilkan identitas pemilih perorangan (NIP/NIK/nama/kode bukti) maupun rincian perolehan suara masing-masing calon.
+    Halaman publik ini tidak menampilkan identitas pemilih perorangan (NIP/NIK/nama/kode bukti) maupun rincian perolehan
+    suara masing-masing calon.
     <br />
-    Data bersumber langsung dari Server Pusat E-Voting Panitia Pemilihan Ketua Komite Keperawatan RSUD dr. Soedarso Pontianak.
+    Data bersumber langsung dari Server Pusat E-Voting Panitia Pemilihan Ketua Komite Keperawatan RSUD dr. Soedarso
+    Pontianak.
   </footer>
 
   <div class="toast" id="toast" role="alert"></div>
@@ -1267,13 +1294,12 @@
 
         const listEl = el('unitList');
         if (filtered.length === 0) {
-          listEl.innerHTML = `<div class="empty-state">${
-            state.filter === 'full'
-              ? 'Belum ada unit yang mencapai partisipasi 100%.'
-              : state.filter === 'active'
-                ? 'Belum ada unit yang mulai menggunakan hak suara.'
-                : 'Tidak ada unit yang cocok dengan pencarian Anda.'
-          }</div>`;
+          listEl.innerHTML = `<div class="empty-state">${state.filter === 'full'
+            ? 'Belum ada unit yang mencapai partisipasi 100%.'
+            : state.filter === 'active'
+              ? 'Belum ada unit yang mulai menggunakan hak suara.'
+              : 'Tidak ada unit yang cocok dengan pencarian Anda.'
+            }</div>`;
           return;
         }
 
@@ -1440,5 +1466,5 @@
     })();
   </script>
 </body>
-</html>
 
+</html>
