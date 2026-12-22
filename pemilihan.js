@@ -444,10 +444,15 @@
       } else if (sched.isAfter) {
         statusBox.innerHTML = `
           <div style="background: #f1f5f9; border: 2px solid #94a3b8; border-radius: 14px; padding: 1.4rem; text-align: center;">
-            <i class="fa-solid fa-flag-checkered" style="font-size: 2rem; color: #475569; margin-bottom: 0.5rem;"></i>
-            <div style="font-size: 1.08rem; font-weight: 900; color: #0f172a;">Pemungutan Suara Telah Ditutup</div>
+            <i class="fa-solid fa-flag-checkered" style="font-size: 2rem; color: #0d5f5b; margin-bottom: 0.5rem;"></i>
+            <div style="font-size: 1.08rem; font-weight: 900; color: #0f172a;">Pemungutan Suara Resmi Telah Selesai &amp; Ditutup</div>
             <div style="font-size: 0.85rem; color: #475569; margin-top: 0.35rem;">
-              Silakan buka tab <strong>Rekapitulasi &amp; Hasil</strong> untuk melihat perolehan suara dan Berita Acara.
+              Bilik suara ditutup pada Selasa, 22 Desember 2026 pukul 09.00 WIB. Hasil akhir perolehan suara sudah terbuka pada tab <strong>Rekapitulasi &amp; Hasil</strong>.
+            </div>
+            <div style="margin-top: 0.85rem;">
+              <button type="button" class="btn-primary" onclick="window.PemilihanKomkep.switchSubtab('hasil')" style="background: #0d5f5b; border: none; padding: 0.58rem 1.15rem; font-size: 0.83rem; font-weight: 700; border-radius: 9px; cursor: pointer;">
+                <i class="fa-solid fa-chart-column"></i> Lihat Hasil Resmi E-Voting
+              </button>
             </div>
           </div>
         `;
@@ -1099,11 +1104,13 @@
       syncResultsRealtimePolling();
     }
 
-    // Rincian perolehan suara per calon (rekap berjalan & hasil akhir) HANYA tampil di akun Panitia
-    const canSeeBreakdown = Boolean(isPanitia);
+    // Rincian perolehan suara per calon: hanya akun Panitia saat pemungutan berlangsung,
+    // dan terbuka untuk seluruh pemilih setelah pemungutan resmi ditutup (schedNow.isAfter).
+    const schedNow = getSchedule();
+    const canSeeBreakdown = Boolean(isPanitia || schedNow.isAfter);
 
     const leaderCard = document.getElementById('pemilihanCardLeaderAfterClose');
-    if (leaderCard && !isPanitia) {
+    if (leaderCard && !canSeeBreakdown) {
       leaderCard.style.display = 'none';
     }
 
@@ -1117,7 +1124,7 @@
           <i class="fa-solid fa-lock" style="font-size: 2rem; color: #0d9488; margin-bottom: 0.75rem;"></i>
           <div style="font-size: 1rem; font-weight: 800; color: #0f172a;">Rekapitulasi Perolehan Suara Khusus Akun Panitia</div>
           <div style="font-size: 0.85rem; margin-top: 0.35rem;">
-            Rincian perolehan suara per calon hanya ditampilkan pada akun Panitia Pemilihan sesuai SK Direktur. Pemilih dapat memantau jumlah partisipasi DPT di atas.
+            Rincian perolehan suara per calon hanya ditampilkan pada akun Panitia Pemilihan sesuai SK Direktur selama pemungutan berlangsung, dan terbuka otomatis setelah pemungutan suara selesai.
           </div>
         </div>
       `;
@@ -1127,14 +1134,20 @@
     const voteMap = {};
     (rekap.rekap_kandidat || []).forEach(r => { voteMap[r.candidate_id] = r.votes; });
 
-    barsBox.innerHTML = state.candidates.map(c => {
+    const rankedCandidates = [...state.candidates].sort((a, b) => {
+      const va = voteMap[a.id] || 0;
+      const vb = voteMap[b.id] || 0;
+      return (vb - va) || ((Number(a.number) || 0) - (Number(b.number) || 0));
+    });
+
+    barsBox.innerHTML = rankedCandidates.map((c, idx) => {
       const v = voteMap[c.id] || 0;
       const p = totalVoted > 0 ? ((v / totalVoted) * 100).toFixed(1) : '0.0';
       return `
         <div style="margin-bottom: 1rem;">
-          <div style="display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 0.3rem;">
-            <span>${hasBallotNumber(c) ? `${formatNum(c.number)}. ` : ''}${escapeHtml(c.name)}</span>
-            <span>${v} suara (${p}%)</span>
+          <div style="display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 700; margin-bottom: 0.3rem; gap: 0.5rem;">
+            <span>#${idx + 1} · ${hasBallotNumber(c) ? `No. Urut ${formatNum(c.number)} — ` : ''}${escapeHtml(c.name)}</span>
+            <span style="white-space: nowrap;">${v} suara (${p}%)</span>
           </div>
           <div style="height: 12px; background: #e2e8f0; border-radius: 999px; overflow: hidden;">
             <div style="width: ${p}%; height: 100%; background: ${c.badgeColor}; border-radius: 999px; transition: width 0.4s ease;"></div>

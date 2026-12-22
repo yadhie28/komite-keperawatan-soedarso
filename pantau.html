@@ -1045,7 +1045,7 @@
     <section class="card" id="anonRankSection" aria-label="Peringkat perolehan suara anonim">
       <div class="card-header" style="margin-bottom:12px;">
         <div>
-          <h2 class="card-title">Peringkat Perolehan Suara Sementara (Anonim)</h2>
+          <h2 class="card-title" id="anonRankTitle">Peringkat Perolehan Suara Sementara (Anonim)</h2>
           <p class="card-subtitle" id="anonRankSubtitle">Diurutkan dari suara terbanyak ke terendah tanpa nomor urut,
             nama, unit, atau warna pembeda calon.</p>
         </div>
@@ -1053,7 +1053,7 @@
       <div class="anon-rank-list" id="anonRankList">
         <div class="empty-state">Sedang memuat peringkat perolehan suara...</div>
       </div>
-      <div class="anon-rank-notice" role="note">
+      <div class="anon-rank-notice" id="anonRankNotice" role="note">
         <strong>Informasi:</strong> Identitas calon akan terlihat secara terbuka setelah waktu pemungutan suara selesai
         (Selasa, 22 Desember 2026 pukul 09.00 WIB).
       </div>
@@ -1371,6 +1371,27 @@
           };
         }
 
+        // Hasil resmi terbuka setelah penutupan pemungutan suara (WAKTU_TUTUP)
+        const isClosedNow = Date.now() >= WAKTU_TUTUP.getTime();
+        const officialCandidates = Array.isArray(cfg.CALON_RESMI) ? cfg.CALON_RESMI : [];
+        const rawRekapOpen = Array.isArray(apiData && apiData.rekap_kandidat) ? apiData.rekap_kandidat : [];
+        const openVoteMap = new Map();
+        rawRekapOpen.forEach((row) => {
+          const cid = String(row && row.candidate_id ? row.candidate_id : '').trim();
+          if (cid) openVoteMap.set(cid, Math.max(0, Number(row.votes) || 0));
+        });
+        const openResults = officialCandidates.map((c) => {
+          const v = openVoteMap.get(String(c.id)) || 0;
+          return {
+            id: c.id,
+            number: Number(c.number) || 0,
+            name: c.name || c.id,
+            unit: c.unit || '',
+            votes: v,
+            pct: totalVoted > 0 ? (v / totalVoted) * 100 : 0
+          };
+        }).sort((a, b) => (b.votes - a.votes) || (a.number - b.number));
+
         return {
           totalDpt,
           totalVoted,
@@ -1385,7 +1406,9 @@
           fullUnitsCount: fullUnits.length,
           zeroUnitsCount: zeroUnits.length,
           topUnits,
-          anonSnapshot
+          anonSnapshot,
+          isClosedNow,
+          openResults
         };
       }
 
@@ -1416,11 +1439,41 @@
           qFill.className = 'progress-fill is-amber';
         }
 
-        // Peringkat Perolehan Suara Anonim (snapshot berkala & persentase bulat, tanpa identitas calon)
+        // Peringkat Perolehan Suara: Terbuka setelah 09.00 WIB (22 Des 2026), Anonim sebelum penutupan
         const anonList = el('anonRankList');
         const anonSub = el('anonRankSubtitle');
+        const anonTitle = el('anonRankTitle');
+        const anonNotice = el('anonRankNotice');
         const snap = stats.anonSnapshot;
-        if (anonList && snap && Array.isArray(snap.peringkat)) {
+
+        if (anonList && stats.isClosedNow && Array.isArray(stats.openResults) && stats.openResults.length > 0) {
+          if (anonTitle) anonTitle.textContent = 'Hasil Akhir Perolehan Suara E-Voting (Terbuka)';
+          if (anonSub) {
+            anonSub.textContent = `Pemungutan suara resmi ditutup Selasa, 22 Desember 2026 pukul 09.00 WIB · Total ${stats.totalVoted.toLocaleString('id-ID')} suara sah dari ${stats.totalDpt.toLocaleString('id-ID')} DPT (${stats.pct.toFixed(1)}%).`;
+          }
+          if (anonNotice) {
+            anonNotice.innerHTML = '<strong>Informasi Resmi:</strong> Pemungutan suara telah selesai dan kotak suara ditutup pada Selasa, 22 Desember 2026 pukul 09.00 WIB. Perolehan suara di atas merupakan hasil rekapitulasi terbuka e-voting sebagai bahan Berita Acara Penghitungan Suara (No. 025/BA/PAH-KK/XII/2026) dan Laporan Panitia Ad Hoc kepada Direktur RSUD Dokter Soedarso.';
+          }
+          anonList.innerHTML = stats.openResults.map((item, idx) => {
+            const pctVal = Math.min(100, Math.max(0, Number(item.pct) || 0));
+            const noUrut = String(item.number).padStart(2, '0');
+            return `
+              <div class="anon-rank-row">
+                <div class="anon-rank-top">
+                  <div class="anon-rank-left">
+                    <span class="anon-rank-pos tabular">#${idx + 1} · No. Urut ${noUrut}</span>
+                    <span style="font-weight:700;color:#0f172a;">${escapeHtml(item.name)}</span>
+                    ${item.unit ? `<span class="anon-rank-mask">(${escapeHtml(item.unit)})</span>` : ''}
+                  </div>
+                  <div class="anon-rank-val tabular">${item.votes.toLocaleString('id-ID')} suara (${pctVal.toFixed(1)}%)</div>
+                </div>
+                <div class="anon-rank-bar">
+                  <div class="anon-rank-bar-fill" style="width:${pctVal.toFixed(1)}%;"></div>
+                </div>
+              </div>
+            `;
+          }).join('');
+        } else if (anonList && snap && Array.isArray(snap.peringkat)) {
           if ((Number(snap.total_suara_snapshot) || 0) <= 0) {
             anonSub.textContent = 'Belum ada suara masuk pada kotak suara.';
             anonList.innerHTML = '<div class="empty-state">Belum ada perolehan suara yang masuk.</div>';
