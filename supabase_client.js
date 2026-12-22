@@ -185,6 +185,44 @@
     }
   }
 
+  const KEY_TARGETED_UNLOCK_EPOCH = 'komkep_targeted_unlock_epoch';
+  const TARGETED_UNLOCK_EPOCH = '2026-12-22-unlock-6171032207920001';
+  const TARGETED_UNLOCK_IDS = ['6171032207920001'];
+
+  function enforceTargetedAccountUnlock() {
+    try {
+      if (localStorage.getItem(KEY_TARGETED_UNLOCK_EPOCH) === TARGETED_UNLOCK_EPOCH) {
+        return false;
+      }
+      const unlockSet = new Set(TARGETED_UNLOCK_IDS.map(normalizeId));
+
+      const hashMap = JSON.parse(localStorage.getItem(KEY_PASS_HASHES) || '{}');
+      Object.keys(hashMap).forEach(k => {
+        if (unlockSet.has(normalizeId(k))) delete hashMap[k];
+      });
+      localStorage.setItem(KEY_PASS_HASHES, JSON.stringify(hashMap));
+
+      const changedList = JSON.parse(localStorage.getItem(KEY_PASS_CHANGED) || '[]');
+      if (Array.isArray(changedList)) {
+        localStorage.setItem(
+          KEY_PASS_CHANGED,
+          JSON.stringify(changedList.filter(k => !unlockSet.has(normalizeId(k))))
+        );
+      }
+
+      const attemptsMap = JSON.parse(localStorage.getItem(KEY_LOGIN_ATTEMPTS) || '{}');
+      Object.keys(attemptsMap).forEach(k => {
+        if (unlockSet.has(normalizeId(k))) delete attemptsMap[k];
+      });
+      localStorage.setItem(KEY_LOGIN_ATTEMPTS, JSON.stringify(attemptsMap));
+
+      localStorage.setItem(KEY_TARGETED_UNLOCK_EPOCH, TARGETED_UNLOCK_EPOCH);
+      return true;
+    } catch (_) {
+      return false;
+    }
+  }
+
   function getCustomPasswordHash(idLogin) {
     try {
       const map = JSON.parse(localStorage.getItem(KEY_PASS_HASHES) || '{}');
@@ -266,6 +304,7 @@
      ========================================================================== */
   async function login(usernameOrId, password) {
     enforceNonPengurusPasswordResetEpoch();
+    enforceTargetedAccountUnlock();
     const cleanId = normalizeId(usernameOrId);
     const cleanPass = String(password || '').trim();
 
@@ -289,7 +328,7 @@
     // Jika data_pegawai_manifest.js belum selesai dimuat (misalnya jaringan HP lambat), muat otomatis
     if (pegawaiList.length === 0 && typeof fetch === 'function') {
       try {
-        const resp = await fetch('data_pegawai_manifest.js?v=20261124f');
+        const resp = await fetch('data_pegawai_manifest.js?v=20261222a');
         if (resp.ok) {
           const txt = await resp.text();
           const arrMatch = txt.match(/window\.KOMKEP_PEGAWAI_717\s*=\s*(\[[\s\S]*?\]);/);
@@ -570,7 +609,7 @@
     let pegawaiList = Array.isArray(window.KOMKEP_PEGAWAI_717) ? window.KOMKEP_PEGAWAI_717 : [];
     if (pegawaiList.length === 0 && typeof fetch === 'function') {
       try {
-        const resp = await fetch('data_pegawai_manifest.js?v=20261124f');
+        const resp = await fetch('data_pegawai_manifest.js?v=20261222a');
         if (resp.ok) {
           const txt = await resp.text();
           const arrMatch = txt.match(/window\.KOMKEP_PEGAWAI_717\s*=\s*(\[[\s\S]*?\]);/);
