@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Direktori &amp; Infografis Perawat/Bidan per Unit — RSUD dr. Soedarso</title>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <style>
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: var(--card-border); border-radius: 9999px; }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-5 space-y-5">
+
+    <!-- Header -->
+    <header class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-4 border-b border-[var(--card-border)]">
+      <div>
+        <div class="flex items-center gap-2 flex-wrap">
+          <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">RSUD dr. Soedarso</span>
+          <span class="text-xs text-[var(--muted-foreground)]">Update ND 400.7/276/Kep/RSUD • 22 Des 2026</span>
+        </div>
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight mt-1.5">Direktori &amp; Infografis Tenaga Perawat dan Bidan per Unit</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] mt-0.5">Pilih unit di sebelah kiri untuk melihat karakteristik PK, pendidikan, status kepegawaian, serta daftar nama dan NIP/NIK.</p>
+      </div>
+      <div class="flex items-center gap-2 self-start sm:self-auto">
+        <button id="btnResetAll" class="px-3 py-1.5 rounded-lg text-xs font-medium border border-[var(--card-border)] bg-[var(--card)] hover:opacity-80 transition cursor-pointer">
+          Semua Unit (<span id="hdrTotal">724</span>)
+        </button>
+      </div>
+    </header>
+
+    <!-- Global KPI Strip -->
+    <section class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4">
+        <div class="text-xs text-[var(--muted-foreground)] font-medium">Total Tenaga Aktif</div>
+        <div id="kpiTotal" class="text-2xl font-bold tabular-nums mt-1">724</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">Perawat &amp; Bidan terdaftar</div>
+      </div>
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4">
+        <div class="text-xs text-[var(--muted-foreground)] font-medium">Perawat / Bidan</div>
+        <div class="text-2xl font-bold tabular-nums mt-1"><span id="kpiPerawat">653</span> <span class="text-sm font-normal text-[var(--muted-foreground)]">/ <span id="kpiBidan">71</span></span></div>
+        <div class="w-full h-1.5 rounded-full bg-[var(--background)] overflow-hidden mt-2 flex">
+          <div id="kpiProfBar" class="h-full bg-[var(--chart-1)]" style="width:90%"></div>
+          <div class="h-full bg-[var(--chart-3)] flex-1"></div>
+        </div>
+      </div>
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4">
+        <div class="text-xs text-[var(--muted-foreground)] font-medium">Unit / Ruangan</div>
+        <div id="kpiUnits" class="text-2xl font-bold tabular-nums mt-1">66</div>
+        <div class="text-xs text-[var(--muted-foreground)] mt-1">Termasuk Chest Pain Unit (baru)</div>
+      </div>
+      <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4">
+        <div class="text-xs text-[var(--muted-foreground)] font-medium">Terkredensial / Ber-PK</div>
+        <div id="kpiCred" class="text-2xl font-bold tabular-nums mt-1">—</div>
+        <div id="kpiCredSub" class="text-xs text-[var(--muted-foreground)] mt-1">—% dari total tenaga</div>
+      </div>
+    </section>
+
+    <!-- Main Master-Detail Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+      <!-- Left: Unit Selector -->
+      <aside class="lg:col-span-4 xl:col-span-3 rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
+        <div class="p-3.5 border-b border-[var(--card-border)] space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h2 class="text-sm font-semibold">Daftar Unit (<span id="unitListCount">66</span>)</h2>
+            <button id="btnSortUnit" class="text-xs px-2 py-1 rounded border border-[var(--card-border)] text-[var(--muted-foreground)] hover:text-[var(--foreground)] cursor-pointer">
+              Urut: Terbanyak
+            </button>
+          </div>
+          <input id="unitSearch" type="text" placeholder="Cari nama unit..." class="w-full px-3 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--card-border)] focus:outline-none focus:border-[var(--primary)]" />
+        </div>
+        <div id="unitList" class="max-h-[420px] lg:max-h-[680px] overflow-y-auto divide-y divide-[var(--card-border)]"></div>
+      </aside>
+
+      <!-- Right: Unit Infographic & Staff Table -->
+      <main class="lg:col-span-8 xl:col-span-9 space-y-4 min-w-0">
+
+        <!-- Unit Banner -->
+        <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div>
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 id="activeUnitTitle" class="text-lg font-bold">Semua Unit / Ruangan</h2>
+              <span id="activeUnitBadge" class="hidden px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--success)]/15 text-[var(--success)]">UNIT BARU</span>
+            </div>
+            <p id="activeUnitSub" class="text-xs text-[var(--muted-foreground)] mt-0.5">Menampilkan ringkasan dan daftar seluruh tenaga keperawatan &amp; kebidanan RSUD dr. Soedarso.</p>
+          </div>
+          <div class="flex items-center gap-1.5 bg-[var(--background)] p-1 rounded-lg border border-[var(--card-border)] self-start">
+            <button data-view="both" class="view-btn px-2.5 py-1 rounded text-xs font-medium bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer">Semua</button>
+            <button data-view="chart" class="view-btn px-2.5 py-1 rounded text-xs font-medium text-[var(--muted-foreground)] cursor-pointer">Infografis</button>
+            <button data-view="table" class="view-btn px-2.5 py-1 rounded text-xs font-medium text-[var(--muted-foreground)] cursor-pointer">Tabel</button>
+          </div>
+        </div>
+
+        <!-- Infographic Section -->
+        <section id="infographicSection" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <!-- Card 1: PK Donut -->
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 flex flex-col">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Jenjang Klinis (PK / BP)</h3>
+            <div class="flex items-center gap-4 mt-3 flex-1">
+              <div id="pkDonut" class="shrink-0"></div>
+              <div id="pkLegend" class="space-y-1.5 text-xs flex-1 min-w-0"></div>
+            </div>
+          </div>
+
+          <!-- Card 2: Pendidikan Bars -->
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 flex flex-col">
+            <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Kualifikasi Pendidikan</h3>
+            <div id="eduBars" class="space-y-2.5 mt-3 flex-1"></div>
+          </div>
+
+          <!-- Card 3: Status & Profesi -->
+          <div class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] p-4 flex flex-col justify-between">
+            <div>
+              <h3 class="text-xs font-semibold uppercase tracking-wider text-[var(--muted-foreground)]">Status Kepegawaian</h3>
+              <div id="statusBars" class="space-y-2.5 mt-3"></div>
+            </div>
+            <div class="pt-3 mt-3 border-t border-[var(--card-border)] flex items-center justify-between text-xs">
+              <span class="text-[var(--muted-foreground)]">Komposisi Profesi</span>
+              <span id="unitProfRatio" class="font-semibold tabular-nums">—</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Staff Table Section -->
+        <section id="tableSection" class="rounded-xl border border-[var(--card-border)] bg-[var(--card)] overflow-hidden">
+          <!-- Filter Bar -->
+          <div class="p-3.5 border-b border-[var(--card-border)] flex flex-wrap items-center gap-2.5">
+            <input id="staffSearch" type="text" placeholder="Cari nama atau NIP/NIK..." class="flex-1 min-w-[180px] px-3 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--card-border)] focus:outline-none focus:border-[var(--primary)]" />
+            <select id="filterPk" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--card-border)]">
+              <option value="">Semua PK</option>
+            </select>
+            <select id="filterEdu" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--card-border)]">
+              <option value="">Semua Pendidikan</option>
+            </select>
+            <select id="filterStatus" class="px-2.5 py-1.5 rounded-lg text-xs bg-[var(--background)] border border-[var(--card-border)]">
+              <option value="">Semua Status</option>
+            </select>
+          </div>
+
+          <!-- Table -->
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-[var(--card-border)] bg-[var(--background)]/60 text-[var(--muted-foreground)]">
+                  <th class="py-2.5 px-3 font-semibold w-10">No</th>
+                  <th class="py-2.5 px-3 font-semibold">Nama &amp; Profesi</th>
+                  <th class="py-2.5 px-3 font-semibold">NIP / NIPPPK / NIK</th>
+                  <th id="thUnit" class="py-2.5 px-3 font-semibold">Unit</th>
+                  <th class="py-2.5 px-3 font-semibold">PK / Jenjang</th>
+                  <th class="py-2.5 px-3 font-semibold">Pendidikan</th>
+                  <th class="py-2.5 px-3 font-semibold">Status</th>
+                </tr>
+              </thead>
+              <tbody id="staffTbody" class="divide-y divide-[var(--card-border)]"></tbody>
+            </table>
+          </div>
+
+          <!-- Pagination -->
+          <div class="px-4 py-3 border-t border-[var(--card-border)] flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--muted-foreground)]">
+            <div id="tableInfo">Menampilkan 0 data</div>
+            <div class="flex items-center gap-1.5">
+              <button id="prevPage" class="px-2.5 py-1 rounded border border-[var(--card-border)] bg-[var(--background)] disabled:opacity-40 cursor-pointer">Sebelumnya</button>
+              <span id="pageLabel" class="px-2 tabular-nums">1 / 1</span>
+              <button id="nextPage" class="px-2.5 py-1 rounded border border-[var(--card-border)] bg-[var(--background)] disabled:opacity-40 cursor-pointer">Berikutnya</button>
+            </div>
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script>
+    const RAW = {"dicts":{"j":["NIP","NIPPPK","NIK"],"k":["Bidan","Perawat"],"s":["PNS","PPPK","BLUD","PPPK PARUH WAKTU"],"u":["POLI OBSTETRI DAN GYNEKOLOGI","CENDANA","OK BEDAH SENTRAL","RAMIN","B (PERINATOLOGI)","BIDANG PENGEMBANGAN PROFESI","HUKUM, HUMAS, PEMASARAN DAN ORGANISASI","MANAJER PELAYANAN PASIEN (MPP)/INSTALASI RAWAT INAP","INSTALASI GAWAT DARURAT (IGD)","INSTALASI STERILISASI DAN BINATU","OK IGD","CAMAR (KEMOTERAPI)","PJT","MAHONI","HEMODIALISA (HD)","RAWAT INAP ISOLASI PARU","HCU UMUM","ARWANA","A (ANAK)","POLI PERAWATAN LUKA DAN STOMA","KAKAP","ICU","POLI ANESTESI","PPT","MERANTI","NICU","ULS","KERAPU","ICVCU","IGD TRANSIT","SINGKUT BULUH","CHEST PAIN UNIT","POLI BEDAH ONKOLOGI","PICU","POLI BEDAH SYARAF","POLI VCT MELATI","POLI BEDAH PLASTIK","POLI BEDAH DIGESTIF","POLI ESWL","POLI TB MDR","UNIT MEDIK SENTRAL (UMS)","POLI KULIT DAN KELAMIN","CATHLAB","POLI THT","POLI PENYAKIT DALAM","KOMITE PENCEGAHAN DAN PENGENDALIAN INFEKSI (PPI)","POLI KEDOKTERAN JIWA","POLI ANAK","POLI TINDAKAN BEDAH","BIDANG KEPERAWATAN DAN KEBIDANAN","INSTALASI RAWAT JALAN","THALASEMIA","INSTALASI KEDOKTERAN NUKLIR DAN TERAPI MOLEKULER","POLI TB DOTS","POLI ORTOPEDI","POLI BEDAH THORAK DAN KARDIOVASKULER","POLI JANTUNG","KEMOTERAPI (ODC)","POLI GASTROENTERO HEPATOLOGI","POLI SYARAF","POLI BEDAH UMUM","POLI BEDAH ANAK","RADIOLOGI","POLI MATA","POLI PARU","RADIOTERAPI"],"d":["D-III Kebidanan","S1 / D-IV Kebidanan","Profesi Bidan","D-III Keperawatan","Profesi Ners","S2 / Magister","S1 / D-IV Keperawatan","Belum Tercatat"],"pk":["Belum Tercatat","Belum Tercantum","BP III","BP II","BP I","PK II","PK III","PK I","Pra PK","PK II (Proses)","PK I (Proses)","PK I supervisi (Proses)","PK III (Proses)"]},"rows":[["197705142006042023",0,"AGUSTINA, A.Md.Keb",0,0,0,0,0],["198105262023212003",1,"ASIH TUGASWATI, S.ST",0,1,1,1,0],["197704092003122007",0,"Bdn. APRILLINA, S.T.KEB",0,0,2,2,0],["198605102008032001",0,"Bdn. BENEDIKTA MARIA MARGIASTUTI, S.Tr.Keb.",0,0,1,2,0],["198408132008032001",0,"Bdn. DAYANG THIO DORA MARLIN, S.Tr.Keb.",0,0,3,2,1],["197410182000122005",0,"Bdn. ELY LIDIAWATI, S.Tr.Keb",0,0,3,2,1],["197209031992032004",0,"Bdn. EMELIA ROSITA, S.Tr",0,0,4,2,0],["197005021989112001",0,"Bdn. EVILITA RATNAWATI, SST",0,0,1,2,2],["198410092005022001",0,"Bdn. FEBRYANITA, , S.ST",0,0,5,2,0],["197706262005022001",0,"Bdn. HENDRIKA, S.Tr.Keb.",0,0,4,2,0],["197803082005022002",0,"Bdn. HENI KUSUMAWATI, S.Tr",0,0,4,2,0],["197108051991022001",0,"Bdn. KARTIYA AGUSTINA, S.Tr.Keb",0,0,1,2,0],["197309262006042010",0,"Bdn. NORMALIA SUMARINI, S.Tr.Keb",0,0,1,2,3],["198703252008032001",0,"Bdn. NOVA REZEKI HUSADA, S.T.Keb",0,0,1,2,2],["197809072006042011",0,"Bdn. ROSITA, S.Tr.Keb.",0,0,1,2,0],["198402082006042011",0,"Bdn. ROSLIA, S.Tr.Keb",0,0,1,2,0],["198010222009032003",0,"Bdn. SHANTY, S.Tr.Keb.",0,0,3,2,0],["197408061994032002",0,"Bdn. SRI LESTARI MJ., S.T.",0,0,0,2,0],["198510212008032001",0,"Bdn. SRI RAHAYU, S.Tr.Keb",0,0,1,2,2],["197007211990032007",0,"CARTIKAH SARI, SST",0,0,6,1,0],["199306222023212016",1,"DEBORA SIDABUTAR, Am.Keb",0,1,4,0,0],["198512292023212013",1,"DESI DARIWATI, S.ST",0,1,1,1,0],["198905092010012003",0,"DESY CHRISTIA DEVI, A.Md.Keb",0,0,1,0,2],["198412292023212011",1,"DEWI FATMA SUSANTI, A.Md.Keb",0,1,3,0,3],["198205292006042012",0,"DIANA RACHMAWATI, S.ST",0,0,1,1,2],["197703012006042021",0,"DINA SUSILAWATI, S.Tr.Keb",0,0,0,1,2],["198111072005022006",0,"DWI SUPRIYATI, S.ST",0,0,1,1,0],["198710312010012011",0,"ENY WINTARI, A.Md.Keb",0,0,1,0,0],["198502182009032002",0,"EVA ASTARI, S.T.Keb",0,0,3,1,0],["197805052003122011",0,"F.SURAYNIWATY, S.ST",0,0,1,1,0],["198411032006042007",0,"HAMNI HAUDLINA, A.Md.Keb",0,0,1,0,0],["6171055303860006",2,"Heni Purnama, A.Md.Keb",0,2,1,0,0],["199010212023212008",1,"HERAWATI, A.Md.Keb",0,1,4,0,0],["6171034909930006",2,"Ira Dwi Anggraini, A.Md.Keb",0,2,1,0,3],["197508022005022001",0,"IRMA SOESANTI, A.Md.Keb",0,0,1,0,0],["197605132005022004",0,"IRMA SONBAIT, A.Md.Keb",0,0,3,0,2],["198908092023212010",1,"KUNANTI GUSTINING HARTA, A.Md.Keb",0,1,3,0,0],["199112082020122019",0,"LIA DESIANTI, A.Md.Keb",0,0,1,0,2],["197907222006042004",0,"LIDIA YATI PARLINA, A.Md.Keb",0,0,4,0,0],["198512122014022001",0,"LINA INTARTI, S.Tr.Keb",0,0,3,1,0],["199202122023212014",1,"LINDRIANTI, A.Md.Keb",0,1,1,0,0],["199208062023212013",1,"MELATI, A.Md.Keb",0,1,3,0,0],["6101084202940003",2,"Mersi Arsita, A.Md. Kep",0,2,4,3,0],["198905052014032001",0,"MIELDA JUMARIA, S.Tr.Keb",0,0,3,1,0],["6112016505940005",2,"Nanda Zulfiani, A.Md.Keb",0,2,4,0,0],["199404042023212022",1,"NANIK KOMARIAH, A.Md.Keb",0,1,1,0,4],["197412292000122003",0,"NATALIA, S.ST",0,0,3,1,0],["198006172006042012",0,"NIKKI, A.Md.Keb",0,0,1,0,2],["197706092005022004",0,"NUR MAJIDI, S.Tr.Keb.",0,0,0,1,0],["199009232015032001",0,"NUR UTAMI, A.Md",0,0,3,0,0],["198303012005022001",0,"NUR'AINI RATNASARI, S.T.KEB",0,0,7,1,0],["199103312022042001",0,"PITRIA DIYAH SRIKANTHI, A.Md Keb",0,0,1,0,3],["198710052009032006",0,"PRAFITA SARI, A.Md.Keb",0,0,1,0,0],["199004122023212013",1,"RAMADANIATI, A.Md.Keb",0,1,3,0,0],["199802062020122009",0,"SILVI FEBRITA AYUNINGTYAS, A.Md.Keb.",0,0,3,0,0],["197811282010012008",0,"SITI MARYAM, S.ST",0,0,3,1,0],["197801262006042011",0,"SITI SA'ADAH, A.Md.Keb",0,0,1,0,2],["198404192023212005",1,"SITTY RAHNITA HARAHAP, A.Md.Keb",0,1,6,0,0],["199011062014022001",0,"SOFIANI, A.Md.Keb",0,0,1,0,3],["198706202009032002",0,"SRI JUANITA SUWITO, S.ST",0,0,3,1,0],["197307262006042007",0,"SRI JULI RUSNIKA R, A.Md,Keb",0,0,3,0,0],["197802072005022001",0,"SRI SURYANI, A.Md.Keb",0,0,4,0,0],["199208162014032001",0,"SRI UTAMI PRIYANTI, A.Md.Keb",0,0,3,0,0],["6109047009910002",2,"Trini Mamik Utani, A.Md.Keb",0,2,8,0,0],["198906302011012001",0,"URSULA SWASTIKA LINTUNGSARI, S.Tr.Keb",0,0,4,1,0],["199012242023212010",1,"YAYUK KURNIASIH, A.Md.Keb",0,1,4,0,0],["198606032010012017",0,"YENI DINA FITRIA, A Md Keb",0,0,1,0,2],["198801082011012003",0,"YULIA YANTRIHETI, A.Md.Keb",0,0,4,0,2],["199006152023212014",1,"YULIANA PRATIWI, A.Md.Keb",0,1,1,0,3],["196709291987032004",0,"YUSNIDHA, S.Tr.Keb",0,0,3,1,0],["197108271991022001",0,"ZAM'AH, A.Md.Keb",0,0,3,0,0],["198304212006041019",0,"A.M. ASLAMUNIZAR, A.Md.Kep",1,0,9,3,0],["197203061994031003",0,"ABANG MOHAMAD IDHAM SAHIAN, A.Md.Kep",1,0,10,3,0],["6112081106900002",2,"Abdul Haqiqi, A.Md.Kep",1,2,10,3,5],["198103252023212004",1,"ADE INDRIANA, A.Md.Kep",1,1,11,3,0],["199403042024212030",1,"ADE MARIANINGSIH, A.Md.Kep",1,1,12,3,5],["6102015806990001",2,"Ade Yunita Rizki Saputri A.Md.Kep",1,2,13,3,1],["199205032015021001",0,"ADHITYA NURCAHYA DIMAS PUTRA, A.Md.Kep",1,0,2,3,5],["197911102009041001",0,"ADIANTO, A,Md.Kep",1,0,8,3,6],["6112050610920005",2,"Agus Salim A.Md.Kep",1,2,14,3,0],["198608242025212012",1,"AGUS SARIYANTI, A.md, Kep",1,1,15,3,5],["6108016208960007",2,"Agustin Risma Yuwana, S.Kep., Ners",1,2,16,4,1],["199208292023211005",1,"AHMAD MUNIR ZUBAIRI, S.Kep.,Ns",1,1,17,4,5],["199010032020121011",0,"AKHMAD SYARIFUDDIN, A.Md.Kep",1,0,8,3,7],["6171030705990004",2,"Akmal Dzulfiqar Nuraulia Arief S.Kep. Ners",1,2,13,4,8],["198808012022212002",1,"AKWILA RIAN SUNIA, A.Md.Kep.",1,1,18,3,7],["197410191998031002",0,"ALAM MASTAR HARAHAP, S.Kep, Ners",1,0,19,4,6],["199007102024211018",1,"ALBERTUS HARKEL, A.Md.Kep",1,1,20,3,5],["6171044511990007",2,"Alfiyyah Nur Rizqi S.Kep. Ners",1,2,21,4,7],["199308012020121021",0,"ALFONSUS AGUS AINARO SIMAMORA, S.Kep.Ns, M.H.",1,0,16,5,5],["197811142003122012",0,"ALIET SAFITRI, A.Md.Kep",1,0,22,3,6],["6112014905000007",2,"Alya Salsabila S.Tr.Kep Ners",1,2,23,4,8],["198902192010012004",0,"AMELIA SUSHANTI, A.Md.Kep",1,0,14,3,6],["197909172005021004",0,"ANAS SEPYADI, S.Kep",1,0,15,6,6],["3401107107980001",2,"Anastasia Nabila Putri Ayu, A.Md.Kep",1,2,24,3,0],["6101171801980003",2,"Andre Ramadan",1,2,18,7,5],["199205072025212033",1,"ANGGRI MULIAWATI, S.Kep. Ners",1,1,23,4,7],["198202082009032003",0,"ANISAH, A.Md.Kep",1,0,25,3,5],["6171016102010006",2,"Annisa Nabila Putri Ayu A.Md.Kep",1,2,26,3,8],["198204292003122005",0,"APRIYANI, A.Md.Kep",1,0,8,3,6],["6101042311930005",2,"Ardi, S. Kep., Ners",1,2,13,4,9],["198304232006041010",0,"ARDILES, A.Md.Kep",1,0,8,3,6],["6171032207920001",2,"Ardiyanto, S.Kep., Ners",1,2,8,4,0],["199106152014021001",0,"ARDYAN WANTO HADI, A.Md.Kep",1,0,2,3,7],["6112052703960001",2,"Ari Setiawan, A.Md.Kep",1,2,17,3,5],["6112011001950008",2,"Ari Triono S.Kep. Ns",1,2,21,4,5],["6105010404960002",2,"Arie Estu Prasetiyo Redy S.Kep. Ns",1,2,17,4,7],["199311222023212015",1,"ARINI CHASANATI, Amd.Kep",1,1,24,3,5],["199002092024211004",1,"ARIS DARMAWAN, A.Md.Kep",1,1,27,3,5],["198410062023212005",1,"ARISTA SARI, A.Md.Kep",1,1,15,3,6],["198708132010011005",0,"ARSENIUS, A.Md.Kep",1,0,2,3,5],["198508032009031001",0,"ASEP DIYAFERIENDI, S.Tr",1,0,26,6,6],["199102232015022002",0,"ASQOHA NASBHARA, S.Kep",1,0,28,6,5],["198308062010012017",0,"ASRIANI, A.Md.Kep",1,0,21,3,6],["199304192015022002",0,"ASTRI DWI UTAMI, A.Md.Kep",1,0,29,3,5],["198306212023212005",1,"ASTUTI, A.Md.Kep",1,1,27,3,7],["198809262023212026",1,"AUSELIA FADILLA, A.Md.Kep",1,1,11,3,5],["199401052022042002",0,"AYU RIZKI SASMITA, A.Md.Kep.",1,0,18,3,0],["198401172009031002",0,"AZIZ MATHORI, A.Md.Kep",1,0,14,3,6],["198806012024212020",1,"AZMI YUNI RAHMAN, S.Kep.,Ns.",1,1,14,4,5],["6171030709960007",2,"Azwar Anas, S.Kep., Ners",1,2,30,4,7],["198112222011011001",0,"BAKAR, A.Md.Kep",1,0,10,3,6],["6108044310000003",2,"Belinda Trisna Lystia Octorisa, S.Tr.Kep., Ners",1,2,17,4,7],["6105015906950002",2,"Bella Pratiwi, S.Kep.,Ners",1,2,24,4,9],["199503122023211003",1,"BERNADO, A.Md.Kep",1,1,20,3,5],["6103025612950001",2,"Bibiana Oktaviana, Amd.Kep",1,2,21,3,7],["6103072201970002",2,"Billi Eden Saputra",1,2,31,7,9],["198601012022212014",1,"CHANDRAWATY, A.Md.Kep.",1,1,26,3,7],["198309232022212001",1,"CHERIA, A.Md.Kep.",1,1,28,3,6],["199112192015021001",0,"CHRISTOPER SINAMBELA, S.Kep",1,0,28,6,5],["6111015212910002",2,"Cici Desmuantika",1,2,14,7,10],["6107026605940001",2,"Cornelia Heppy Mei S.Kep. Ners",1,2,24,4,8],["198812152011011002",0,"D.DEFFRI ABIN, A.Md.Kep",1,0,10,3,0],["197503022000032005",0,"DAHLIANA, A.MK",1,0,25,3,6],["197507181995031002",0,"DARMANSYAH, S.Kep",1,0,32,6,6],["198502032022212003",1,"DARMIANA, A.Md.Kep.",1,1,2,3,6],["197302141998032002",0,"DASIH MINARTI, S.Kep. Ners",1,0,27,4,6],["6103120408900002",2,"David Henry Simanjuntak A.Md.Kep",1,2,10,3,1],["198506162014022001",0,"DEBY JUNARSIH, A.Md.Kep",1,0,21,3,6],["6171026410990001",2,"Dede Nursamsiah S.Kep. Ners",1,2,17,4,8],["6172016109000003",2,"Delia Mentari, S.Kep., Ners",1,2,23,4,7],["198910172015022004",0,"DELVI AFRIANTI, A.Md.Kep",1,0,21,3,5],["6108030112960001",2,"Demi Kristianto,S.Kep.Ners",1,2,8,4,7],["198210272009031002",0,"DENI KARDANI, A.Md.Kep",1,0,11,3,6],["6103205912900002",2,"Denissa Muliawati Wijaya S.Kep. Ners",1,2,16,4,5],["6112065607960002",2,"Desi Ekasari. S. Kep., Ns",1,2,18,4,10],["6108044612020002",2,"Desi Fitriani A.Md.Kep",1,2,15,3,7],["6171026012950008",2,"Desi Marisna, S.Kep., Ners",1,2,18,4,7],["198612052011012005",0,"DESY KURNIA SARI, A.Md.Kep",1,0,4,3,6],["198412062010012019",0,"DEVI NOVIANTI, A.Md.Kep",1,0,15,3,5],["198008192006042010",0,"DIAH HARTINI, A.Md.Kep",1,0,18,3,0],["199507272023212010",1,"DIAH PUSPITA SARI, S.Kep.,Ners",1,1,31,4,7],["198709042014022001",0,"DIAN SAPUTRI, S.Kep.Ners",1,0,21,4,6],["197712052000032002",0,"DIAN SUSANTI, A.Md.Kep",1,0,18,3,0],["198901152014022001",0,"DIAN UTAMI, A.Md.Kep",1,0,28,3,5],["199507152025212002",1,"DIANA PAULA, A.md,Kep",1,1,24,3,5],["197501211998032003",0,"DIANA, A.Md.Kep",1,0,33,3,6],["6101042112910003",2,"Didi Heriyadi, A.Md.Kep",1,2,8,3,0],["199210092015021001",0,"DIDI PURNOMO, A.Md.Kep",1,0,2,3,5],["6171034204960011",2,"Dila Aprilia Saraswaty A.Md.Kep",1,2,15,3,7],["6171022804990008",2,"Dimas Fiqri Harianda S.Kep. Ners",1,2,13,4,0],["6171030702960010",2,"Dimas Setiawan, A.Md.Kep",1,2,8,3,6],["198912072014021001",0,"DIMAS YOSUA HASIBUAN, S.Kep.Ners",1,0,10,4,6],["199604242020122023",0,"DINA ADHILA, S.Kep.Ns",1,0,4,4,7],["198909132024212019",1,"DINY SEFVIYANTI, A.Md.Kep",1,1,23,3,5],["198511092023212004",1,"DIONESIA DEWI, A.Md.Kep",1,1,18,3,0],["199007022023211003",1,"DIPO WIBISONO, S.Kep.,Ns",1,1,20,4,5],["199109032024211017",1,"DODI CAHYADI, A.Md.Kep",1,1,21,3,7],["6112011909960008",2,"Doni Saputra, Amd.Kep",1,2,8,3,5],["197805202009032001",0,"DWI SRI ASTUTI, AMd.Kep",1,0,27,3,6],["6103116103980001",2,"Dwiana Lestari S Kep Ns",1,2,33,4,7],["198605312011011002",0,"DWINANDA HURIP GATRA, A.Md.Kep",1,0,21,3,6],["198404042022212008",1,"DYNA RATIANINGSIH, A.Md, Kep",1,1,8,3,6],["6171034411010006",2,"Dzakiyya A.Md.Kep",1,2,17,3,7],["3305166510950002",2,"Efi Nuriyanti S Kep Ns",1,2,21,4,5],["199002252011012002",0,"EKA EFRIYANTI, S.Kep.,Ners.",1,0,14,4,5],["198805022014022002",0,"EKA PURWANINGSIH, A.Md.Kep",1,0,12,3,5],["199306122015021002",0,"EKO SAPTUDIN, A.Md.Kep",1,0,8,3,5],["196811271988122001",0,"ELA NURSANTI, A.Md.Kep",1,0,34,3,0],["199209212020122020",0,"ELFIRA, S.Kep, Ns.",1,0,4,4,5],["198508142011012004",0,"ELISABETH ANGELA, A.Md.Kep",1,0,30,3,6],["6106176806960001",2,"Eliza Kurniasih S Kep Ners",1,2,18,4,7],["197804182003122006",0,"ELLA ANGREINI MUTIA, AMK",1,0,2,3,5],["196911041990122001",0,"ELLY KERTAWATI, A.Md.Kep.",1,0,18,3,6],["6111055302000001",2,"Elly Kuwanti S.Kep. Ners",1,2,24,4,8],["197512062005022001",0,"ELLY LIDYAWATI, A.MD.KEP",1,0,2,3,0],["198107102003122007",0,"ELLY YULIANTI KARNITA, S.Kep.Ners",1,0,10,4,6],["198604132009032002",0,"ELSIH APRIANI, A.Md.Kep",1,0,15,3,6],["198310142022212007",1,"EMI SETYANINGSIH, Ners",1,1,2,4,0],["198009172003122002",0,"EMY PUJI ASTUTY, A.Md.Kep",1,0,16,3,0],["197705301996022002",0,"EMY SUYANTI, S.K.M",1,0,35,6,0],["6112066612930003",2,"Endah Kusumawardani S.Kep. Ners",1,2,12,4,5],["6171010605990014",2,"Endang Fiqhi Arkananda,. S.Tr. Kep., Ners",1,2,29,4,7],["198309112022212003",1,"ENI SURYANI, A.Md.Kep.",1,1,8,3,6],["198712122014022001",0,"EPIFANA CATURACHMY, S.Kep.Ners",1,0,10,4,6],["6112016310980001",2,"Eprina Utami S.Tr.Kep",1,2,16,6,7],["6171015207980001",2,"Era Elfarina, S.Tr.Kep.Ns",1,2,13,4,9],["199301272025211099",1,"Eric Z, A.Md.Kep",1,3,36,3,7],["198801062010012008",0,"ERNA WAGIARTI, A.Md.Kep",1,0,12,3,6],["198004172005022005",0,"ERNI SUSANTI, A.Md.Kep",1,0,11,3,6],["198807152023212012",1,"ERNIA WATI, S.Kep.,Ns",1,1,33,4,6],["6112016707930003",2,"Ester Ria Tuahmi Boru Saragih, S.Kep.Ners",1,2,15,4,1],["6112095008900001",2,"Eurika S.Kep. Ners",1,2,23,4,1],["198408032023212007",1,"EVA HESTY LASTARI, A.Md.Kep",1,1,37,3,7],["6171036610950010",2,"Eva Muzdhalifah As Seggaf., S.Kep Ners",1,2,27,4,10],["198203292005022002",0,"EVA ZULYANA, A.Md.Kep",1,0,38,3,6],["197005051989112001",0,"EVI SYAFARIAH, A.Md.Kep",1,0,39,3,6],["197307161996032006",0,"EVI YULIANA, A.MK",1,0,10,3,6],["199505072020121014",0,"EZRA PRABELLA PANENTU, A.Md.Kep",1,0,2,3,7],["6171035806920004",2,"Fadiyah S.Kep Ners",1,2,33,4,7],["199303132023212021",1,"FAHRUNISAH, Amd.Kep",1,1,15,3,5],["199201022015021001",0,"FAKHRUR RAZI, A.Md.Kep",1,0,16,3,5],["6172010703970004",2,"Farid Fristyantama S.Kep Ns",1,2,8,4,7],["199505042025211046",1,"FARIQUN ANWAR, KEP",1,1,16,3,1],["198903202020121011",0,"FASHLIYADI, A.Md.Kep",1,0,28,3,5],["6171045208930016",2,"Fatimah, S.Kep, Ners",1,2,20,4,5],["199207192020121013",0,"Febri Anugrah, S.Kep., Ns",1,0,14,4,5],["6171064202040002",2,"Febri Yanti Putri Arini, A.Md. Kep",1,2,17,3,11],["197002081991032011",0,"FIDHNIARNI, A.Md.Kep",1,0,40,3,0],["6112065609020004",2,"Fika Marantika A.Md.Kep",1,2,26,3,8],["199207092014021001",0,"FIRCIUS ADINATA, A.Md.Kep",1,0,10,3,0],["198706012014022001",0,"FITRA HASTI, A.Md.Kep",1,0,4,3,5],["199005012024212037",1,"FITRI NASTITI, A.Md.Kep",1,1,26,3,7],["6108035302960001",2,"Fitri Retno Widihastuti A.Md.Kep",1,2,20,3,7],["198706052011012010",0,"FITRIA SENORITA, A.Md.Kep",1,0,28,3,5],["6171066909950002",2,"Fransisca Sisca Pratiwi A.Md.Kep",1,2,21,3,1],["198206032023212004",1,"GALUH FONAM PUSPITA DEWI, A.Md.Kep",1,1,16,3,6],["197401271999032005",0,"HADIJAH, A.Md.Kep.",1,0,41,3,0],["197612182000122003",0,"HANIPAH, S.Tr.Kep",1,0,36,6,0],["197711202009032002",0,"HAPISAH, A.Md.Kep",1,0,40,3,6],["197805172006042015",0,"HAPSARIANI, S.Kep.Ns",1,0,18,4,6],["197511112000122002",0,"HARTATI, S.Kep.Ns",1,0,2,4,6],["199010072014022001",0,"HASANATUN NISA, A.Md.Kep",1,0,18,3,6],["198706062010012014",0,"HELDA ANDRIYATI, A.Md.Kep",1,0,42,3,0],["197005201989031004",0,"HENDRA MEI, A.Md.Kep",1,0,43,3,0],["198702172010012003",0,"HENNY HARDIYANTY, S. Kep",1,0,2,6,0],["197407161996032002",0,"HENY YULIANTI, AMK",1,0,2,3,0],["198606052022211002",1,"HERKULANUS YUNUS, A.Md Kep.",1,1,2,3,7],["6171014709970001",2,"Herlingga Setya Nugraha S.Kep. Ners",1,2,15,4,1],["198501222023212003",1,"HERLIZA, A.Md.Kep",1,1,30,3,6],["6107156701940001",2,"Hernirin, S.Kep Ners",1,2,23,4,9],["198901132024211010",1,"HERO JANUARIANSYAH, AMd.Kep",1,1,27,3,5],["198404142022211003",1,"HERU SUPRIYONO, A.Md.Kep.",1,1,16,3,6],["197912242006041018",0,"HERWIN, A.Md.Kep",1,0,2,3,6],["198103172009031001",0,"HOBIR, A.Md.Kep",1,0,21,3,6],["196904291995031007",0,"IBNU DARMAWAN, S.Kep",1,0,10,6,6],["6103200710900009",2,"Ibnu Hadi Nugroho A.Md.Kep",1,2,10,3,5],["6110080901880001",2,"Ignasius S.Kep Ners",1,2,20,4,7],["198601102014022001",0,"IKA ARIYANI WIDIYANINGROM, A.Md.Kep",1,0,8,3,5],["199405202024212046",1,"IKA SAFUTRI, A.Md.Kep",1,1,23,3,7],["199205142014021001",0,"IMAM MUKHLIS ALFATHONI, A.Md.Kep",1,0,2,3,6],["199006042023211005",1,"IMAM MUNANDAR, S.Kep.,Ns",1,1,16,4,0],["197911062006042013",0,"INA ROSDIANA, A.Md.Kep",1,0,27,3,6],["199007272014022002",0,"INAWATI, A.Md.Kep",1,0,25,3,5],["198502122023212010",1,"INDAH FAULIZA, A.Md.Kep",1,1,2,3,0],["198904162011012003",0,"IRENE RATNA SARI, A.Md.Kep",1,0,21,3,6],["198607062009031001",0,"IRFAN KHAMIL, A.Md.Kep",1,0,14,3,6],["199103092015021003",0,"IRVAN FAZLYN, S.Kep.Ners",1,0,33,4,6],["198108062003121004",0,"IRVIN, A.Md.Kep",1,0,13,3,0],["6108060704920009",2,"Isidorus Maro, S.Kep, Ners",1,2,21,4,5],["198412292009032001",0,"ISMIRAHAYANI, S.Kep.Ners",1,0,44,4,6],["6179202061199000",2,"Isro Andria, S.Tr.Kep.,Ns",1,2,31,4,0],["199307312023212015",1,"ISTIQOMAH, S.Kep.,Ns",1,1,21,4,6],["6171041808860008",2,"Ivan Agus Priyono A.Md.Kep",1,2,26,3,8],["198205122003121006",0,"IWAN KURNIAWAN, A MK",1,0,14,3,6],["197603111995021001",0,"IWAN SETIAWAN, A.Md.Kep",1,0,42,3,6],["199110042014021001",0,"JAMALLUDDIN, A.Md.Kep",1,0,15,3,6],["6171024410960004",2,"Jamilah S.Kep.Ners",1,2,18,4,8],["198712092010012009",0,"JAMILAH, A.Md.Kep",1,0,16,3,6],["198501032010011013",0,"JANUARDI, A.Md.Kep",1,0,8,3,6],["199006242024211014",1,"JOHANES KRISTIAN FERICI, A.Md.Kep",1,1,12,3,5],["197307191998031004",0,"JULIANDRI, A.Md.Kep",1,0,2,3,6],["199107212022042001",0,"JULIAWATI, A.Md.Kep.",1,0,25,3,5],["198603112014021001",0,"K.ASDAKA, A.Md.Kep",1,0,8,3,5],["198801312011012001",0,"KARINA DHIAN UTAMI, A.Md.Kep",1,0,28,3,6],["198704012010012007",0,"KARMILA APRIYANI, A.Md.Kep",1,0,23,3,6],["197211041996032003",0,"KARMILA IRODAH, A.Md.Kep",1,0,2,3,0],["6106017110950002",2,"Katarina Oktaviana Dongoran S.Kep.Ners",1,2,13,4,8],["197101161993032009",0,"KESIA HUTAPEA, A.Md.Kep",1,0,26,3,6],["6171035102010002",2,"Khaira Ummah S.Kep. Ners",1,2,26,4,8],["199503282023212014",1,"KHAIRUNNISA, S.Kep.,Ns",1,1,20,4,7],["197708021997031008",0,"KHUSNU MULVI, S.K.M",1,0,45,6,0],["197202122000032008",0,"KRISTINA SIMBOLON, S.K.M",1,0,44,6,6],["199101082020122012",0,"KURNIA EKA SARI, S.Kep., Ns",1,0,28,4,5],["197807192005022003",0,"KURNIATIK, A.Md.Kep",1,0,13,3,0],["6102156912990001",2,"Laila Sari, S.Kep., Ners",1,2,23,4,0],["198509202022212009",1,"LIA ANDRIANI, S.Kep.,Ners.",1,1,2,4,5],["3211176105930001",2,"Lia Laeliah Sarpul S.Kep Ners",1,2,17,4,0],["6108024812840002",2,"Lidia Mardiana, A.Md.Kep",1,2,18,3,7],["198202092005022006",0,"LINDA AYU PARONIMASTA, S.Kep.Ns",1,0,15,4,6],["197012021995032006",0,"LINDA HERLINA PURBA, A.Md.Kep",1,0,23,3,6],["6112094501960003",2,"Lita Sahara Amd.Kep",1,2,20,3,5],["6171024710970002",2,"Lola Prianti S.Kep Ners",1,2,21,4,5],["199003162014022002",0,"LOLYTA LOVIANI, S.Kep.Ners",1,0,28,4,6],["3309036507959004",2,"Luluk Nur Wakhidah, S.Kep., Ns",1,2,30,4,7],["6171033008000001",2,"Luthfi Fadhlurrohman S.Kep Ns",1,2,15,4,7],["6101130611960002",2,"Luthfy Anshari, S.Kep., Ners",1,2,12,4,7],["197009101998031007",0,"M SEPARIA RUSSANTO, S.Kep, Ners",1,0,46,4,6],["197904081999031002",0,"M. AMIR, A.Md.Kep",1,0,8,3,6],["6112052909920002",2,"M. Luthfi",1,2,24,7,10],["196904211995032002",0,"MAHDALENA SILALAHI, A.Md. Kep",1,0,26,3,0],["199305102020122033",0,"MAISUNAH, A.Md. Kep",1,0,12,3,5],["198508102022212008",1,"MAJADANLIPAH, S.Kep.,Ners.",1,1,14,4,6],["198402032005021002",0,"MAMAN FIRMANSYAH, A.Md.Kep",1,0,2,3,0],["199002072015022002",0,"MARDIANI H. MARKASIM, A.Md.Kep",1,0,14,3,0],["197004201989112001",0,"MARHAENY SRI WINARTI, A.Md.Keb.",1,0,47,0,0],["6171034308980002",2,"Maria Olyvia Serena S.Kep Ners",1,2,29,4,7],["6112095309990001",2,"Marina S. Kep. Ners",1,2,17,4,8],["198602222011012005",0,"MARSELINA BERLIANTI, A.Md.Kep",1,0,33,3,6],["198804172025212012",1,"MARSELINA, A.Md.kep",1,1,17,3,5],["197704202006042014",0,"MARYANI, A.Md.Kep",1,0,40,3,0],["198902122023212014",1,"MARYATI, A.Md.Kep",1,1,33,3,5],["196908301996031002",0,"MASYHUDI, S.Tr",1,0,2,6,0],["197012071991022001",0,"MASYITHAH, A.Md.Kep",1,0,48,3,0],["199309022020121010",0,"MAULIDIN PURNAMA, A.Md.Kep",1,0,8,3,5],["6103102001930001",2,"Maurus Bill Hayden A.Md.Kep",1,2,15,3,5],["6171015801010001",2,"Maylan Azimah A.Md.Kep",1,2,21,3,7],["199208152014022001",0,"MEGA ELYSKA, A.Md.Kep",1,0,21,3,6],["6112015601900001",2,"Mega Mardhatillah, A.Md.Kep",1,2,20,3,0],["197905212003121004",0,"MEIYATA, AMK",1,0,49,3,0],["6112064807960002",2,"Meli Novianti A.Md.Kep",1,2,16,3,7],["198902172020122010",0,"MELIA JAYANTI, S.Kep,.Ns",1,0,18,4,5],["198604062024211003",1,"MI'RAJ JATENDRA, A.Md.Kep",1,1,24,3,5],["198406232022212006",1,"MIA RAMDHAYANI, S.Kep.,Ners.",1,1,16,4,0],["197002012000122002",0,"MINAH, A.Md.Kep",1,0,26,3,6],["6101055602000006",2,"Mira Silviana S.Kep. Ners",1,2,31,4,8],["198010192006042030",0,"MIRDAWATI, A Md.Kep",1,0,30,3,6],["198305232022211002",1,"MIRWAN SYA'BANI, S.Kep.,Ners.",1,1,19,4,0],["199105262020122017",0,"MITHA AYUNINGTIA, S.Kep., Ns.",1,0,21,4,5],["6112062404970004",2,"Mohammad Yoga Fatoni, S. Tr. Kep,. Ners",1,2,18,4,10],["6106017110950005",2,"Monika Oktaviani Dongoran S.Kep. Ns",1,2,20,4,7],["6171035205980003",2,"Monika Triyana S.Kep. Ners",1,2,8,4,7],["6171032712000018",2,"Muammar Adnandi S.Kep. Ners",1,2,15,4,8],["6171011407970010",2,"Muhammad Asyifa Reza S.Kep. Ns",1,2,29,4,7],["6171041301980009",2,"Muhammad Firdaus S.Kep. Ners",1,2,27,4,7],["6171021212980001",2,"Muhammad Ihza Faridzi S.Kep. Ners",1,2,24,4,8],["6171020502000006",2,"Muhammad Ilham A.Md.Kep",1,2,12,3,7],["199006022022211001",1,"MUHAMMAD KURNIAWAN, S.Kep.,Ners.",1,1,10,4,6],["199308192015021001",0,"MUHAMMAD MAULUDIN, A.Md.Kep",1,0,8,3,5],["198911022014021002",0,"MUHAMMAD MUSHLIHUDDIN, S.Kep.Ners",1,0,28,4,5],["6112030503990004",2,"Muhammad Rangga Rahmatillah A.Md.Kep",1,2,17,3,8],["198705172023211006",1,"MUHAMMAD SUTAN RAMDANNUR HARAHAP, S.Kep.,Ners",1,1,8,4,6],["198201052009031003",0,"MUHAMMAD WINDI, A.Md.Kep",1,0,26,3,0],["199704212022041001",0,"MUNAZZIL, A.Md.Kep",1,0,42,3,5],["6171054704990002",2,"Mutiara Aprianingsih S.Kep. Ns",1,2,33,4,7],["199412232023212010",1,"NADYA IMA MUSTIKA, S.Kep,Ners",1,1,30,4,7],["6171016205960014",2,"Nanda Alvionita, S.Kep.Ners",1,2,30,4,5],["6112064703010002",2,"Nanda Herlia",1,2,24,7,10],["6111031308940001",2,"Nasrullah S.Kep. Ns",1,2,23,4,0],["6171054307980001",2,"Nauly Annisa Dalimunthe S.Kep. Ners",1,2,17,4,7],["197512282005022005",0,"NELY JUHAIRAWATI, S.Kep Ners",1,0,7,4,0],["6111035408000002",2,"Neni Kurnia Hastari S.Kep. Ners",1,2,20,4,8],["197103092006042023",0,"NENI, S ST",1,0,22,1,0],["198109262006042020",0,"NENNY SRI WAHYUNI, A.Md.Kep",1,0,33,3,6],["6171036812010011",2,"Nensi Astarina, S.Tr.Kep.Ners",1,2,20,4,7],["198405192009031001",0,"Ners. RASNI, S.Kep",1,0,45,4,6],["197401282006042006",0,"NGATINI, A.Md.Kep",1,0,25,3,5],["198409232014022001",0,"NIA MERDHIKA, A.Md.Kep",1,0,18,3,0],["198605162023212009",1,"NIEKE ERAWATI, A.Md.Kep",1,1,50,3,0],["199007072014022001",0,"NIKA FARIYANTI, A.Md.Kep",1,0,25,3,5],["198810122014021001",0,"NIKOLAS BRUNO, A.Md.Kep",1,0,14,3,7],["6171036805980003",2,"Nirmala S.Kep. Ners",1,2,26,4,8],["199001242024212027",1,"NORLINDA KARTIKA, A.Md.Kep.",1,1,26,3,5],["197102181997031005",0,"NORMADANI, S.KM",1,0,2,6,0],["197503112005022002",0,"NOVA SUSANTI, A.MD.KEP",1,0,21,3,6],["6171045811970007",2,"Novarra Qus'inul Luvfianti S.Kep. Ners",1,2,15,4,0],["199311132020121012",0,"NOVERIANSYAH AKBAR, S.Kep., Ns.",1,0,11,4,5],["198411302008032001",0,"NOVI PRASTYANI, A.Md.Kep",1,0,21,3,6],["198503312008032001",0,"NOVIYANTI, A.Md.KEP",1,0,51,3,6],["199203082014022001",0,"Ns,. LAILA ISTIQOMAH, , S.Kep",1,0,11,4,6],["197707132003121005",0,"Ns. ABANG IMAN SANTOSA, S.Tr. Kep",1,0,2,4,6],["198603172014021002",0,"Ns. AGUNG PRABOWO, S.Kep",1,0,26,4,6],["198408192008031001",0,"Ns. AGUS SUPRIYADI, S.KEP",1,0,42,4,6],["197811112006041019",0,"Ns. AGUS ZENOL MUTTAKIN, S.Kep",1,0,52,4,6],["6171044610990001",2,"Ns. Amelda Zaskia Salsabila, S.Tr.Kep",1,2,18,4,8],["198512252008031001",0,"Ns. ANDI PUTRA, S.Tr.Kep.",1,0,14,4,6],["199408082022041001",0,"Ns. ANDRE, S.Kep.",1,0,16,4,7],["198602112011011004",0,"Ns. ANDRI MUZAYYIN, S.Kep.",1,0,14,4,6],["6112073101960001",2,"Ns. Annas Masykur, S.Tr.Kep., M.Tr.Kep",1,2,8,5,7],["198002282003011001",0,"Ns. ARIANDI, S.Kep",1,0,10,4,5],["197511091997031003",0,"Ns. BABA ANTONIA, S.Tr",1,0,2,4,0],["6102187110000001",2,"Ns. Bella Adhitya Mahatva S.Tr.Kep",1,2,20,4,8],["198301232010012007",0,"Ns. DASRIWATI, S.Kep",1,0,53,4,6],["197404051996031002",0,"Ns. DEDI ISKANDAR, S.Tr",1,0,2,4,5],["198203302014021002",0,"Ns. DEDY ABDURRAHMAN, S.Kep.",1,0,28,4,5],["198709212014022002",0,"Ns. DELIANA ISMAR, S.Kep",1,0,13,4,6],["197712042008032001",0,"Ns. DESSY BERLIAN, S.Tr.Kep",1,0,54,4,6],["6112031012970003",2,"Ns. Dicky Dwi Putra, S.Tr.Kep",1,2,17,4,1],["198701312009042003",0,"Ns. DILLA MARSELA, S.Kep",1,0,33,4,6],["199005242015021001",0,"Ns. DONY MESIAS, S.Kep.",1,0,42,4,6],["198309232010012015",0,"Ns. DWINITA WULAN PURNAMASARI, S.Kep",1,0,23,4,5],["198105182005022004",0,"Ns. DWITA AZANI HARISTY, S.Kep",1,0,25,4,5],["197505101995021002",0,"NS. EDI ERMANSYAH, S.KEP",1,0,39,4,0],["197405282000122003",0,"Ns. ELYARTI, S.Kep",1,0,43,4,6],["5307056704020001",2,"Ns. Endah Setianingsih, S.Kep",1,2,27,4,7],["197905042003122007",0,"Ns. ENI ASTUTI, S.Kp.",1,0,25,4,0],["196704101988022002",0,"Ns. ERNA ISNANI, S. Kep",1,0,9,4,0],["196801031987122002",0,"Ns. ERNI DIAH SUSANTI, S.Kep",1,0,42,4,6],["198410222008031002",0,"Ns. ERWIN DISHANTOSO, S.Kep",1,0,2,4,6],["196909301989012001",0,"Ns. ETAWATI, S.Kep,",1,0,55,4,0],["197706242006042015",0,"Ns. ETI MARIANI, S.Kep",1,0,26,4,5],["199702032020122020",0,"Ns. EUIS DETIYA RAHMA HASTUTI, S.Kep",1,0,13,4,7],["6108100808980002",2,"Ns. Fathurrohman, S.Tr.Kep",1,2,33,4,7],["197908072003122013",0,"Ns. FATMAWATI, S.Kep",1,0,25,4,5],["198402122009032005",0,"Ns. FERANEMA WIDYANTI, SE., S.Kep",1,0,14,4,6],["198509262011012003",0,"Ns. FERAWATI, S.Kep",1,0,12,4,6],["198906302010012003",0,"Ns. FRANSISKA OYBUR, S.Tr.Kep.,M.Kep",1,0,8,5,6],["6112017005970005",2,"Ns. Genis Liloningtyas Winardi, S.Tr.Kep",1,2,29,4,0],["198903212024211009",1,"Ns. GUNAWAN, S.Kep.",1,1,27,4,5],["197403012000121004",0,"Ns. GUNAWAN, S.Tr.Kep.,SKM",1,0,2,4,6],["197911251999032002",0,"Ns. GUSTI AYU PUTU SUARTINI, S.Tr. Kep",1,0,56,4,6],["6109075801970002",2,"Ns. Hana Manasye, S.Kep",1,2,12,4,7],["196802171989012001",0,"Ns. HAPIZANI, S.Kep",1,0,57,4,0],["197705121998031005",0,"Ns. HENDRIKUS, S.Tr",1,0,2,4,6],["198507022011012004",0,"Ns. HENY ARISTIANI, S.Kep",1,0,58,4,5],["197709022000032002",0,"Ns. HERLINAWATI, S.Kep.",1,0,18,4,6],["6107154905980004",2,"Ns. Husna Kurnianta S.Tr.Kep",1,2,15,4,8],["197611051996031004",0,"Ns. ICHSAN BUDIHARTO, S.Kep.,M.Kep",1,0,19,5,0],["198102122005022006",0,"Ns. IKA YUSNIARTI, , S.Kep.",1,0,59,4,6],["199107222014021003",0,"Ns. IMRAN, S.Kep.",1,0,11,4,6],["6171034910990015",2,"Ns. Indi Andini, S.Tr. Kep.",1,2,24,4,8],["198004172005022016",0,"Ns. INDRIANI BALINDA NURMANTI, S.Kep",1,0,33,4,6],["199302092014022002",0,"Ns. IRIANA HARYATI, S.Kep",1,0,21,4,6],["198408232008032001",0,"Ns. IRWANA, S.KEP",1,0,28,4,6],["198303052003122002",0,"Ns. JAMHARIAH SOFIA, S.Kep.",1,0,4,4,6],["199204072023211007",1,"Ns. JUL PANDI, S.Kep",1,1,21,4,6],["198109192011012006",0,"Ns. JULIANA, S.Kep.",1,0,13,4,6],["198606282009032001",0,"Ns. JUNIARTI, S.Kep",1,0,56,4,6],["198508212008032002",0,"Ns. KHAIRUN NISA, S.Kep.",1,0,52,4,6],["198312262014022002",0,"Ns. LAILY NINA ROHMAWATI, S.Kep",1,0,18,4,6],["198504302011011004",0,"Ns. MARIANTO, S.Kep",1,0,38,4,6],["198404282009031003",0,"Ns. MARIYANIS, S.Kep",1,0,10,4,0],["196706061987032003",0,"Ns. MASJANIFAH, S.Kep",1,0,49,4,0],["199203192023212016",1,"Ns. MERITA NIA WULANSARI, S.Kep",1,1,18,4,0],["198203182003122003",0,"Ns. MERRY ANDRIANI, S.Kep",1,0,57,4,0],["197812122006042015",0,"Ns. MILASARI, S.Kep",1,0,24,4,6],["197907272003121007",0,"Ns. MISYADI, S.Tr. Kep",1,0,42,4,6],["6112055012990005",2,"Ns. Nadia Ramadani S.Tr.Kep",1,2,18,4,8],["6171046001000015",2,"Ns. Nadilla S.Tr. Kep",1,2,16,4,7],["198708072009032002",0,"Ns. NENNY OCTARIA ARTIDARMA, S.Kep.",1,0,56,4,6],["199211212023212014",1,"Ns. NOPIDA RIZAMINIARTI, S.Kep",1,1,25,4,5],["198005032005022004",0,"Ns. NUNUNG TRI ASTUTI, S.Kep",1,0,2,4,0],["197206021996032002",0,"Ns. NUR SINTIA DEWI, S.Tr.Kep",1,0,60,4,6],["198609262010012020",0,"Ns. NUR TUTIN HANDAYANI, S.Tr.Kep",1,0,2,4,6],["6105075302960003",2,"Ns. Nuraina Surya S.Kep",1,2,18,4,7],["198102092006042024",0,"Ns. NURDIANIS, S.Kep",1,0,57,4,0],["198201292014022001",0,"Ns. NURHIDAYATI, S.Kep",1,0,10,4,5],["197609302009032002",0,"Ns. NURKAYATI, S.Kep",1,0,11,4,6],["198004012006042025",0,"Ns. NURMILA SARI, S.Kep, M.Kep",1,0,19,5,6],["6172024809000007",2,"Ns. Nurul Antini S.Tr.Kep",1,2,17,4,8],["198209182010011014",0,"Ns. NURWAHYUDI, S.Kep",1,0,26,4,6],["198003232000122002",0,"Ns. NYEMAS JUMIATI, S.Kep",1,0,53,4,6],["199512212023211002",1,"Ns. PETRUS KANISIUS TRI PUTRA MULYA, S.Kep",1,1,10,4,5],["198001212006042012",0,"Ns. POPON PONTIARSIH, S.Kep",1,0,30,4,6],["197310221997032006",0,"Ns. PURNAMASARI, S.Tr.Kep.,S.K.M",1,0,58,4,0],["198306192006042014",0,"Ns. RAHMAYANI, S.Kep",1,0,24,4,6],["198906242023212009",1,"Ns. RATNA YUNIAWATI, S.Kep",1,1,29,4,6],["197908182006042033",0,"Ns. RAUDHA, S.Kep.",1,0,23,4,6],["198903122014021003",0,"Ns. REINDI WIRANATA, S.Kep",1,0,10,4,6],["198412172010012017",0,"Ns. RESTITUTA BONIFASIA YANA SARI, S.Kep.",1,0,25,4,5],["199003082014021001",0,"Ns. RETNO CITRO, S.Kep",1,0,10,4,5],["6171065808010004",2,"Ns. Ridha Sri Rezeki, S.Kep",1,2,23,4,7],["199107162023212012",1,"Ns. RILLIS ARUMY SUSANTO, S.Kep",1,1,20,4,5],["197904152009032001",0,"Ns. RITA SUSANTI, S.Tr.Kep",1,0,11,4,6],["6171054101020016",2,"Ns. Rizki Rahmi Nabilah, S.Tr.Kep",1,2,25,4,7],["6171034406980010",2,"Ns. Rizki Utari Maulidiya S.Tr.Kep",1,2,16,4,7],["6171042103970001",2,"Ns. Rizza Suryo Negoro, S.Tr.Kep",1,2,24,4,5],["198904012015021002",0,"Ns. SAPRIL, S.Kep.",1,0,28,4,5],["6102080505980004",2,"Ns. Satriya, S.Tr.Kep",1,2,15,4,8],["6112095411990001",2,"Ns. Sity Novy Rizkikasari, S.Tr.Kep",1,2,18,4,8],["197806152010012013",0,"Ns. SRI BUNGAREA NUR, S.Kep",1,0,28,4,6],["199112312014022001",0,"Ns. SRI HARDINI, A.Md.Kep",1,0,12,4,6],["198109182006042014",0,"Ns. SRI MURTINI, S.Kep.",1,0,15,4,6],["6171016112980009",2,"Ns. Suci Muslika Anggitari, S.Tr.Kep",1,2,8,4,7],["198809262014022002",0,"Ns. SUKAPTI, S.Kep",1,0,33,4,6],["198307022010012020",0,"Ns. SULASTRI, S.Kep",1,0,25,4,5],["197407062005022001",0,"Ns. SULASTRI, S.Tr.Kep",1,0,61,4,6],["197608282003122010",0,"Ns. SULIYANTI SARI, S.Kep.",1,0,26,4,6],["198111012008032001",0,"Ns. SUMA NURBIANTI, S.KEP",1,0,27,4,6],["196810211989112001",0,"Ns. SUNAINI, S.Kep",1,0,7,4,0],["198505082014021001",0,"Ns. SUNANDAR SYAHLEWANGI, S.Tr.Kep",1,0,10,4,6],["197502231998032005",0,"Ns. SURYANTI, S.Tr.Kep",1,0,59,4,6],["198205032006042015",0,"Ns. SYF. HALIJAH ANISA, S.Kep",1,0,13,4,6],["197910281999032003",0,"Ns. SYF.NURJANNAH, S.Tr.Kep",1,0,62,4,0],["197903262005021004",0,"Ns. TARIMIN, S.Tr.Kep",1,0,19,4,0],["6107030403980001",2,"Ns. Tengku Robby A. S.Tr.Kep",1,2,12,4,7],["199010222014021001",0,"Ns. TOPAN IMAN SANJAYA, S.Kep",1,0,2,4,5],["198506282011012004",0,"Ns. TRI ANDARI, S.Kep",1,0,21,4,6],["197402032000122002",0,"Ns. TRI WAHYU DARSIH, S.Kep",1,0,16,4,6],["198005132009032002",0,"Ns. U.NELY VARIETY, S.Kep",1,0,42,4,6],["6171055408980002",2,"Ns. Uray Rani Irfiana S.Tr.Kep",1,2,16,4,7],["6171015101950007",2,"Ns. Utin Safinatun Naja, S.Tr.Kep",1,2,18,4,5],["199603172024212021",1,"Ns. VIDIA AMANDA INDAH SARI, S.Kep.",1,1,27,4,7],["198707192010012012",0,"Ns. WENI IRENE RINICAPUTRI, , S.Kep.",1,0,17,4,5],["198212162011012003",0,"Ns. WENI WARDATI, S.Kep",1,0,21,4,6],["199603162023212014",1,"Ns. WINDI SAFITRI NUR, S.Kep",1,1,33,4,5],["199305272022041001",0,"Ns. YOHANES RINDO ARI WIJOYO, S.Kep.",1,0,23,4,5],["197607032000032004",0,"Ns. YULI HARTATI, S.Kep",1,0,25,4,6],["198107182006042022",0,"Ns. YULIA FERA, S.Kep.",1,0,11,4,6],["197606251998032005",0,"Ns. YULIANA JURAIDI, S.Kep",1,0,57,4,6],["6103024906990001",2,"Ns. Yuni Hardiyanti, S.Kep",1,2,20,4,8],["198501262011012003",0,"Ns.,. ERIANTY DEWI HUSTRA, , S.Tr.Kep.",1,0,10,4,6],["198902112014022002",0,"Ns.,. FEBIANTY DWI KOZANTI, , S.Kep.",1,0,27,4,6],["198211102023212003",1,"NUNUNG CAHYAH SARY, A.Md.Kep",1,1,30,3,7],["198005152000032002",0,"NUR AZIZAH, A. Md. Kep",1,0,11,3,6],["6112012906010009",2,"Nur Ikhwan S. Kep, Ners",1,2,27,4,10],["198703202024212010",1,"NUR INSAN, A.Md",1,1,24,3,5],["6112034605980004",2,"Nur Rahmah Tianawati A.Md.Kep",1,2,20,3,7],["6101116802030001",2,"Nuraini, S.Kep., Ners",1,2,13,4,11],["6112096801950005",2,"Nurbani Indah Sari S.Kep. Ners",1,2,21,4,0],["198401302022211001",1,"NURDIANSYAH, A.Md.Kep.",1,1,13,3,0],["197306111994032001",0,"NURHALIFAH, A.Md.Kep",1,0,51,3,6],["198001172006042017",0,"NURHAYATI, A.Md.Kep",1,0,27,3,0],["6101116003020002",2,"Nurhidayanti",1,2,31,7,11],["197303291996032004",0,"NURI SAFARANI, A.Md.Kep",1,0,15,3,6],["197602152009032001",0,"NURIDA, A.Md.Kep",1,0,11,3,6],["6172016811010002",2,"Nurjannah, S.Tr.Kep., Ners",1,2,31,4,11],["197304031996032004",0,"NURLIANI, A.MK",1,0,51,3,0],["197911112011012001",0,"NURMAWATI, A.Md.Kep",1,0,11,3,6],["198603292008032002",0,"NURNINASARI, A.MD.KEP",1,0,30,3,6],["197604121998032002",0,"NURUL KHOLISA, AMK",1,0,45,3,0],["6171056206010001",2,"Nuryunita Suparyanto, S.Kep., Ners",1,2,23,4,7],["197909192009032001",0,"NYEMAS RIKA KARTIKA, Amd Kep",1,0,24,3,6],["199310022015021001",0,"ODI PRATAMA SETIADI, A.Md.Kep",1,0,8,3,5],["198911162011011001",0,"OGI NOVIANTO, A.Md.Kep",1,0,2,3,5],["6108065011010002",2,"Oktavelia Ella, A.Md.Kep",1,2,23,3,7],["6103200803950001",2,"Oktavianus Memo A.Md.Kep",1,2,30,3,7],["198910022024211012",1,"OKTRYAN PRAMANDA, S.Kep., Ns.",1,1,26,4,5],["198810202014021001",0,"OKY SUPARTO, A.Md.Kep",1,0,2,3,5],["197012131993031005",0,"PAKUNDUS, S.Kep, Ns",1,0,7,4,0],["197908092003122003",0,"PARIATI, S.ST.,Ners",1,0,7,4,0],["198204102005022005",0,"PASKAH ROLIMA YANTI, A.MD.KEP",1,0,10,3,6],["198902072010012005",0,"PASKALIA FERDIYANTI SULAN, A.Md.Kep",1,0,8,3,6],["6105026903910001",2,"Paskarada Karnili,S.Kep.,Ners",1,2,18,4,5],["199811042025212026",1,"PAULA NOVAYANTI, A.Md.Kep",1,1,26,3,7],["199301112023211006",1,"PETRUS TIMBANG, S.Kep.,Ns",1,1,21,4,5],["198711012009022001",0,"PHISA NOVALIA, A.Md.Kep.",1,0,2,3,0],["198805252010012007",0,"PITRI APRIANI, A.Md.Kep",1,0,33,3,5],["199205242024212036",1,"PRATIWI NUR RACHIMAH, A.Md.Kep",1,1,23,3,7],["6171010209940004",2,"Pria Adinda Runti Amd.Kep",1,2,23,3,7],["197910111998032002",0,"PUJI LESTARI, A.Md.Kep",1,0,12,3,6],["198506102009032005",0,"PUSPITA ARY YUNITA, A.Md.Kep",1,0,16,3,6],["199401232023212012",1,"QATRUNNADA, A.Md.Kep",1,1,23,3,7],["6101154710000001",2,"Rabi'Atul Adawiyah, S.Tr.Kep., Ners.",1,2,18,4,11],["198501032008032001",0,"RAHAYU, S.Kep.Ners",1,0,10,4,6],["197707152009032001",0,"RAHMAH, A.Md.Kep",1,0,11,3,6],["3520064912010003",2,"Rahmanda Fitri Kusumawardani, A.Md.Kep",1,2,18,3,8],["198502272008031002",0,"RAHMATUL HADI, A.MD.KEP",1,0,10,3,6],["198410282023212021",1,"RAKHMAWATY, A.Md.Kep",1,1,12,3,6],["199301292023211007",1,"RANDY PRATAMA, S.Kep.,Ners",1,1,16,4,5],["6103206801960003",2,"Ratih Diyan Kumala Sari",1,2,18,7,11],["1802085204000005",2,"Ratih Sulistianingrum, S.Kep., Ners",1,2,33,4,8],["198705292014022006",0,"RATNA FITRIANI, A.Md.Kep",1,0,23,3,5],["6112065008990003",2,"Ratna Idayani A.Md.Kep",1,2,8,3,0],["6112012704920003",2,"Rendie Rianto, S. Kep, Ners",1,2,2,4,12],["199204202023211004",1,"RENDY SYAHPUTRA, S.Kep.,Ns",1,1,21,4,6],["198706162010012010",0,"RENNY PRAMITA, A.Md.Kep",1,0,2,3,6],["198609292009032003",0,"RENY OCKTAVIA NABABAN, A.Md.Kep",1,0,14,3,6],["6103206503000001",2,"Resti Mulya Tauhidia, S.Kep.,Ners",1,2,13,4,10],["6102184902000001",2,"Restu Amalia S.Kep. Ns",1,2,12,4,5],["6102084807960003",2,"Restu Andani Hikmawati, S.Tr.Kep. Ners",1,2,18,4,9],["199210102014022001",0,"RESTU UTAMI, A.Md.Kep",1,0,20,3,0],["198409222014022001",0,"RETNO SEPTINAWATI, A.MK",1,0,2,3,5],["198109232014072006",0,"RETRINA KESUMA PUTERI, A.Md.Kep",1,0,2,3,0],["6108022407960008",2,"Rexsi A.Md.Kep",1,2,15,3,5],["199612282023211004",1,"REZA WIRYA, S.Kep.,Ns",1,1,21,4,0],["6104172502910007",2,"Rezha Febri Arisandi",1,2,17,7,8],["198704132009032003",0,"RIA APRIANDINA, A.Md.Kep",1,0,63,3,0],["198506122010012025",0,"RIA NURMALA SARI, A.Md.Kep",1,0,21,3,6],["6112016105900009",2,"Ribka Meliana Dalengkade, AMK",1,2,23,3,5],["199104262014022001",0,"RIKA APRIANTI THABRANI, A.Md.Kep",1,0,8,3,5],["197903182006042020",0,"RIKA INDRANILA, S.Kep",1,0,11,6,6],["6102064905980001",2,"Rika Kurnia Sari, S.Kep., Ners., M.M",1,2,33,5,7],["198611132009032001",0,"RINA RUWAIDA, A.Md.Kep",1,0,28,3,5],["198303202025212010",1,"RINA, A. Md. Kep",1,1,29,3,7],["6108075312960001",2,"Riri Fitri Sari, S.Kep., Ners",1,2,27,4,8],["6101046206000004",2,"Riska Fitri Mulia, S.Kep., Ners",1,2,13,4,8],["196912171989122001",0,"RITA JA'FAR, A.Md.Kep",1,0,64,3,0],["197207081992031005",0,"RIZA EDWIN, A.Md.Kep",1,0,11,3,6],["2103062407030001",2,"Rizki Munanar, S.Kep., Ners",1,2,23,4,11],["198810252014022002",0,"RIZKY ANISTYA PUTRI, A.Md.Kep",1,0,33,3,6],["6112064802000001",2,"Rizqy Ananda Rachmaniah, S.Kep., Ners",1,2,27,4,8],["6171044208000011",2,"Roitiya, S.Tr.Kep., Ners",1,2,30,4,7],["197702122006042015",0,"ROSMA SIHOTANG, A.Md.Kep",1,0,15,3,6],["197802102003122005",0,"ROSMIATY, A.Md.Kep",1,0,4,3,6],["197309061993032007",0,"ROSPERIDA SIANIPAR, A.Md.Kep",1,0,28,3,6],["197712242009032001",0,"ROSPITA ROHANI PANGARIBUAN, A.Md.Kep",1,0,24,3,6],["199101052014022001",0,"ROSYULINDA, A.Md.Kep",1,0,33,3,6],["198212232005022005",0,"RUBIAH, S.Kep",1,0,33,6,6],["199306012023211004",1,"RUDIANTO, A.Md.Kep",1,1,21,3,5],["198502102009031001",0,"RUDY HARTONO, S.Kep.,Ners",1,0,42,4,6],["196807131990032010",0,"RUKIBAH, S.Kep",1,0,49,6,0],["198610072025212001",1,"RUQAYYAH, Amd.Kep",1,1,20,3,5],["198212282003121005",0,"RUSMULYADI, S.Kep.Ners.,M.A.R.S",1,0,20,5,6],["199304032014032001",0,"RUT FARIDA SIMANJUNTAK, A.Md.Kep",1,0,17,3,7],["197210082003122006",0,"SABAR KITA ULINAMIN, A.Md.Kep",1,0,32,3,0],["198107282006042015",0,"SAMIAH, A.Md.Kep",1,0,4,3,7],["196901151994031005",0,"SANIMAN, A.Md.Kep",1,0,10,3,6],["198605042009032001",0,"SANTHI, A.Md.Kep",1,0,16,3,6],["198201012009032002",0,"SANTI MUZDALIFAH, A.Md.Kep",1,0,16,3,6],["6104176801980003",2,"Saskia Adelia Damayanti, S.Kep., Ners",1,2,27,4,8],["6171055002940005",2,"Secoslatika Bethasa Angelia, Amd.Kep",1,2,24,3,5],["6103104912910001",2,"Seliana Susilawati S.Kep Ners",1,2,15,4,5],["199212152014022001",0,"SENDY WAIS MUMINASTY, A.Md.Kep",1,0,25,3,5],["6171034510010001",2,"Serla Tri Annasha A.Md.Kep",1,2,26,3,0],["6171026505010009",2,"Shelly Meirisa Rindi A.Md.Kep",1,2,12,3,7],["6112096612010002",2,"Sheril Andari Soleha, A.Md.Kep",1,2,27,3,8],["199106202024211015",1,"SILVERIUS ALVIAN GUNAWAN, A.Md.Kep",1,1,30,3,5],["6171056802950004",2,"Sindi Muthiah Utami S.Kep. Ns",1,2,25,4,7],["199010192025212019",1,"SINTA MASITA OKTAVIATY, S.Kep.,Ns",1,1,13,4,5],["197912022002122011",0,"SIREN BIATERIS, A.Md.Kep",1,0,33,3,6],["197704042009032001",0,"SISKA NILA SARI, A.Md.Kep",1,0,15,3,6],["6102085803960001",2,"Siska Putri Utami, S.Kep., Ners",1,2,30,4,7],["198003162005022004",0,"SISKA VINATARIN, A.Md.Kep",1,0,21,3,6],["197907142003122008",0,"SITI HADIJAH, A.Md.Kep",1,0,28,3,5],["198812182025212112",1,"Siti Khotijah, S.Kep, Ners",1,3,18,4,5],["197712082003122009",0,"SITI RAHMAH, S.Kep, Ners",1,0,10,4,6],["196903271988012001",0,"SITTI KHAIRIAH, A.Md.Kep",1,0,14,3,0],["197410231994032002",0,"SOE'AIDA, A.Md.Kep",1,0,50,3,0],["197609091995021001",0,"SOETAMTOMO, S,Kep.Ners",1,0,2,4,0],["198202192006042014",0,"SOFIA, S.Kep",1,0,2,6,6],["198303232009032005",0,"SONDANG DAME MANALU, A.Md.Kep",1,0,14,3,6],["197701012006042043",0,"SRI HARTININGSIH, A.Md.Kep",1,0,47,3,5],["198709222008032001",0,"SRI MEUTIA, A.Md.Kep",1,0,51,3,6],["6171035512990010",2,"Sri Rahayu",1,2,18,7,11],["199004112023212015",1,"SRI WAHYUNI, S.Kep.,Ners",1,1,33,4,5],["198507222011012002",0,"SRI YULI MURNIATI, A.Md.Kep",1,0,8,3,6],["6171025703950003",2,"Stepanny Reno Parasiant, A.Md.Kep",1,2,20,3,8],["198806092023211004",1,"STEVANUS DARMO, A.Md.Kep",1,1,27,3,7],["198902152014022002",0,"SUCI AMALIA, S.Kep.Ners",1,0,21,4,6],["6171035412020004",2,"Suci Fitriyani Amanda Kartini, S.Kep., Ners.",1,2,23,4,10],["198611132014022001",0,"SUDIATI, A.Md.Kep",1,0,18,3,6],["198703162023211003",1,"SUGENG RAHMAD RANI, S.Kep.Ns",1,1,16,4,5],["197306161996032003",0,"SUGI UJIANA, S.Kep.Ners.,M.Kep",1,0,45,5,0],["198006062006042032",0,"SUGIYATI, A.Md.Kep",1,0,33,3,6],["197506242006042020",0,"SUJIATI, A.Md.Kep",1,0,28,3,6],["6112024502890003",2,"Sulastri S.Kep Ners",1,2,12,4,6],["198402072009032003",0,"SULASTRI, A.Md.Kep",1,0,65,3,5],["198502072009032001",0,"SUNARTI, S.Kep.,Ners",1,0,13,4,6],["197604172006042011",0,"SUPANI, A.Md.Kep",1,0,13,3,0],["198608262010012012",0,"SUPARTINI, A.Md.Kep",1,0,18,3,0],["198202092003121004",0,"SUPRIYONO, A Md.Kep",1,0,15,3,6],["198312032009032001",0,"SUSANA HATUMESSEN, A.MD.KEP",1,0,13,3,0],["197204101992032011",0,"SUSI LESTARI, S.Kep,Ners",1,0,26,4,6],["6106064102890002",2,"Susi Susanti A.Md.Kep",1,2,8,3,0],["199501212023212012",1,"SUSILAWATI, A.Md.Kep",1,1,8,3,5],["197403132003121005",0,"SUYANTO, AMK",1,0,2,3,0],["197309071994031004",0,"SYARIF ABDURRAKHIM, A.Md.Kep, S.Sos, M.A.P",1,0,10,5,6],["197105201992011001",0,"TAHMID, A.Md.Kep",1,0,2,3,0],["198401152006042007",0,"TANTI DARMA YANTI, A Md Kep",1,0,30,3,6],["198602202009031001",0,"TEGUH PRAMONO, A.Md.Kep",1,0,14,3,6],["199007192023212020",1,"TETI SUDARYATI, S.Kep.,Ns",1,1,26,4,7],["198403192008032002",0,"THEODORA IRA, S.Kep",1,0,14,6,6],["198602282009032002",0,"THERESA LEGINA ANANTA, S.Kep, Ners",1,0,44,4,6],["6172011701000001",2,"Thiwa Mula Ardana, S.Kep., Ners",1,2,30,4,7],["6102084211980001",2,"Tia Ifanka, A.Md.Kep",1,2,26,3,1],["6110027112020001",2,"Tika Dinari Delliyanti, S.Kep.,Ners",1,2,18,4,7],["199112172023211004",1,"TIO ALDINO, S.Kep.,Ns",1,1,17,4,7],["199705032020122016",0,"TITIM SONIA, A.Md.Kep.",1,0,2,3,0],["199008052014022001",0,"TITIN AGUSTINA, A.Md.Kep",1,0,18,3,5],["197901031998032001",0,"TRI ASTUTI, A.Md.Kep",1,0,33,3,6],["198502152010012013",0,"TRI HERDA PERMANA SARI, A.Md.Kep",1,0,20,3,5],["198907302014021001",0,"TRI WAHYUDIONO, A.Md.Kep",1,0,42,3,6],["199112072024211014",1,"TRIADI SISBINTARA, A.Md.Kep",1,1,24,3,5],["6171052710970006",2,"Trisna Kurniawan S.Kep. Ners",1,2,15,4,7],["198708162023211004",1,"TRISNO, A.Md.Kep",1,1,8,3,5],["198207272006042014",0,"TURMI KUMALASARI, A.Md.Kep",1,0,25,3,5],["197804182003122007",0,"TUTY AWALIYAH, S.Kep",1,0,21,6,6],["198509052022212008",1,"TUTY MAGHFIRAH, S.Kep.Ners",1,1,10,4,6],["198606212008032001",0,"TYA JUNIARSI, A.Md.Kep",1,0,15,3,6],["198604212023212007",1,"U. SINTA KARTINI, A.Md.Kep",1,1,12,3,6],["198508252023212006",1,"ULI ARTHA UTAMI, A.Md.Kep",1,1,65,3,7],["198310162023212006",1,"URAY CERLY OKTAVIANA, A.Md.Kep",1,1,16,3,6],["198102172006042008",0,"URAY FRETTY H., S.Kep, Ns, M.Kep.",1,0,62,5,0],["6171054303990010",2,"Uray Putri Hania, S.Kep., Ners",1,2,8,4,0],["198004042009032002",0,"UTIN HENI KUSWITA, A.Md.Kep",1,0,24,3,5],["6171035901890007",2,"Valentina Dwi Tina Henry, S.Kep.Ners",1,2,33,4,7],["198603252010012011",0,"VERAWATI, A.MD.KEP",1,0,23,3,5],["197305291992031001",0,"VIKTORIUS, SKM., M.M",1,0,2,5,0],["199009202024211011",1,"VINSENSIUS KARUNIAL, A.Md.Kep",1,1,12,3,5],["6172025304020002",2,"Viola Pricillia",1,2,31,7,11],["198103122005022002",0,"VURI HARTATI, A.Md.Kep",1,0,33,3,6],["6112010512990014",2,"Wahyu Maulana, S.Kep., Ners",1,2,24,4,8],["6103211707980002",2,"Wanda Heryana R, S. Kep., Ners",1,2,27,4,9],["6101040312970001",2,"Wandira, S. Kep., Ners",1,2,8,4,7],["199608282023212013",1,"WARISYA MIFTAH AMANDA, S.Kep.,Ners",1,1,20,4,5],["196909071996032005",0,"WARSITI, AMK",1,0,18,3,6],["199006172011011001",0,"WELLIE BARSEBA, A.Md.Kep",1,0,12,3,5],["199601052023211006",1,"WIDIYANTO, S.Kep.,Ners",1,1,21,4,7],["198103252000032001",0,"WINARNI, A.Md.Kep",1,0,56,3,6],["197805102008032001",0,"WINARSIH, A.Md.Kep",1,0,16,3,6],["198206282015022001",0,"WISNU KARTIKA SARI, S.Kep.Ners",1,0,21,4,6],["199403252023211003",1,"WISNU PRABOWO, S.Kep.,Ners",1,1,13,4,7],["199509182023212013",1,"WITRI SEPTIA MARIANATA, S.Kep.,Ns",1,1,21,4,5],["197604162011012001",0,"WIWIN SETYO HANDAYANI, A.Md.Kep",1,0,11,3,6],["198207182005022003",0,"WIWIT FITRIYANIE, A.Md.Kep",1,0,21,3,6],["198109142009042003",0,"YANA KRISTINA, S.Kep.Ners",1,0,16,4,0],["197704151996022002",0,"YENI ERNANDA",1,0,29,7,0],["197901262006042014",0,"YOSI RISKAWATI, A.Md.Kep",1,0,43,3,6],["199411242025212043",1,"YOVIANA VIGIANTANTI, AMd. Kep.",1,1,26,3,7],["6104012002010001",2,"Yuda Permana (S.Tr.,Kep.Ns.)",1,2,31,6,10],["197707172006042029",0,"YULIA, A.Md.Kep",1,0,26,3,6],["198707282014022001",0,"YULIANA, A.Md.Kep",1,0,18,3,5],["198204162025212014",1,"YULIANA, A.Md.Kep",1,1,15,3,5],["6112035007950005",2,"Yulianti A.Md.Kep",1,2,18,3,5],["6101055007980004",2,"Yulianti Dwi Pratiwi S.Kep Ners",1,2,8,4,0],["198804072010012008",0,"YULITA EVI, A.Md.Kep",1,0,25,3,5],["198106072006041017",0,"YUSNI UMAR, A.Md.Kep",1,0,21,3,6],["197402162005021001",0,"YUSRI HASAN, A.Md.Kep.",1,0,15,3,6],["6171065709990001",2,"Zahwa Randa Shalsabila, S.Kep., Ners",1,2,24,4,8],["6112082102940002",2,"Zainal Hamid A.Md.Kep",1,2,30,3,7],["198005162009031002",0,"ZAKARIA, A.Md.Kep",1,0,34,3,0],["6112010604890014",2,"Zakaria, S.Kep., Ners",1,2,11,4,5],["199004032014021001",0,"ZAKHY RAMADHAN, A.Md.Kep",1,0,13,3,0],["197204101993032004",0,"ZAKIAH, A.Md.Kep",1,0,54,3,6],["6102121503010001",2,"Zulfikar Fhatanah Ghifari",1,2,15,7,8],["198007012008032002",0,"Yuli Supriyana, A.Md.Kep",1,0,29,3,0],["198405052014022001",0,"Siska Nurmenasari, S.Kep., Ners",1,0,21,4,6],["198607042014021001",0,"Agung Nurrizal, A.Md.Kep",1,0,11,3,6],["198808272011011002",0,"Bambang Kurniawan, S.Kep., Ners",1,0,21,4,6],["199407282015021001",0,"Sagala Kumala, A.Md.Kep",1,0,21,3,5],["198806152011012004",0,"Ns. Rurinda Puswita, S.Tr.Kep",1,0,30,4,7],["6171036212960010",2,"Desy Eka Mutiara, A.Md.Kep",1,2,29,3,10],["6112065709980001",2,"Alma, S.Kep., Ners",1,2,29,4,10]]};
+    const STAFF = RAW.rows.map(r => ({
+      id: r[0],
+      jenis: RAW.dicts.j[r[1]],
+      nama: r[2],
+      kat: RAW.dicts.k[r[3]],
+      status: RAW.dicts.s[r[4]],
+      unit: RAW.dicts.u[r[5]],
+      pend: RAW.dicts.d[r[6]],
+      pk: RAW.dicts.pk[r[7]]
+    }));
+
+    const CHART_COLORS = [
+      'var(--chart-1)', 'var(--chart-2)', 'var(--chart-3)',
+      'var(--chart-4)', 'var(--chart-5)', 'var(--chart-6)'
+    ];
+
+    let state = {
+      unit: '', // '' = Semua Unit
+      unitSort: 'count', // 'count' | 'alpha'
+      unitQuery: '',
+      search: '',
+      pk: '',
+      edu: '',
+      status: '',
+      view: 'both',
+      page: 1,
+      pageSize: 20
+    };
+
+    function esc(s) {
+      return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    }
+
+    function pkGroup(pk) {
+      if (!pk || pk === 'Belum Tercatat' || pk === 'Belum Tercantum') return 'Belum Tercatat';
+      if (pk.includes('(Proses)')) return 'Dalam Proses';
+      if (pk.startsWith('BP')) return 'Bidan (BP I–III)';
+      return pk;
+    }
+
+    function pkBadgeClass(pk) {
+      if (pk === 'PK III') return 'bg-emerald-500/15 text-emerald-600 dark:text-emerald-400';
+      if (pk === 'PK II') return 'bg-sky-500/15 text-sky-600 dark:text-sky-400';
+      if (pk === 'PK I') return 'bg-indigo-500/15 text-indigo-600 dark:text-indigo-400';
+      if (pk === 'Pra PK') return 'bg-amber-500/15 text-amber-600 dark:text-amber-400';
+      if (pk.startsWith('BP')) return 'bg-pink-500/15 text-pink-600 dark:text-pink-400';
+      if (pk.includes('(Proses)')) return 'bg-violet-500/15 text-violet-600 dark:text-violet-400';
+      return 'bg-[var(--background)] text-[var(--muted-foreground)]';
+    }
+
+    function initGlobalKpis() {
+      const total = STAFF.length;
+      const perawat = STAFF.filter(s => s.kat === 'Perawat').length;
+      const bidan = STAFF.filter(s => s.kat === 'Bidan').length;
+      const units = new Set(STAFF.map(s => s.unit)).size;
+      const cred = STAFF.filter(s => s.pk !== 'Belum Tercatat' && s.pk !== 'Belum Tercantum' && !s.pk.includes('(Proses)')).length;
+
+      document.getElementById('hdrTotal').textContent = total;
+      document.getElementById('kpiTotal').textContent = total;
+      document.getElementById('kpiPerawat').textContent = perawat;
+      document.getElementById('kpiBidan').textContent = bidan;
+      document.getElementById('kpiProfBar').style.width = ((perawat / total) * 100).toFixed(1) + '%';
+      document.getElementById('kpiUnits').textContent = units;
+      document.getElementById('kpiCred').textContent = cred;
+      document.getElementById('kpiCredSub').textContent = `${((cred / total) * 100).toFixed(1)}% memiliki SPK/RKK aktif`;
+      document.getElementById('unitListCount').textContent = units;
+
+      // Populate filters
+      const pkOpts = ['PK III', 'PK II', 'PK I', 'Pra PK', 'Bidan (BP I–III)', 'Dalam Proses', 'Belum Tercatat'];
+      const pkSel = document.getElementById('filterPk');
+      pkOpts.forEach(o => pkSel.insertAdjacentHTML('beforeend', `<option value="${esc(o)}">${esc(o)}</option>`));
+
+      const eduOpts = [...new Set(STAFF.map(s => s.pend))].sort();
+      const eduSel = document.getElementById('filterEdu');
+      eduOpts.forEach(o => eduSel.insertAdjacentHTML('beforeend', `<option value="${esc(o)}">${esc(o)}</option>`));
+
+      const stOpts = [...new Set(STAFF.map(s => s.status))].sort();
+      const stSel = document.getElementById('filterStatus');
+      stOpts.forEach(o => stSel.insertAdjacentHTML('beforeend', `<option value="${esc(o)}">${esc(o)}</option>`));
+    }
+
+    function renderUnitList() {
+      const map = {};
+      for (const s of STAFF) {
+        if (!map[s.unit]) map[s.unit] = { name: s.unit, total: 0, perawat: 0, bidan: 0 };
+        map[s.unit].total++;
+        if (s.kat === 'Bidan') map[s.unit].bidan++;
+        else map[s.unit].perawat++;
+      }
+      let units = Object.values(map);
+      if (state.unitQuery) {
+        const q = state.unitQuery.toLowerCase();
+        units = units.filter(u => u.name.toLowerCase().includes(q));
+      }
+      units.sort((a, b) => state.unitSort === 'count' ? (b.total - a.total || a.name.localeCompare(b.name)) : a.name.localeCompare(b.name));
+
+      const container = document.getElementById('unitList');
+      if (units.length === 0) {
+        container.innerHTML = `<div class="p-4 text-xs text-[var(--muted-foreground)] text-center">Unit tidak ditemukan</div>`;
+        return;
+      }
+
+      container.innerHTML = units.map(u => {
+        const active = state.unit === u.name;
+        const pPct = ((u.perawat / u.total) * 100).toFixed(0);
+        const isNew = u.name === 'CHEST PAIN UNIT';
+        return `
+          <button data-unit="${esc(u.name)}" class="unit-item w-full text-left px-3.5 py-2.5 transition cursor-pointer ${active ? 'bg-[var(--primary)]/10 border-l-4 border-l-[var(--primary)]' : 'hover:bg-[var(--background)]/70'}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-xs font-semibold truncate ${active ? 'text-[var(--primary)]' : ''}">${esc(u.name)}</span>
+              <div class="flex items-center gap-1.5 shrink-0">
+                ${isNew ? '<span class="px-1.5 py-0.5 rounded text-[10px] font-bold bg-[var(--success)]/15 text-[var(--success)]">BARU</span>' : ''}
+                <span class="px-2 py-0.5 rounded-full text-xs font-bold tabular-nums bg-[var(--background)] border border-[var(--card-border)]">${u.total}</span>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 mt-1.5">
+              <div class="flex-1 h-1 rounded-full bg-[var(--background)] overflow-hidden flex">
+                <div class="h-full bg-[var(--chart-1)]" style="width:${pPct}%"></div>
+                <div class="h-full bg-[var(--chart-3)] flex-1"></div>
+              </div>
+              <span class="text-[11px] text-[var(--muted-foreground)] tabular-nums">${u.perawat}P / ${u.bidan}B</span>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.unit-item').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.unit = btn.getAttribute('data-unit');
+          state.page = 1;
+          renderAll();
+        });
+      });
+    }
+
+    function renderDonut(counts, total) {
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      const size = 112, cx = 56, cy = 56, r = 42, circ = 2 * Math.PI * r;
+      let offset = 0;
+      const circles = entries.map(([label, val], idx) => {
+        const len = total ? (val / total) * circ : 0;
+        const c = `<circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="${CHART_COLORS[idx % CHART_COLORS.length]}" stroke-width="14" stroke-dasharray="${len} ${circ}" stroke-dashoffset="${-offset}" transform="rotate(-90 ${cx} ${cy})" />`;
+        offset += len;
+        return c;
+      }).join('');
+
+      document.getElementById('pkDonut').innerHTML = `
+        <svg width="${size}" height="${size}" viewBox="0 0 ${size} ${size}">
+          <circle cx="${cx}" cy="${cy}" r="${r}" fill="none" stroke="var(--background)" stroke-width="14" />
+          ${circles}
+          <text x="${cx}" y="${cy - 2}" text-anchor="middle" fill="var(--foreground)" font-size="16" font-weight="700" class="tabular-nums">${total}</text>
+          <text x="${cx}" y="${cy + 13}" text-anchor="middle" fill="var(--muted-foreground)" font-size="11">tenaga</text>
+        </svg>
+      `;
+
+      document.getElementById('pkLegend').innerHTML = entries.slice(0, 6).map(([label, val], idx) => `
+        <div class="flex items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" style="background:${CHART_COLORS[idx % CHART_COLORS.length]}"></span>
+            <span class="truncate">${esc(label)}</span>
+          </div>
+          <span class="font-semibold tabular-nums shrink-0">${val} <span class="text-[var(--muted-foreground)] font-normal">(${((val / (total || 1)) * 100).toFixed(0)}%)</span></span>
+        </div>
+      `).join('');
+    }
+
+    function renderBars(elId, counts, total, colorIdxStart) {
+      const entries = Object.entries(counts).sort((a, b) => b[1] - a[1]);
+      document.getElementById(elId).innerHTML = entries.map(([label, val], idx) => {
+        const pct = total ? ((val / total) * 100).toFixed(1) : 0;
+        const color = CHART_COLORS[(idx + colorIdxStart) % CHART_COLORS.length];
+        return `
+          <div>
+            <div class="flex items-center justify-between text-xs mb-1">
+              <span class="truncate pr-2">${esc(label)}</span>
+              <span class="font-semibold tabular-nums shrink-0">${val} <span class="text-[var(--muted-foreground)] font-normal">(${pct}%)</span></span>
+            </div>
+            <div class="w-full h-1.5 rounded-full bg-[var(--background)] overflow-hidden">
+              <div class="h-full rounded-full" style="width:${pct}%; background:${color}"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderInfographic(unitStaff) {
+      const total = unitStaff.length;
+      const pkCounts = {}, eduCounts = {}, stCounts = {};
+      let pCount = 0, bCount = 0;
+
+      for (const s of unitStaff) {
+        const pg = pkGroup(s.pk);
+        pkCounts[pg] = (pkCounts[pg] || 0) + 1;
+        eduCounts[s.pend] = (eduCounts[s.pend] || 0) + 1;
+        stCounts[s.status] = (stCounts[s.status] || 0) + 1;
+        if (s.kat === 'Bidan') bCount++;
+        else pCount++;
+      }
+
+      renderDonut(pkCounts, total);
+      renderBars('eduBars', eduCounts, total, 1);
+      renderBars('statusBars', stCounts, total, 3);
+      document.getElementById('unitProfRatio').textContent = `${pCount} Perawat • ${bCount} Bidan`;
+    }
+
+    function renderTable(unitStaff) {
+      let filtered = unitStaff;
+      if (state.search) {
+        const q = state.search.toLowerCase();
+        filtered = filtered.filter(s => s.nama.toLowerCase().includes(q) || s.id.toLowerCase().includes(q));
+      }
+      if (state.pk) {
+        filtered = filtered.filter(s => pkGroup(s.pk) === state.pk);
+      }
+      if (state.edu) {
+        filtered = filtered.filter(s => s.pend === state.edu);
+      }
+      if (state.status) {
+        filtered = filtered.filter(s => s.status === state.status);
+      }
+
+      const showUnitCol = !state.unit;
+      document.getElementById('thUnit').classList.toggle('hidden', !showUnitCol);
+
+      const totalPages = Math.max(1, Math.ceil(filtered.length / state.pageSize));
+      if (state.page > totalPages) state.page = totalPages;
+      const start = (state.page - 1) * state.pageSize;
+      const slice = filtered.slice(start, start + state.pageSize);
+
+      const tbody = document.getElementById('staffTbody');
+      if (slice.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="${showUnitCol ? 7 : 6}" class="py-8 text-center text-[var(--muted-foreground)]">Tidak ada data pegawai yang sesuai filter.</td></tr>`;
+      } else {
+        tbody.innerHTML = slice.map((s, i) => `
+          <tr class="hover:bg-[var(--background)]/60 transition">
+            <td class="py-2.5 px-3 tabular-nums text-[var(--muted-foreground)]">${start + i + 1}</td>
+            <td class="py-2.5 px-3">
+              <div class="font-semibold text-[var(--foreground)]">${esc(s.nama)}</div>
+              <div class="text-[11px] text-[var(--muted-foreground)]">${esc(s.kat)}</div>
+            </td>
+            <td class="py-2.5 px-3 font-mono tabular-nums">
+              <div>${esc(s.id)}</div>
+              <div class="text-[10px] text-[var(--muted-foreground)]">${esc(s.jenis)}</div>
+            </td>
+            ${showUnitCol ? `<td class="py-2.5 px-3 font-medium">${esc(s.unit)}</td>` : ''}
+            <td class="py-2.5 px-3">
+              <span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold ${pkBadgeClass(s.pk)}">${esc(s.pk)}</span>
+            </td>
+            <td class="py-2.5 px-3">${esc(s.pend)}</td>
+            <td class="py-2.5 px-3">
+              <span class="inline-flex px-2 py-0.5 rounded text-[11px] border border-[var(--card-border)] bg-[var(--background)]">${esc(s.status)}</span>
+            </td>
+          </tr>
+        `).join('');
+      }
+
+      document.getElementById('tableInfo').textContent = filtered.length
+        ? `Menampilkan ${start + 1}–${Math.min(start + slice.length, filtered.length)} dari ${filtered.length} tenaga`
+        : '0 tenaga ditemukan';
+      document.getElementById('pageLabel').textContent = `${state.page} / ${totalPages}`;
+      document.getElementById('prevPage').disabled = state.page <= 1;
+      document.getElementById('nextPage').disabled = state.page >= totalPages;
+    }
+
+    function renderAll() {
+      const unitStaff = state.unit ? STAFF.filter(s => s.unit === state.unit) : STAFF;
+      document.getElementById('activeUnitTitle').textContent = state.unit || 'Semua Unit / Ruangan';
+      document.getElementById('activeUnitBadge').classList.toggle('hidden', state.unit !== 'CHEST PAIN UNIT');
+      document.getElementById('activeUnitSub').textContent = state.unit
+        ? `Total ${unitStaff.length} tenaga keperawatan & kebidanan ditempatkan di unit ${state.unit}.`
+        : `Menampilkan ringkasan dan daftar seluruh ${unitStaff.length} tenaga keperawatan & kebidanan RSUD dr. Soedarso.`;
+
+      document.getElementById('infographicSection').classList.toggle('hidden', state.view === 'table');
+      document.getElementById('tableSection').classList.toggle('hidden', state.view === 'chart');
+
+      renderUnitList();
+      renderInfographic(unitStaff);
+      renderTable(unitStaff);
+    }
+
+    // Event bindings
+    document.getElementById('btnResetAll').addEventListener('click', () => { state.unit = ''; state.page = 1; renderAll(); });
+    document.getElementById('btnSortUnit').addEventListener('click', (e) => {
+      state.unitSort = state.unitSort === 'count' ? 'alpha' : 'count';
+      e.target.textContent = state.unitSort === 'count' ? 'Urut: Terbanyak' : 'Urut: A–Z';
+      renderUnitList();
+    });
+    document.getElementById('unitSearch').addEventListener('input', (e) => { state.unitQuery = e.target.value; renderUnitList(); });
+    document.getElementById('staffSearch').addEventListener('input', (e) => { state.search = e.target.value; state.page = 1; renderAll(); });
+    document.getElementById('filterPk').addEventListener('change', (e) => { state.pk = e.target.value; state.page = 1; renderAll(); });
+    document.getElementById('filterEdu').addEventListener('change', (e) => { state.edu = e.target.value; state.page = 1; renderAll(); });
+    document.getElementById('filterStatus').addEventListener('change', (e) => { state.status = e.target.value; state.page = 1; renderAll(); });
+    document.getElementById('prevPage').addEventListener('click', () => { if (state.page > 1) { state.page--; renderAll(); } });
+    document.getElementById('nextPage').addEventListener('click', () => { state.page++; renderAll(); });
+    document.querySelectorAll('.view-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        state.view = btn.getAttribute('data-view');
+        document.querySelectorAll('.view-btn').forEach(b => {
+          const active = b === btn;
+          b.className = `view-btn px-2.5 py-1 rounded text-xs font-medium cursor-pointer ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'text-[var(--muted-foreground)]'}`;
+        });
+        renderAll();
+      });
+    });
+
+    initGlobalKpis();
+    renderAll();
+  </script>
+</body>
+</html>
