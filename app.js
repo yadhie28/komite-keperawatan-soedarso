@@ -3222,6 +3222,7 @@ function renderRegulationsTable() {
    INTERACTIVE SVG ANALYTICS CHARTS
    ========================================================================== */
 function renderAnalyticsCharts() {
+  renderMutuKpiFramework();
   renderCareerLadderChart();
   renderCredentialStatusChart();
   renderUnrecordedSpkList();
@@ -3230,6 +3231,97 @@ function renderAnalyticsCharts() {
   renderStatusPangkatChart();
   renderGenderDistributionChart();
   renderRetirementProjectionChart();
+}
+
+function renderMutuKpiFramework() {
+  const container = document.getElementById('mutuKpiFrameworkStrip');
+  if (!container) return;
+
+  const roster = Array.isArray(window.KOMKEP_PEGAWAI_717) ? window.KOMKEP_PEGAWAI_717 : [];
+  const total = roster.length || (state.nurses || []).length;
+  const nurseByNip = new Map();
+  (state.nurses || []).forEach(n => {
+    const k = String(n.nip || '').replace(/\s+/g, '');
+    if (k && k !== '-') nurseByNip.set(k, n);
+  });
+
+  let approved = 0, proses = 0, unrec = 0, pk3 = 0, mappedPk = 0;
+  const unitGap = new Map();
+
+  roster.forEach(p => {
+    const k = String(p.id || '').replace(/\s+/g, '');
+    const rec = nurseByNip.get(k);
+    if (!rec) {
+      unrec++;
+      const norm = normalizeAnalyticsUnit(p.unit);
+      const uName = norm ? norm[0] : String(p.unit || 'Lainnya');
+      unitGap.set(uName, (unitGap.get(uName) || 0) + 1);
+      return;
+    }
+    if (rec.credentialStatus === 'Disetujui') approved++;
+    else proses++;
+
+    const pk = String(rec.pkLevel || '').trim().toUpperCase();
+    if (['PRA PK', 'PK I', 'PK II', 'PK III', 'PK IV', 'PK V'].includes(pk) || pk.startsWith('BP') || pk.startsWith('PMB') || pk.startsWith('BK')) {
+      mappedPk++;
+      if (pk === 'PK III') pk3++;
+    }
+  });
+
+  const denom = total || 1;
+  const compliancePct = ((approved / denom) * 100).toFixed(1);
+  const complianceNum = Number(compliancePct);
+  const alertMeta = complianceNum >= 95
+    ? { label: 'Target Tercapai (>=95%)', bg: '#ecfdf5', fg: '#065f46', bar: '#10b981' }
+    : complianceNum >= 75
+    ? { label: 'Waspada (Target >=95%)', bg: '#fefce8', fg: '#854d0e', bar: '#f59e0b' }
+    : { label: 'Perlu Percepatan (<75%)', bg: '#fef2f2', fg: '#991b1b', bar: '#ef4444' };
+
+  const queueTotal = unrec + proses;
+  const queuePct = ((queueTotal / denom) * 100).toFixed(1);
+  const pk3Ratio = mappedPk ? ((pk3 / mappedPk) * 100).toFixed(1) : '0.0';
+  const priorityUnits = [...unitGap.entries()].filter(([, cnt]) => cnt >= 5).sort((a, b) => b[1] - a[1]);
+  const topGapUnit = priorityUnits[0];
+  const pendingBludApps = (state.credentialApplications || []).filter(a => a.status && a.status !== 'Disetujui').length;
+
+  container.innerHTML = `
+    <div class="pk-infog-kpi-grid" style="margin-bottom: 0.65rem;">
+      <div class="pk-infog-kpi" style="border-left: 4px solid ${alertMeta.bar};">
+        <div class="pk-infog-kpi-top">
+          <span>North Star: Kepatuhan SPK &amp; RKK</span>
+          <span style="background:${alertMeta.bg}; color:${alertMeta.fg}; font-size:0.68rem; font-weight:800; padding:2px 7px; border-radius:999px;">${alertMeta.label}</span>
+        </div>
+        <div class="pk-infog-kpi-val">${compliancePct}% <span style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">(${approved}/${total})</span></div>
+        <div class="pk-infog-kpi-track"><div class="pk-infog-kpi-fill" style="width:${Math.min(100, complianceNum)}%; background:${alertMeta.bar};"></div></div>
+        <div class="pk-infog-kpi-sub">Definisi: SPK/RKK Disetujui / Total Roster Aktif</div>
+      </div>
+
+      <div class="pk-infog-kpi">
+        <div class="pk-infog-kpi-top"><span>Input: Antrean Kredensialing</span><span class="pk-infog-dot" style="background:#f59e0b;"></span></div>
+        <div class="pk-infog-kpi-val">${queueTotal} <span style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">(${queuePct}%)</span></div>
+        <div class="pk-infog-kpi-track"><div class="pk-infog-kpi-fill" style="width:${Math.min(100, Number(queuePct))}%; background:#f59e0b;"></div></div>
+        <div class="pk-infog-kpi-sub">${unrec} Belum Tercatat · ${proses} Proses Review RKK</div>
+      </div>
+
+      <div class="pk-infog-kpi">
+        <div class="pk-infog-kpi-top"><span>Input: Rasio Kemandirian (PK III)</span><span class="pk-infog-dot" style="background:var(--pk3-color);"></span></div>
+        <div class="pk-infog-kpi-val">${pk3Ratio}% <span style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">(${pk3}/${mappedPk})</span></div>
+        <div class="pk-infog-kpi-track"><div class="pk-infog-kpi-fill" style="width:${Math.min(100, Number(pk3Ratio))}%; background:var(--pk3-color);"></div></div>
+        <div class="pk-infog-kpi-sub">Proporsi PK III terhadap tenaga terpetakan PK</div>
+      </div>
+
+      <div class="pk-infog-kpi">
+        <div class="pk-infog-kpi-top"><span>Guardrail: Unit Prioritas (&ge;5 Gap)</span><span class="pk-infog-dot" style="background:#ef4444;"></span></div>
+        <div class="pk-infog-kpi-val">${priorityUnits.length} <span style="font-size:0.85rem; font-weight:600; color:var(--text-muted);">Unit</span></div>
+        <div class="pk-infog-kpi-track"><div class="pk-infog-kpi-fill" style="width:${Math.min(100, priorityUnits.length * 10)}%; background:#ef4444;"></div></div>
+        <div class="pk-infog-kpi-sub">${topGapUnit ? `Tertinggi: ${escapeInfogHtml(topGapUnit[0])} (${topGapUnit[1]} org)` : 'Tidak ada unit dengan gap &ge;5'}</div>
+      </div>
+    </div>
+    <div style="font-size: 0.74rem; color: var(--text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.4rem;">
+      <span>Cakupan: Roster kepegawaian aktif (${total} tenaga) disilangkan via NIP/NIK terhadap arsip SPK/RKK Komite (${(state.nurses || []).length} catatan).</span>
+      <span>Catatan: ${pendingBludApps} pengajuan kredensial aktif (BLUD Des 2026) masih menunggu finalisasi skor pleno D10.</span>
+    </div>
+  `;
 }
 
 // 1. Chart Jenjang Karir (Pra PK, PK I - PK V, BP/PMB)
@@ -3610,7 +3702,7 @@ function renderUnrecordedSpkList() {
 
     <div style="margin-top:0.55rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; font-size:0.75rem; color:var(--text-muted);">
       <span>Menampilkan <strong>${filtered.length}</strong> dari <strong>${all.length}</strong> tenaga yang belum tercatat SPK/RKK (tersebar di <strong>${unitOptions.length}</strong> unit/ruangan).</span>
-      <span>Sumber: Sinkronisasi data kepegawaian 717 tenaga vs basis data SPK/RKK Komite Keperawatan.</span>
+      <span>Sumber: Sinkronisasi data kepegawaian ${(window.KOMKEP_PEGAWAI_717 || []).length || 724} tenaga vs basis data SPK/RKK Komite Keperawatan.</span>
     </div>
   `;
 
@@ -3691,6 +3783,7 @@ function normalizeAnalyticsUnit(rawUnit) {
     'instalasi sterilisasi dan binatu': ['Instalasi Sterilisasi & Binatu', 'Unit Khusus & Penunjang'],
     'unit medik sentral': ['Unit Medik Sentral (UMS)', 'Unit Khusus & Penunjang'],
     'instalasi rawat jalan': ['Instalasi Rawat Jalan', 'Poliklinik / Rawat Jalan'],
+    'poliklinik rawat jalan': ['Poliklinik Rawat Jalan', 'Poliklinik / Rawat Jalan'],
     'bidang keperawatan dan kebidanan': ['Bidang Keperawatan & Kebidanan', 'Manajemen & Komite'],
     'bidang pengembangan profesi': ['Bidang Pengembangan Profesi', 'Manajemen & Komite'],
     'hukum, humas, pemasaran dan organisasi': ['Hukum, Humas, Pemasaran & Organisasi', 'Manajemen & Komite'],
@@ -4067,7 +4160,7 @@ function renderUnitDistributionChart() {
           <div class="pk-infog-kpi-top"><span>PK III (Mandiri / Senior)</span><span class="pk-infog-dot" style="background: var(--pk3-color);"></span></div>
           <div class="pk-infog-kpi-val">${totals.pk3}</div>
           <div class="pk-infog-kpi-track"><div class="pk-infog-kpi-fill" style="width:${pct(totals.pk3, totals.total)}%; background: var(--pk3-color);"></div></div>
-          <div class="pk-infog-kpi-sub">${pct(totals.pk3, totals.total)}% dari 717 · ${pct(totals.pk3, mappedPkTotal)}% dari terpetakan PK</div>
+          <div class="pk-infog-kpi-sub">${pct(totals.pk3, totals.total)}% dari ${totals.total} · ${pct(totals.pk3, mappedPkTotal)}% dari terpetakan PK</div>
         </div>
         <div class="pk-infog-kpi">
           <div class="pk-infog-kpi-top"><span>PK II &amp; PK I</span><span class="pk-infog-dot" style="background: var(--pk2-color);"></span></div>
@@ -4092,7 +4185,7 @@ function renderUnitDistributionChart() {
         </div>
         <div class="pk-infog-panel">
           <div class="pk-infog-panel-title">Sorotan Analitik Utama</div>
-          <div class="pk-infog-panel-sub">Ringkasan otomatis dari data sebaran 717 tenaga (65 unit) &amp; database SPK/RKK</div>
+          <div class="pk-infog-panel-sub">Ringkasan otomatis dari data sebaran ${totals.total} tenaga (${allUnits.length} unit) &amp; database SPK/RKK</div>
           <div class="pk-insight-stack">
             <div class="pk-insight-card" style="border-left-color: var(--pk3-color);">
               <div class="pk-insight-badge">3 Unit Terbesar</div>
@@ -4144,7 +4237,7 @@ function renderUnitDistributionChart() {
 
       <div class="pk-infog-footer">
         <span>Menampilkan <strong>${filtered.length}</strong> dari ${allUnits.length} unit (${visTotal} tenaga). Klik baris unit untuk rincian profesi, kepegawaian &amp; PK.</span>
-        <span>Sumber: Data Sebaran Perawat &amp; Bidan RSUD dr. Soedarso (717 orang, 65 unit) &amp; Database SPK/RKK Komite Keperawatan.</span>
+        <span>Sumber: Data Sebaran Perawat &amp; Bidan RSUD dr. Soedarso (${totals.total} orang, ${allUnits.length} unit) &amp; Database SPK/RKK Komite Keperawatan.</span>
       </div>
     </div>
   `;
@@ -4739,7 +4832,7 @@ function renderRetirementProjectionChart() {
           <div class="pk-infog-kpi-top"><span>Pensiun 5 Tahun (2026–2031)</span><span class="pk-infog-dot" style="background:#f59e0b;"></span></div>
           <div class="pk-infog-kpi-val">${ret5Yr}</div>
           <div class="pk-infog-kpi-track"><div class="pk-infog-kpi-fill" style="width:${((ret5Yr / (roster.length || 1)) * 100).toFixed(1)}%; background:#f59e0b;"></div></div>
-          <div class="pk-infog-kpi-sub">${((ret5Yr / (roster.length || 1)) * 100).toFixed(1)}% dari total 717 tenaga</div>
+          <div class="pk-infog-kpi-sub">${((ret5Yr / (roster.length || 1)) * 100).toFixed(1)}% dari total ${roster.length || 724} tenaga</div>
         </div>
         <div class="pk-infog-kpi">
           <div class="pk-infog-kpi-top"><span>Pensiun 10 Tahun (2026–2035)</span><span class="pk-infog-dot" style="background:#0d9488;"></span></div>

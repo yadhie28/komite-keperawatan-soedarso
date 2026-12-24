@@ -783,7 +783,7 @@
       pct: u.total > 0 ? Number(((u.voted / u.total) * 100).toFixed(1)) : 0
     }));
 
-    const totalDpt = rekap?.metrics?.total_dpt || pegawaiList.length || 717;
+    const totalDpt = rekap?.metrics?.total_dpt || pegawaiList.length || 724;
     const totalVoted = rekap?.metrics?.total_voted ?? Object.keys(normalizedVoters).length;
     const remaining = Math.max(0, totalDpt - totalVoted);
     const pct = totalDpt > 0 ? Number(((totalVoted / totalDpt) * 100).toFixed(1)) : 0;
@@ -1087,12 +1087,12 @@
     try {
       rekap = window.SupabaseKomkep && typeof window.SupabaseKomkep.getElectionRekap === 'function'
         ? await window.SupabaseKomkep.getElectionRekap(state.election.id)
-        : { metrics: { total_dpt: 717, total_voted: 0 }, voters_map: {}, rekap_kandidat: [], resultsAvailable: false };
+        : { metrics: { total_dpt: 724, total_voted: 0 }, voters_map: {}, rekap_kandidat: [], resultsAvailable: false };
     } finally {
       turnoutUiState.isRefreshing = false;
     }
 
-    const totalDpt = rekap.metrics?.total_dpt || 717;
+    const totalDpt = rekap.metrics?.total_dpt || 724;
     const totalVoted = rekap.metrics?.total_voted || 0;
     const pct = totalDpt > 0 ? ((totalVoted / totalDpt) * 100).toFixed(1) : '0.0';
 
@@ -1407,7 +1407,7 @@
 
     const rekap = window.SupabaseKomkep && typeof window.SupabaseKomkep.getElectionRekap === 'function'
       ? await window.SupabaseKomkep.getElectionRekap(state.election.id)
-      : { voters_map: {}, metrics: { total_dpt: 717, total_voted: 0 } };
+      : { voters_map: {}, metrics: { total_dpt: 724, total_voted: 0 } };
     const votersMap = rekap.voters_map || {};
 
     if (container) {
@@ -1426,7 +1426,7 @@
         <div style="background: #f0fdfa; border: 1.5px solid #14b8a6; border-radius: 12px; padding: 1.15rem; margin-bottom: 1.25rem; color: #115e59; font-weight: 700; font-size: 0.86rem;">
           <i class="fa-solid fa-user-shield"></i> Panel Panitia Ad Hoc Pemilihan Ketua Komite Keperawatan 2027–2030 &bull;
           Akses: <strong>${escapeHtml(roleInfo)}</strong> &bull;
-          Partisipasi: <strong>${rekap.metrics?.total_voted || 0} / ${rekap.metrics?.total_dpt || 717}</strong> pemilih.
+          Partisipasi: <strong>${rekap.metrics?.total_voted || 0} / ${rekap.metrics?.total_dpt || 722}</strong> pemilih.
         </div>
         <div id="pemilihanPantauanAktivitasRoot" style="margin-bottom: 1.25rem;"></div>
       `;
@@ -1499,7 +1499,7 @@
     const res = activityMonitorState.data || { records_map: {}, summary: {} };
     const rmap = res.records_map || {};
     const dpt = Array.isArray(window.KOMKEP_PEGAWAI_717) ? window.KOMKEP_PEGAWAI_717 : [];
-    const totalDpt = dpt.length || 717;
+    const totalDpt = dpt.length || 722;
 
     const merged = dpt.map((p) => {
       const nip = String(p.id || '').replace(/\s+/g, '');

@@ -5627,10 +5627,33 @@
 
     if (!OPPE_INDICATORS || OPPE_INDICATORS.length === 0) {
       container.innerHTML =
-        '<div style="text-align: center; padding: 2.25rem 1.5rem; background: #f8fafc; border: 1px dashed #cbd5e1; border-radius: 12px; color: #64748b;">' +
-          '<i class="fa-solid fa-chart-pie" style="font-size: 2rem; color: #94a3b8; margin-bottom: 0.6rem; display: block;"></i>' +
-          '<div style="font-size: 0.95rem; font-weight: 700; color: #334155;">Belum ada data</div>' +
-          '<p style="font-size: 0.8rem; color: #64748b; margin-top: 0.25rem;">Data indikator OPPE (Ongoing Professional Practice Evaluation) 6 domain kompetensi STARKES KKS 11 belum tersedia.</p>' +
+        '<div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 1.25rem; color: #334155;">' +
+          '<div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.85rem;">' +
+            '<div style="font-size: 0.92rem; font-weight: 800; color: #0f172a;"><i class="fa-solid fa-clipboard-check" style="color: #0d9488; margin-right: 0.4rem;"></i>Instrumen Penilaian Kinerja &amp; OPPE Tenaga Keperawatan (NSBL Pasal 55 Ayat 3)</div>' +
+            '<span style="background: #fef3c7; color: #92400e; font-size: 0.72rem; font-weight: 700; padding: 3px 10px; border-radius: 999px;">Capaian Semester Berjalan Belum Diinput</span>' +
+          '</div>' +
+          '<p style="font-size: 0.8rem; color: #64748b; margin-bottom: 1rem;">Penilaian kinerja dilaksanakan per semester (6 bulan) dengan bobot <strong>60% Uraian Tugas (5 butir, skor maks. 20)</strong> dan <strong>40% Indikator Mutu Unit (4 butir, skor maks. 16)</strong>. Kategori: Sangat Baik (90–100), Baik (80–89,99), Cukup (70–79,99), Kurang (&lt;70).</p>' +
+          '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 0.75rem;">' +
+            '<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem;">' +
+              '<div style="font-size: 0.75rem; font-weight: 800; color: #0d9488; text-transform: uppercase; margin-bottom: 0.4rem;">Bagian A · Uraian Tugas (Bobot 60%)</div>' +
+              '<ol style="margin: 0; padding-left: 1.1rem; font-size: 0.78rem; color: #334155; line-height: 1.55;">' +
+                '<li>Pengkajian awal/lanjutan &amp; rencana asuhan sesuai SPO (100% pasien)</li>' +
+                '<li>Tindakan keperawatan sesuai SPK/RKK (Logbook / observasi)</li>' +
+                '<li>Pemberian obat/terapi prinsip 5 benar (100% akurat)</li>' +
+                '<li>Dokumentasi CPPT &amp; operan SBAR lengkap tepat waktu tiap shift</li>' +
+                '<li>Edukasi pasien/keluarga serta etika &amp; kompetensi</li>' +
+              '</ol>' +
+            '</div>' +
+            '<div style="background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 0.9rem;">' +
+              '<div style="font-size: 0.75rem; font-weight: 800; color: #0284c7; text-transform: uppercase; margin-bottom: 0.4rem;">Bagian B · Indikator Mutu Unit (Bobot 40%)</div>' +
+              '<ol style="margin: 0; padding-left: 1.1rem; font-size: 0.78rem; color: #334155; line-height: 1.55;">' +
+                '<li>Kepatuhan kebersihan tangan 5 momen (Audit PPI)</li>' +
+                '<li>Kepatuhan identifikasi pasien minimal 2 identitas (Audit KP)</li>' +
+                '<li>Pencegahan kejadian pasien jatuh / target 0 kasus (Laporan IKP)</li>' +
+                '<li>Ketepatan komunikasi SBAR / TBAK &amp; kelengkapan CPPT (Audit e-RM)</li>' +
+              '</ol>' +
+            '</div>' +
+          '</div>' +
         '</div>';
       return;
     }
